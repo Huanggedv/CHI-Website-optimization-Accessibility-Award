@@ -94,7 +94,7 @@
 <script src="../shared/shell.js"></script>
 <main class="my" id="main" tabindex="-1">
   <h1>My</h1>
-  <p class="my-lede" id="lede">Everything you saved on the site, in one place.</p>
+  <p class="my-lede" id="lede"><a href="../welcome/?next=my%2F">Create your profile</a></p>
   <div id="app"></div>
 </main>
 <script>
@@ -179,8 +179,8 @@
     var next = plan.filter(function (i) { return i.date + i.start >= now && i.date !== '9999'; })[0];
     var me = STORE.profile(), lede = document.getElementById('lede');
     lede.innerHTML = me
-      ? esc(me.name) + ' · ' + esc(STORE.profileLabel(me)) + ' · <a href="../welcome/?edit=1">Edit profile</a> · <a href="../program/?tour=1">Replay tour</a>'
-      : 'Everything you saved on the site, in one place. <a href="../welcome/?next=my%2F">Create your profile</a>';
+      ? '<a href="../welcome/?edit=1">Edit profile</a>'
+      : '<a href="../welcome/?next=my%2F">Create your profile</a>';
     var html = '';
 
     if (next) {
