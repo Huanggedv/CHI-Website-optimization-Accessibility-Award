@@ -179,7 +179,7 @@ body.chi-shell-body #recommendation-catalog-title.page-hero-title {
 .recommendation-status { margin: 18px 0 0; color: var(--muted); font-size: 12px; }
 .recommendation-filter-bar { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) auto; gap: 12px; align-items: end; }
 .recommendation-filter-bar label { position: relative; display: grid; gap: 7px; color: var(--muted); font-size: 11px; font-weight: 500; text-transform: uppercase; letter-spacing: .06em; }
-.recommendation-filter-bar label::after { content: ""; position: absolute; right: 8px; bottom: 19px; width: 7px; height: 7px; border-right: 1.5px solid var(--ink); border-bottom: 1.5px solid var(--ink); transform: rotate(45deg); pointer-events: none; }
+.recommendation-filter-bar label::after { content: ""; position: absolute; right: 14px; bottom: 19px; width: 7px; height: 7px; border-right: 1.5px solid var(--ink); border-bottom: 1.5px solid var(--ink); transform: rotate(45deg); pointer-events: none; }
 .recommendation-filter-bar select { width: 100%; min-height: 44px; padding: 0 24px 0 12px; appearance: none; -webkit-appearance: none; border: 1px solid var(--line); color: var(--ink); background: #fff; text-transform: none; letter-spacing: 0; }
 .recommendation-filter-bar button { min-height: 44px; }
 
@@ -637,9 +637,9 @@ main { padding-bottom: 96px; }
 
           <section class="recommendation-controls" aria-label="Recommendation filters">
             <div class="recommendation-filter-bar" aria-label="Recommendation filters">
-              <label>Research topic<select id="recommendationTopic"><option>All topics</option><option>Human-AI Interaction</option><option>Accessibility</option><option>Critical Design</option><option>Learning Technologies</option><option>Social Computing</option></select></label>
-              <label>Content type<select id="recommendationType"><option>All types</option><option>Paper</option><option>Session</option><option>Talk</option></select></label>
-              <label>Date<select id="recommendationDate"><option>All dates</option><option>Mon 10 May</option><option>Tue 11 May</option><option>Wed 12 May</option></select></label>
+              <label><span class="sr-only">Research topic</span><select id="recommendationTopic"><option>All topics</option><option>Human-AI Interaction</option><option>Accessibility</option><option>Critical Design</option><option>Learning Technologies</option><option>Social Computing</option></select></label>
+              <label><span class="sr-only">Content type</span><select id="recommendationType"><option>All types</option><option>Paper</option><option>Session</option><option>Talk</option></select></label>
+              <label><span class="sr-only">Date</span><select id="recommendationDate"><option>All dates</option><option>Mon 10 May</option><option>Tue 11 May</option><option>Wed 12 May</option></select></label>
               <button id="clearRecommendationFilters" class="secondary-button" type="button">Clear filters</button>
             </div>
           </section>
@@ -673,9 +673,9 @@ main { padding-bottom: 96px; }
             </header>
             <p id="recommendationCatalogCount" class="sr-only" aria-live="polite"></p>
             <div class="recommendation-filter-bar catalog-filter-bar" aria-label="All content filters">
-              <label>Research topic<select id="catalogTopic"><option>All topics</option><option>Human-AI Interaction</option><option>Accessibility</option><option>Critical Design</option><option>Learning Technologies</option><option>Social Computing</option></select></label>
-              <label>Content type<select id="catalogType"><option>All types</option><option>Paper</option><option>Session</option><option>Talk</option></select></label>
-              <label>Date<select id="catalogDate"><option>All dates</option><option>Mon 10 May</option><option>Tue 11 May</option><option>Wed 12 May</option></select></label>
+              <label><span class="sr-only">Research topic</span><select id="catalogTopic"><option>All topics</option><option>Human-AI Interaction</option><option>Accessibility</option><option>Critical Design</option><option>Learning Technologies</option><option>Social Computing</option></select></label>
+              <label><span class="sr-only">Content type</span><select id="catalogType"><option>All types</option><option>Paper</option><option>Session</option><option>Talk</option></select></label>
+              <label><span class="sr-only">Date</span><select id="catalogDate"><option>All dates</option><option>Mon 10 May</option><option>Tue 11 May</option><option>Wed 12 May</option></select></label>
               <button id="clearCatalogFilters" class="secondary-button" type="button">Clear filters</button>
             </div>
             <div id="recommendationCatalogGrid" class="recommended-content-grid catalog-content-grid"></div>

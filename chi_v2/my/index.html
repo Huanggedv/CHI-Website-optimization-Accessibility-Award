@@ -22,13 +22,13 @@
 .next .what a { color: inherit; text-decoration: none; }
 .next .what a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .next .what span { color: #9a9a9a; font-size: 14px; }
-.next .go { flex: none; display: inline-flex; align-items: center; min-height: 38px; padding: 0 16px; border-radius: 99px; color: var(--deep); background: var(--lime); font: 700 13px/1 var(--serif); text-decoration: none; }
+.next .go { flex: none; display: inline-flex; align-items: center; min-height: 38px; padding: 0 16px; border-radius: 0; color: var(--deep); background: var(--lime); font: 700 13px/1 var(--serif); text-decoration: none; }
 .next.is-empty .lbl { color: #9a9a9a; }
 
 .box { margin-top: 28px; }
 .tabs { display: flex; gap: 8px; border-bottom: 1px solid var(--line); }
 .tabs button { position: relative; padding: 18px 8px 16px; border: 0; color: var(--muted); background: transparent; font: 700 15px/1 var(--serif); cursor: pointer; }
-.tabs button span { margin-left: 6px; padding: 2px 7px; border-radius: 99px; background: var(--soft); color: var(--muted); font: 700 11px/1.4 var(--sans); }
+.tabs button span { margin-left: 6px; padding: 2px 7px; border-radius: 0; background: var(--soft); color: var(--muted); font: 700 11px/1.4 var(--sans); }
 .tabs button:hover { color: var(--ink); }
 .tabs button[aria-selected="true"] { color: var(--accent); }
 .tabs button[aria-selected="true"]::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--accent); }
@@ -66,7 +66,7 @@
 .avatar { width: 44px; height: 44px; overflow: hidden; border-radius: 50%; }
 .avatar svg { display: block; width: 100%; height: 100%; }
 
-.badge, .ptag { display: inline-block; padding: 2px 8px; border-radius: 99px; font-size: 11px; font-weight: 700; line-height: 1.4; }
+.badge, .ptag { display: inline-block; padding: 2px 8px; border-radius: 0; font-size: 11px; font-weight: 700; line-height: 1.4; }
 .badge.state { color: var(--muted); background: var(--soft); }
 .badge.now { color: var(--deep); background: var(--lime); }
 .badge.next { color: #fff; background: var(--accent); }
