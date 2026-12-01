@@ -664,7 +664,7 @@ function renderMap(){
   const layers = Object.entries(FIND).map(([k,v])=>`<button class="lyr" data-find="${k}" aria-pressed="${S.find===k}" title="${esc(v.title)}">${LAYER_ICON[k]}<span>${esc(v.short)}</span></button>`).join("");
   const open = !!(S.sel || S.find || S.route);
   screen.innerHTML = `<div class="mapview${open?" open":""}">
-    <section class="center">${S.ret?`<button class="retback" id="retBack">← Back to results</button>`:(BACK&&ARRIVED&&S.sel===ARRIVED?`<button class="retback" id="pageBack">← Back to ${esc(BACK)}</button>`:"")}<h1>${ALL?"All levels<span>Top to bottom · tap a level to open it</span>":esc(f.label==="Auditorium"?"Auditorium":"Level "+f.label)+"<span>"+esc(f.desc)+"</span>"}</h1>
+    <section class="center">${S.ret?`<button class="retback" id="retBack">← Back to results</button>`:(BACK&&ARRIVED&&S.sel===ARRIVED?`<button class="retback" id="pageBack">← Back to ${esc(BACK)}</button>`:"")}<h1>${ALL?"All levels":esc(f.label==="Auditorium"?"Auditorium":"Level "+f.label)}</h1>
       <div class="canvas${S.picking?" picking":""}">${ALL?overviewSVG():planSVG(f, S.sel, S.route)}
         ${!open&&NEXT?`<button class="nextchip" data-open="${esc(NEXT.room)}">${ICON.pin}<span><em>${NEXT.mine?"My next":"Next"}</em> ${esc(nextLabel(NEXT))}</span><b aria-hidden="true">→</b></button>`:""}
         <nav class="floorbar" aria-label="Floors">${floors}</nav>
