@@ -344,6 +344,11 @@ svg.ov{width:100%;height:auto;max-height:100%;display:block}
 .floors .cap,.sec h3,.fact h3,.sday{font-family:var(--mono);font-weight:400;font-size:11px;letter-spacing:.06em}
 .plan .lbl{font-family:var(--sans);font-weight:500}
 .plan .lbl.sel{font-weight:500}
+/* Type rule for the Map: every room number, the My next bar, layers and legend = 13px (site meta size);
+   room numbers are SVG text, so their size is divided by the plan's on-screen scale (--k, set in JS) */
+.plan .lbl{font-size:calc(13px / var(--k, 2.5))!important;font-weight:500!important}
+.plan .sub{font-size:calc(10px / var(--k, 2.5))!important;font-weight:500!important;letter-spacing:.04em}
+.nextchip,.pill,.lyr,.floorbar button,.facts-key,.seg button{font-size:13px!important}
 </style>
 </head>
 <body data-page="map">
@@ -433,8 +438,8 @@ function planSVG(f, selName=S.sel, withRoute=false){
     const cls=["room", r===sel?"sel":"", r.quiet&&r!==sel?"quiet":"", r.busy&&r!==sel?"busy":"", hit?"hit":"", dim?"dim":""].join(" ");
     const label = title(r.name)+(r.busy?", busy and loud":"");
     s+=`<rect class="${cls}" x="${r.x}" y="${r.y}" width="${r.w}" height="${r.h}" rx="0" tabindex="0" role="button" aria-label="${esc(label)}" data-room="${esc(r.name)}"/>`;
-    const fs = r.w<26?7.5:(r.w<45?8.5:10); const tx=r.x+r.w/2, ty=r.y+r.h/2+3;
-    s+=`<text class="lbl ${r===sel?"sel":""}" x="${tx}" y="${ty}" text-anchor="middle" style="font-size:${fs}px${r.quiet?";fill:var(--quiet)":""}${dim?";opacity:.35":""}">${esc(r.short)}</text>`;
+    const tx=r.x+r.w/2, ty=r.y+r.h/2+3;
+    s+=`<text class="lbl ${r===sel?"sel":""}" x="${tx}" y="${ty}" text-anchor="middle" style="${r.quiet?"fill:var(--quiet);":""}${dim?"opacity:.35":""}">${esc(r.short)}</text>`;
     if (r.busy && !dim) s+=`<text class="sub" x="${tx}" y="${ty+11}" text-anchor="middle">BUSY · LOUD</text>`;
   });
   if (withRoute && S.from) s+=routeSVG(f);
@@ -866,6 +871,11 @@ function syncURL(){
   render();
 })();
 window.addEventListener("chi-store", ()=>render());
+
+// Keep room numbers the same on-screen size on every floor and screen width
+function fitPlanText(){ document.querySelectorAll('svg.plan').forEach(function(sv){ var b=sv.getBoundingClientRect(); if(!b.width) return; var k=Math.min(b.width/360, b.height/270); sv.style.setProperty('--k', k.toFixed(4)); }); }
+new MutationObserver(function(){ requestAnimationFrame(fitPlanText); }).observe(document.body,{childList:true,subtree:true});
+addEventListener('resize', fitPlanText); fitPlanText();
 </script>
 </body>
 </html>
