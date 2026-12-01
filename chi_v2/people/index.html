@@ -465,8 +465,7 @@ body.chi-shell-body h1, body.chi-shell-body h2 { font-weight: 400 !important; }
 body.chi-shell-body h3, body.chi-shell-body h4 { font-weight: 500 !important; }
 .eyebrow, .section-kicker, .dialog-kicker, .panel-heading span, .filter-label, .tag, .content-type, .content-lens,
 .recommendation-filter-bar label, .recommendation-reason > span, .detail-reason span, .material-card span,
-.session-day, .session-expanded dt, .drawer-section > span, .recommendation-lens span, .alphabet-rail button,
-.recommendation-section-head h2, .recommendation-section-head h3 {
+.session-day, .session-expanded dt, .drawer-section > span, .recommendation-lens span, .alphabet-rail button {
   font-family: var(--mono) !important; font-weight: 400 !important; letter-spacing: .04em !important;
 }
 .person-card-tag, .tag.role { color: #000; background: #f2f2f2; font-weight: 400; }
@@ -522,6 +521,8 @@ body.chi-shell-body h3, body.chi-shell-body h4 { font-weight: 500 !important; }
 .detail-section-heading h2, .detail-body-grid h2, .detail-related h2 { font: 400 28px/1.15 var(--serif) !important; letter-spacing: -.03em !important; }
 .eyebrow, .section-kicker, .dialog-kicker, .panel-heading span { color: #6b6b6b !important; font-size: 11px !important; letter-spacing: .06em !important; }
 .content-authors { color: #000; font-size: 13px !important; font-weight: 500; line-height: 1.45; }
+/* Section titles: same as Awards ("Award Papers"), self-contained so no cached or older rule can turn them mono */
+body.chi-shell-body .recommendation-section-head h2.t-section { margin: 0; color: #000; font: 400 28px/1.15 'Geist', system-ui, sans-serif !important; letter-spacing: -.03em !important; text-transform: none !important; }
 </style>
   </head>
   <body data-page="people">
