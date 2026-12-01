@@ -163,7 +163,7 @@ body.chi-shell-body .lindex a { border-radius: var(--r) !important; }
 body.chi-shell-body .next,
 body.chi-shell-body .next-up { border-radius: var(--r-panel) !important; }
 body.chi-shell-body .canvas { box-shadow: none; }
-body.chi-shell-body .center h1 { font: 400 var(--t-section)/1.15 var(--serif); letter-spacing: -.03em; }
+body.chi-shell-body .center h1 { font: 400 var(--t-section)/1.15 var(--serif) !important; letter-spacing: -.03em !important; color: #000; }
 body.chi-shell-body .center h1 span { font-family: var(--sans); font-size: 15px; letter-spacing: 0; }
 
 /* Links */
