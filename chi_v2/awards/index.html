@@ -23,6 +23,10 @@ button,input{font-family:inherit}
 .aw-card{display:flex;flex-direction:column;gap:8px;min-height:200px;padding:16px 56px 16px 16px;box-sizing:border-box;scroll-margin-top:80px}
 .aw-card:hover,.aw-card:focus-within,.aw-row:hover,.aw-row:focus-within{border-color:#9A9A9A;background:#F2F2F2;box-shadow:0 8px 20px rgba(0,0,0,.08)}
 .aw-card[data-saved="true"],.aw-row[data-saved="true"]{border-color:#000000}
+.aw-session{min-height:150px}
+.aw-go{border:0;background:none;padding:0;cursor:pointer;font-family:inherit}
+.aw-count{display:inline-block;padding:2px 6px;background:#000000;color:#FFFFFF;font-size:12px;font-weight:500}
+.aw-card.aw-flash{border-color:#000000;background:#F2F2F2;transition:none}
 .aw-title{margin:0;font-family:Geist,system-ui,sans-serif;font-size:18px;line-height:1.25;letter-spacing:-.02em;font-weight:500;color:#000000}
 .aw-authors{margin:0;font-size:13px;line-height:1.45;font-weight:500;color:#000000}
 .aw-meta{margin:0;font-size:13px;line-height:1.45;color:#6b6b6b}
@@ -73,14 +77,13 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #0000
 <h2 id="multi-h" style="margin: 0 0 24px; font-family: Geist, system-ui, sans-serif; font-size: 32px; line-height: 1.1; letter-spacing: -0.03em; font-weight: 500">Sessions with Multiple Best Papers</h2>
 <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px">
 <sc-for list="{{multi}}" as="m" hint-placeholder-count="6">
-<div class="ui-card" style="padding: 20px; display: flex; flex-direction: column; gap: 8px">
-<div style="display: flex; align-items: center; justify-content: space-between; gap: 8px">
+<article class="aw-card aw-session" data-saved="{{m.savedStr}}">
 <span style="font-size: 11px; font-weight: 400; letter-spacing: 0.06em; text-transform: uppercase; color: #6b6b6b">{{m.when}}</span>
-<span style="flex: none; padding: 3px 8px; background: #000000; color: #FFFFFF; font-size: 12px; font-weight: 500">{{m.count}} Best Papers</span>
-</div>
-<h3 style="margin: 0; font-family: Geist, system-ui, sans-serif; font-size: 18px; line-height: 1.25; letter-spacing: -0.02em; font-weight: 500">{{m.session}}</h3>
-<a href="{{m.mapHref}}" style="font-size: 13px; color: #000000; font-weight: 600">{{m.room}} · Map</a>
-</div>
+<h3 class="aw-title">{{m.session}}</h3>
+<p class="aw-meta"><span class="aw-count">{{m.count}} Best Papers</span> · <a href="{{m.mapHref}}">{{m.room}}</a></p>
+<button type="button" class="aw-add" aria-pressed="{{m.savedStr}}" aria-label="{{m.addTip}}: {{m.session}}" data-tip="{{m.addTip}}" onClick="{{m.toggle}}">{{m.addIcon}}</button>
+<button type="button" class="aw-go" aria-label="See the papers in {{m.session}}" data-tip="See papers" onClick="{{m.open}}"><span aria-hidden="true">›</span></button>
+</article>
 </sc-for>
 </div>
 </section>
@@ -260,14 +263,43 @@ class Component extends DCLogic {
     all.forEach(function (p) {
       if (p.day === 'TBA') return;
       var k = p.day + '|' + p.start + '|' + p.room;
-      groups[k] = groups[k] || { day: p.day, start: p.start, room: p.room, mapHref: p.mapHref, session: p.session, count: 0, key: p.sortKey };
+      groups[k] = groups[k] || { day: p.day, start: p.start, room: p.room, mapHref: p.mapHref, session: p.session, count: 0, key: p.sortKey, ids: [] };
       groups[k].count++;
+      groups[k].ids.push(p.id);
     });
     var multi = Object.keys(groups).map(function (k) { return groups[k]; })
       .filter(function (g) { return g.count > 1; })
       .sort(function (a, b) { return b.count - a.count || a.key - b.key; })
       .slice(0, 6)
-      .map(function (g) { return { when: DAYS[DI[g.day]][1] + ' · ' + g.start, room: g.room, mapHref: g.mapHref, session: g.session, count: g.count }; });
+      .map(function (g) {
+        var plan = window.CHIStore.read('awards');
+        var allIn = g.ids.every(function (id) { return plan.indexOf(id) >= 0; });
+        return { when: DAYS[DI[g.day]][1] + ' · ' + g.start, room: g.room, mapHref: g.mapHref, session: g.session, count: g.count,
+          savedStr: allIn ? 'true' : 'false', addIcon: allIn ? '✓' : '+',
+          addTip: allIn ? 'Remove these papers from My plan' : 'Add these ' + g.count + ' papers to My plan',
+          toggle: function () {
+            var list = window.CHIStore.read('awards');
+            if (allIn) list = list.filter(function (id) { return g.ids.indexOf(id) < 0; });
+            else g.ids.forEach(function (id) { if (list.indexOf(id) < 0) list.push(id); });
+            window.CHIStore.write('awards', list);
+            window.CHIShell.toast(allIn ? 'Removed from My plan.' : g.count + ' papers added to My plan.');
+            self.forceUpdate();
+          },
+          open: function () {
+            self.setState({ tab: 'bp', view: 'days', day: g.day, topics: {}, query: '' });
+            var first = 'paper-' + g.ids[0], tries = 0;
+            var t = setInterval(function () {
+              var el = document.getElementById(first);
+              if (el || ++tries > 40) {
+                clearInterval(t);
+                if (el) {
+                  el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                  g.ids.forEach(function (id) { var c = document.getElementById('paper-' + id); if (c) { c.classList.add('aw-flash'); setTimeout(function () { c.classList.remove('aw-flash'); }, 1600); } });
+                }
+              }
+            }, 50);
+          } };
+      });
 
     var isHM = st.tab === 'hm';
     var savedCount = all.filter(function (p) { return p.saved; }).length;
