@@ -241,7 +241,7 @@ body.chi-shell-body #recommendation-catalog-title.page-hero-title {
 .content-type.talk { background: var(--orange); }
 .content-lens { color: var(--muted); font-size: 11px; font-weight: 500; }
 .content-recommendation-card h3 { margin: 16px 0 7px; font-size: 18px; line-height: 1.25; letter-spacing: -.02em; }
-.content-title-button { padding: 0; border: 0; color: inherit; background: transparent; font-size: inherit; font-weight: 760; line-height: inherit; letter-spacing: inherit; text-align: left; cursor: pointer; }
+.content-title-button { padding: 0; border: 0; color: inherit; background: transparent; font-size: inherit; font-weight: 500; line-height: inherit; letter-spacing: inherit; text-align: left; cursor: pointer; }
 .content-title-button:hover { color: var(--purple-strong); text-decoration: underline; text-underline-offset: 4px; }
 .content-authors { margin: 0; color: var(--ink); font-size: 12px; font-weight: 500; }
 .content-recommendation-card .content-meta { margin: 0; color: var(--muted); font-size: 12px; }
@@ -262,7 +262,7 @@ body.chi-shell-body #recommendation-catalog-title.page-hero-title {
 .detail-back { padding: 0; border: 0; color: var(--purple-strong); background: transparent; font-weight: 500; cursor: pointer; }
 .detail-hero { margin-top: 30px; padding: 42px; border: 1px solid var(--line); background: #fff; }
 .detail-hero h1 { max-width: 940px; margin-top: 22px; font-size: clamp(38px, 4.2vw, 58px); }
-.detail-authors { margin: 25px 0 0; font-size: 16px; font-weight: 780; }
+.detail-authors { margin: 25px 0 0; font-size: 16px; font-weight: 500; }
 .detail-meta { margin: 8px 0 0; color: var(--muted); font-size: 13px; }
 .detail-reason { max-width: 760px; margin-top: 24px; padding: 17px; border-left: 4px solid var(--purple); background: var(--purple-soft); }
 .detail-reason span { color: var(--purple-strong); font-size: 10px; font-weight: 500; letter-spacing: .1em; }
@@ -360,7 +360,7 @@ footer a { color: var(--purple-strong); font-weight: 500; }
 .save-dialog h2 { margin: 8px 0 6px; font-size: 28px; }
 .save-dialog > form > p { margin: 0; color: var(--muted); }
 .save-dialog fieldset { padding: 0; margin: 24px 0 0; border: 0; }
-.save-dialog legend, .note-field { display: block; margin-bottom: 10px; font-size: 13px; font-weight: 780; }
+.save-dialog legend, .note-field { display: block; margin-bottom: 10px; font-size: 13px; font-weight: 500; }
 .choice-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .choice-option input { position: absolute; opacity: 0; pointer-events: none; }
 .choice-option span { min-height: 44px; display: flex; align-items: center; padding: 10px 12px; border: 1px solid var(--line); color: #4d4f5b; font-size: 12px; cursor: pointer; }
@@ -374,7 +374,7 @@ footer a { color: var(--purple-strong); font-weight: 500; }
 .bulk-selected-list small { color: var(--muted); font-size: 12px; text-align: right; }
 .note-field { margin-top: 22px; }
 .note-field textarea { display: block; margin-top: 10px; padding: 12px; resize: vertical; }
-.other-reason-field { display: block; margin-top: 12px; font-weight: 780; }
+.other-reason-field { display: block; margin-top: 12px; font-weight: 500; }
 .other-reason-field textarea { display: block; margin-top: 10px; padding: 12px; resize: vertical; }
 #otherReason::placeholder, #privateNote::placeholder { color: rgba(0,0,0, .42); font-weight: 400; opacity: 1; }
 #saveDialog form, #saveDialog form * { font-size: 14px; }
@@ -477,6 +477,29 @@ body.chi-shell-body h3, body.chi-shell-body h4 { font-weight: 500 !important; }
 .content-type.talk { background: transparent; color: #000; box-shadow: inset 0 0 0 1px #000; }
 .search-box { border-width: 1px; }
 .search-suggestions, .interest-bar, .select-person, .select-content, .close-button { box-shadow: none; }
+
+/* ---- Unified cards (same as Awards): +/› actions, tooltips, hover highlight ---- */
+.person-card, .content-recommendation-card { transition: background-color .18s ease, border-color .18s ease, box-shadow .18s ease; }
+.person-card { padding: 16px 56px 16px 16px; min-height: 150px; }
+.person-card:hover, .person-card:focus-within,
+.recommendation-person-card:hover, .recommendation-person-card:focus-within,
+.content-recommendation-card:hover, .content-recommendation-card:focus-within { transform: none; border-color: #9a9a9a; background: #f2f2f2; box-shadow: 0 8px 20px rgba(0,0,0,.08); }
+.person-card.selected, .content-recommendation-card.selected { border: 1px solid #000; padding: 16px 56px 16px 16px; }
+.recommendation-person-card.selected { padding: 16px 48px 40px 16px; }
+.person-card.selected .select-person, .content-recommendation-card.selected .select-content { color: #fff; border-color: #000; background: #000; }
+.select-person:hover, .select-content:hover { border-color: #000; }
+.person-card .person-head { padding-right: 0; }
+.person-card .person-touchpoint-line { margin-top: 12px; padding-right: 8px; white-space: normal; overflow: visible; }
+.person-card .person-touchpoint-line span:last-child { white-space: normal; overflow: visible; }
+.person-card .person-actions { position: absolute; right: 14px; bottom: 12px; display: block; margin: 0; padding: 0; }
+.go-arrow { display: inline-grid; place-items: center; width: 28px; min-width: 28px; height: 44px; min-height: 44px; padding: 0; border: 0; color: #000 !important; background: transparent !important; font-size: 34px; font-weight: 400; line-height: 1; cursor: pointer; transition: transform .15s; }
+.go-arrow:hover { transform: translateX(3px); }
+.select-person, .select-content, .go-arrow { position: absolute; }
+.person-actions .go-arrow, .recommendation-actions .go-arrow { position: relative; }
+[data-tip]::after { content: attr(data-tip); position: absolute; bottom: calc(100% + 6px); right: 0; padding: 5px 8px; background: #000; color: #fff; font: 400 11px/1.2 var(--mono); letter-spacing: .02em; white-space: nowrap; pointer-events: none; opacity: 0; transform: translateY(2px); transition: opacity .12s, transform .12s; z-index: 5; }
+[data-tip]:hover::after, [data-tip]:focus-visible::after { opacity: 1; transform: none; }
+.recommendation-filter-bar select, .recommendation-filter-bar input { font-family: var(--sans) !important; letter-spacing: 0 !important; text-transform: none !important; }
+.person-card { padding-bottom: 40px; }
 </style>
   </head>
   <body data-page="people">
@@ -1428,15 +1451,14 @@ function personCard(person) {
   const isSelected = state.selected.has(person.id);
   return `
     <article class="person-card ${isSelected ? "selected" : ""}" data-person-id="${person.id}">
-      <button class="select-person" type="button" aria-label="${isSelected ? "Deselect" : "Select"} ${escapeHtml(person.name)}" aria-pressed="${isSelected}">${isSelected ? "✓" : "+"}</button>
+      <button class="select-person" type="button" aria-label="${isSelected ? "Deselect" : "Select"} ${escapeHtml(person.name)}" aria-pressed="${isSelected}" data-tip="${isSelected ? "Deselect" : "Select to add to My People"}">${isSelected ? "✓" : "+"}</button>
       <div class="person-head">
         ${personAvatar(person)}
         <div><h3 class="person-name">${escapeHtml(person.name)}</h3><p class="affiliation">${escapeHtml(person.affiliation)}</p></div>
       </div>
-      ${personCardTags(person)}
-      <p class="person-touchpoint-line"><span aria-hidden="true">◷</span><span>${escapeHtml(person.touchpoint)}</span></p>
+      <p class="person-touchpoint-line"><span>${escapeHtml(person.touchpoint)}</span></p>
       <div class="person-actions">
-        <button class="primary-button view-details" type="button">View details</button>
+        <button class="go-arrow view-details" type="button" aria-label="View details for ${escapeHtml(person.name)}" data-tip="View details"><span aria-hidden="true">›</span></button>
       </div>
     </article>`;
 }
@@ -1646,15 +1668,14 @@ function recommendationPersonCard(person) {
   const isSelected = state.selected.has(person.id);
   return `
     <article class="person-card recommendation-person-card ${isSelected ? "selected" : ""}" data-person-id="${person.id}">
-      <button class="select-person rec-select-person" type="button" aria-label="${isSelected ? "Deselect" : "Select"} ${escapeHtml(person.name)}" aria-pressed="${isSelected}">${isSelected ? "✓" : "+"}</button>
+      <button class="select-person rec-select-person" type="button" aria-label="${isSelected ? "Deselect" : "Select"} ${escapeHtml(person.name)}" aria-pressed="${isSelected}" data-tip="${isSelected ? "Deselect" : "Select to add to My People"}">${isSelected ? "✓" : "+"}</button>
       <div class="person-head">
         ${personAvatar(person)}
         <div><h3 class="person-name">${escapeHtml(person.name)}</h3><p class="affiliation">${escapeHtml(person.affiliation)}</p></div>
       </div>
-      ${personCardTags(person)}
-      <p class="person-touchpoint-line"><span aria-hidden="true">◷</span><span>${escapeHtml(person.touchpoint)}</span></p>
+      <p class="person-touchpoint-line"><span>${escapeHtml(person.touchpoint)}</span></p>
       <div class="person-actions">
-        <button class="rec-details" type="button" aria-label="View details for ${escapeHtml(person.name)}"><span aria-hidden="true">›</span></button>
+        <button class="rec-details go-arrow" type="button" aria-label="View details for ${escapeHtml(person.name)}" data-tip="View details"><span aria-hidden="true">›</span></button>
       </div>
     </article>`;
 }
@@ -1663,13 +1684,13 @@ function contentRecommendationCard(item) {
   const isSelected = state.selectedContent.has(item.id);
   return `
     <article class="content-recommendation-card ${isSelected ? "selected" : ""}" data-recommendation-id="content:${item.id}" data-content-id="${item.id}">
-      <button class="select-content" type="button" aria-label="${isSelected ? "Deselect" : "Select"} ${escapeHtml(item.title)}" aria-pressed="${isSelected}">${isSelected ? "✓" : "+"}</button>
+      <button class="select-content" type="button" aria-label="${isSelected ? "Deselect" : "Select"} ${escapeHtml(item.title)}" aria-pressed="${isSelected}" data-tip="${isSelected ? "Deselect" : "Select to add to My Plan"}">${isSelected ? "✓" : "+"}</button>
       <div class="content-type-row"><span class="content-type ${item.type.toLowerCase()}">${item.type.toUpperCase()}</span></div>
       <h3><button class="content-title-button" type="button">${escapeHtml(item.title)}</button></h3>
       <p class="content-authors">${escapeHtml(item.authors)}</p>
       <p class="affiliation">${escapeHtml(item.meta.replace(/^[^·]+·\s*/, ""))}</p>
       <div class="recommendation-actions">
-        <button class="content-details" type="button" aria-label="View details for ${escapeHtml(item.title)}"><span aria-hidden="true">›</span></button>
+        <button class="content-details go-arrow" type="button" aria-label="View details for ${escapeHtml(item.title)}" data-tip="View details"><span aria-hidden="true">›</span></button>
       </div>
     </article>`;
 }
