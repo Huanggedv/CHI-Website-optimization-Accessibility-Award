@@ -279,3 +279,18 @@ body.chi-shell-body .ui-card.is-link:hover, body.chi-shell-body .ui-card.is-link
 /* Square corners on every control, including the browser's own defaults (Safari rounds selects and search fields) */
 :where(body.chi-shell-body) :where(input, select, textarea, button) { border-radius: 0; }
 :where(body.chi-shell-body) :where(input[type="search"]) { -webkit-appearance: none; appearance: none; }
+
+/* Sidebar: profile + language switch (current language shown right of the name) */
+.chi-me { position: relative; display: flex; align-items: center; gap: 6px; }
+.chi-me > a { flex: 1; min-width: 0; }
+.chi-me > a > span:last-child { min-width: 0; }
+.chi-me b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.chi-lang { position: relative; flex: none; min-width: 40px; height: 32px; padding: 0 8px; border: 1px solid #e5e5e5; border-radius: 0; background: #fff; color: #000; font: 400 12px/1 var(--mono); letter-spacing: .04em; cursor: pointer; }
+.chi-lang:hover, .chi-lang[aria-expanded="true"] { border-color: #000; }
+.chi-lang-menu { position: absolute; left: 0; right: 0; bottom: calc(100% + 6px); z-index: 50; max-height: min(420px, 60vh); overflow-y: auto; margin: 0; padding: 4px 0; list-style: none; border: 1px solid #000; background: #fff; }
+.chi-lang-menu li { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; padding: 9px 12px; color: #000; font-size: 14px; cursor: pointer; }
+.chi-lang-menu li small { color: #6b6b6b; font-size: 11px; }
+.chi-lang-menu li:hover, .chi-lang-menu li:focus { outline: none; background: #f2f2f2; }
+.chi-lang-menu li[aria-selected="true"] { color: #fff; background: #000; }
+.chi-lang-menu li[aria-selected="true"] small { color: rgba(255,255,255,.7); }
+.chi-lang[aria-expanded="true"]::after { display: none !important; }

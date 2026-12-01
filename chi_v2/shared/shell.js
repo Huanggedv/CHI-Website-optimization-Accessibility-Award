@@ -60,8 +60,48 @@
     p = p || profile(); if (!p) return '';
     return [ROLES[p.role] || '', p.firstTime ? 'First CHI' : '', p.presenting ? 'Presenting' : ''].filter(Boolean).join(' · ');
   }
+  /* Languages: [code, native name, short label, English name]. Nav labels are translated; page content is English for now. */
+  var LANGS = [
+    ['en', 'English', 'EN', 'English'], ['zh-Hans', '简体中文', '简', 'Chinese (Simplified)'], ['zh-Hant', '繁體中文', '繁', 'Chinese (Traditional)'],
+    ['es', 'Español', 'ES', 'Spanish'], ['fr', 'Français', 'FR', 'French'], ['de', 'Deutsch', 'DE', 'German'],
+    ['ja', '日本語', '日', 'Japanese'], ['ko', '한국어', '한', 'Korean'], ['pt', 'Português', 'PT', 'Portuguese'],
+    ['it', 'Italiano', 'IT', 'Italian'], ['ru', 'Русский', 'RU', 'Russian'], ['ar', 'العربية', 'AR', 'Arabic'],
+    ['hi', 'हिन्दी', 'HI', 'Hindi'], ['vi', 'Tiếng Việt', 'VI', 'Vietnamese'], ['tr', 'Türkçe', 'TR', 'Turkish'], ['id', 'Bahasa Indonesia', 'ID', 'Indonesian']
+  ];
+  var NAV_I18N = {
+    'zh-Hans': ['日程', '地图', '人物', '推荐', '奖项', '无障碍', '我的'],
+    'zh-Hant': ['議程', '地圖', '人物', '推薦', '獎項', '無障礙', '我的'],
+    es: ['Programa', 'Mapa', 'Personas', 'Recomendaciones', 'Premios', 'Accesibilidad', 'Mi espacio'],
+    fr: ['Programme', 'Plan', 'Personnes', 'Recommandations', 'Prix', 'Accessibilité', 'Mon espace'],
+    de: ['Programm', 'Karte', 'Personen', 'Empfehlungen', 'Auszeichnungen', 'Barrierefreiheit', 'Mein Bereich'],
+    ja: ['プログラム', 'マップ', '人', 'おすすめ', '受賞', 'アクセシビリティ', 'マイ'],
+    ko: ['프로그램', '지도', '사람들', '추천', '수상', '접근성', '마이'],
+    pt: ['Programa', 'Mapa', 'Pessoas', 'Recomendações', 'Prêmios', 'Acessibilidade', 'Meu espaço'],
+    it: ['Programma', 'Mappa', 'Persone', 'Consigli', 'Premi', 'Accessibilità', 'Il mio spazio'],
+    ru: ['Программа', 'Карта', 'Люди', 'Рекомендации', 'Награды', 'Доступность', 'Моё'],
+    ar: ['البرنامج', 'الخريطة', 'الأشخاص', 'التوصيات', 'الجوائز', 'إمكانية الوصول', 'مساحتي'],
+    hi: ['कार्यक्रम', 'नक्शा', 'लोग', 'सुझाव', 'पुरस्कार', 'सुलभता', 'मेरा'],
+    vi: ['Chương trình', 'Bản đồ', 'Mọi người', 'Gợi ý', 'Giải thưởng', 'Hỗ trợ tiếp cận', 'Của tôi'],
+    tr: ['Program', 'Harita', 'Kişiler', 'Öneriler', 'Ödüller', 'Erişilebilirlik', 'Benim'],
+    id: ['Program', 'Peta', 'Orang', 'Rekomendasi', 'Penghargaan', 'Aksesibilitas', 'Milik saya']
+  };
+  function langInfo(code) { for (var i = 0; i < LANGS.length; i++) if (LANGS[i][0] === code) return LANGS[i]; return LANGS[0]; }
+  function guessLang() {
+    var n = (navigator.language || 'en').toLowerCase();
+    if (/^zh-(tw|hk|mo|hant)/.test(n)) return 'zh-Hant';
+    if (/^zh/.test(n)) return 'zh-Hans';
+    var two = n.slice(0, 2); return langInfo(two)[0] === two ? two : 'en';
+  }
+  function lang() {
+    try { var v = JSON.parse(localStorage.getItem('chi-lang')); if (v && langInfo(v)[0] === v) return v; } catch (e) { /* ignore */ }
+    return guessLang();
+  }
+  function setLang(code) {
+    try { localStorage.setItem('chi-lang', JSON.stringify(langInfo(code)[0])); } catch (e) { /* ignore */ }
+    window.dispatchEvent(new CustomEvent('chi-store', { detail: { key: 'chi-lang' } }));
+  }
   window.CHIStore = { KEYS: KEYS, read: read, write: write, toggle: toggle, interests: interests, myCount: myCount, root: ROOT,
-    ROLES: ROLES, profile: profile, profileLabel: profileLabel };
+    ROLES: ROLES, profile: profile, profileLabel: profileLabel, LANGS: LANGS, lang: lang, setLang: setLang, langInfo: langInfo };
 
   /* ---------------- first visit → welcome ---------------- */
   if (page === 'welcome') { window.CHIShell = { root: ROOT, page: page }; return; }
@@ -142,13 +182,63 @@
   function refreshMe() {
     var el = document.getElementById('chiMe'), p = profile(); if (!el) return;
     var esc = function (t) { return String(t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+    var L = langInfo(lang());
+    var langBtn = '<button type="button" class="chi-lang" aria-haspopup="listbox" aria-expanded="false" aria-label="Language: ' + esc(L[3]) + '. Change language" data-tip="' + esc(L[1]) + '">' + esc(L[2]) + '</button>' +
+      '<ul class="chi-lang-menu" role="listbox" aria-label="Language" hidden>' + LANGS.map(function (l) {
+        return '<li role="option" tabindex="-1" data-lang="' + l[0] + '" aria-selected="' + (l[0] === L[0]) + '"><span lang="' + l[0] + '">' + esc(l[1]) + '</span><small>' + esc(l[3]) + '</small></li>';
+      }).join('') + '</ul>';
     el.innerHTML = p
       ? '<a href="' + ROOT + 'welcome/?edit=1"><span class="chi-me-initials" aria-hidden="true">' + esc(p.name.trim().split(/\s+/).map(function (w) { return w.charAt(0); }).slice(0, 2).join('').toUpperCase()) + '</span>' +
-        '<span><b>' + esc(p.name) + '</b><small>' + esc(ROLES[p.role] || 'Edit profile') + '</small></span></a>'
+        '<span><b>' + esc(p.name) + '</b><small>' + esc(ROLES[p.role] || 'Edit profile') + '</small></span></a>' + langBtn
       : '<a class="chi-me-signup" href="' + ROOT + 'welcome/?next=' + encodeURIComponent(location.pathname.slice(new URL(ROOT).pathname.length)) + '"><b>Create your profile</b><small>Personalise Program and People</small></a>';
   }
   refreshMe();
   window.addEventListener('chi-store', refreshMe);
+
+  /* ---------------- language ---------------- */
+  var NAV_ORDER = ['program', 'map', 'people', 'recommendations', 'awards', 'accessibility', 'my'];
+  var NAV_EN = ['Program', 'Map', 'People', 'Recommendations', 'Awards', 'Accessibility', 'My'];
+  function applyLang() {
+    var code = lang(), words = NAV_I18N[code] || NAV_EN;
+    document.documentElement.lang = code;
+    NAV_ORDER.forEach(function (id, i) {
+      var a = side.querySelector('[data-nav="' + id + '"] > span:not(.chi-badge)');
+      if (a) a.textContent = words[i];
+    });
+  }
+  applyLang();
+  window.addEventListener('chi-store', function (e) { if (!e.detail || e.detail.key === 'chi-lang') applyLang(); });
+  function closeLang() {
+    var m = side.querySelector('.chi-lang-menu'), b = side.querySelector('.chi-lang');
+    if (m) m.hidden = true; if (b) b.setAttribute('aria-expanded', 'false');
+  }
+  side.addEventListener('click', function (e) {
+    var b = e.target.closest('.chi-lang');
+    if (b) {
+      e.preventDefault();
+      var m = side.querySelector('.chi-lang-menu'), open = m.hidden;
+      m.hidden = !open; b.setAttribute('aria-expanded', String(open));
+      if (open) { var cur = m.querySelector('[aria-selected="true"]') || m.firstChild; cur.focus(); cur.scrollIntoView({ block: 'nearest' }); }
+      return;
+    }
+    var o = e.target.closest('[data-lang]');
+    if (o) {
+      var code = o.getAttribute('data-lang');
+      setLang(code);
+      var pr = profile(); if (pr) { pr.lang = code; write('profile', pr); }
+      if (window.CHIShell) window.CHIShell.toast(langInfo(code)[1]);
+      closeLang(); var nb = side.querySelector('.chi-lang'); if (nb) nb.focus();
+    }
+  });
+  side.addEventListener('keydown', function (e) {
+    var m = side.querySelector('.chi-lang-menu'); if (!m || m.hidden) return;
+    var items = [].slice.call(m.querySelectorAll('[data-lang]')), i = items.indexOf(document.activeElement);
+    if (e.key === 'Escape') { e.preventDefault(); closeLang(); side.querySelector('.chi-lang').focus(); }
+    else if (e.key === 'ArrowDown') { e.preventDefault(); (items[i + 1] || items[0]).focus(); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); (items[i - 1] || items[items.length - 1]).focus(); }
+    else if (e.key === 'Enter' || e.key === ' ') { if (i >= 0) { e.preventDefault(); items[i].click(); } }
+  });
+  document.addEventListener('pointerdown', function (e) { if (!e.target.closest('.chi-me')) closeLang(); });
   window.addEventListener('pageshow', refreshMe);
 
   function refreshCount() { var el = document.getElementById('chiMyCount'); if (el) el.textContent = String(myCount()); }

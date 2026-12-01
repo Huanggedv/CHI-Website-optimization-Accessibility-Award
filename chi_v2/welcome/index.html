@@ -94,6 +94,9 @@ input[type=text]:focus, input[type=email]:focus { outline: none; border-color: v
 }
 .eyebrow, .group legend { font-family: var(--mono); font-weight: 400; letter-spacing: .04em; }
 .btn:hover { background: #333; }
+.field select { width: 100%; height: 48px; margin: 0; padding: 0 40px 0 14px; border: 1px solid var(--line); border-radius: 0; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23000' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right 16px center; -webkit-appearance: none; appearance: none; color: var(--ink); font: 500 16px/1 var(--sans); }
+.field select:focus { outline: none; border-color: #000; }
+#view h1 + form { margin-top: 28px; }
 </style>
 </head>
 <body data-page="welcome">
@@ -102,9 +105,8 @@ input[type=text]:focus, input[type=email]:focus { outline: none; border-color: v
   <aside class="side">
     <a class="brand" href="../program/"><span class="brand-mark" aria-hidden="true">CHI</span><span><b>CHI 2027</b><small>Pittsburgh · May 10–14</small></span></a>
     <h2>Make CHI <em>yours.</em></h2>
-    <p class="side-sub">Tell us a little about you. We’ll shape your plan, recommendations and the people worth meeting.</p>
+    <p class="side-sub">Shape your plan, picks and people.</p>
     <ol class="steps" id="steps"><li>About you</li><li>Your role</li><li>Interests</li></ol>
-    <p class="side-foot">This is not conference registration. Your profile stays in this browser.</p>
   </aside>
   <div class="pane">
     <header class="top">
@@ -128,7 +130,7 @@ input[type=text]:focus, input[type=email]:focus { outline: none; border-color: v
   var old = STORE.profile() || {};
   var interestsNow = STORE.read('interests') || {};
   var draft = {
-    name: old.name || '', email: old.email || '', role: old.role || '',
+    name: old.name || '', email: old.email || '', role: old.role || '', lang: STORE.lang(),
     firstTime: !!old.firstTime, presenting: !!old.presenting,
     interests: old.name ? [interestsNow.primary].concat(interestsNow.explore || []).filter(Boolean) : []
   };
@@ -147,7 +149,6 @@ input[type=text]:focus, input[type=email]:focus { outline: none; border-color: v
       b.setAttribute('aria-pressed', String(on));
       b.setAttribute('aria-disabled', String(full && !on));
     });
-    document.getElementById('count').textContent = n ? n + ' of 4 selected' + (full ? ' · unselect one to pick another' : '') : 'Nothing selected yet';
     document.getElementById('finish').disabled = !n;
   }
 
@@ -155,15 +156,14 @@ input[type=text]:focus, input[type=email]:focus { outline: none; border-color: v
     var html = '';
     if (step === 1) {
       html = progress(1) + '<p class="eyebrow">Step 1 of 3</p><h1>' + (EDIT ? 'Your profile' : 'Welcome to CHI 2027') + '</h1>' +
-        '<p class="lede">Takes about 30 seconds. You can change everything later.</p>' +
         '<form id="f" novalidate><label class="field">Name<input type="text" id="name" autocomplete="name" value="' + esc(draft.name) + '" required></label>' +
         '<p class="err" id="nameErr" hidden>Please enter your name.</p>' +
-        '<label class="field">Email <span>(optional, to keep your plan across devices)</span><input type="email" id="email" autocomplete="email" value="' + esc(draft.email) + '"></label>' +
+        '<label class="field">Email (optional)<input type="email" id="email" autocomplete="email" value="' + esc(draft.email) + '"></label>' +
+        '<label class="field">Language<select id="lang">' + STORE.LANGS.map(function (l) { return '<option value="' + l[0] + '"' + (draft.lang === l[0] ? ' selected' : '') + '>' + esc(l[1]) + (l[0] === 'en' ? '' : ' · ' + esc(l[3])) + '</option>'; }).join('') + '</select></label>' +
         '<div class="actions"><span></span><button class="btn" type="submit">Continue →</button></div></form>';
     } else if (step === 2) {
       var card = function (r) { return '<label class="card"><input type="radio" name="role" value="' + r[0] + '"' + (draft.role === r[0] ? ' checked' : '') + '><b>' + r[1] + '</b><small>' + r[2] + '</small></label>'; };
       html = progress(2) + '<p class="eyebrow">Step 2 of 3</p><h1>What best describes you?</h1>' +
-        '<p class="lede">We use this to suggest people and sessions. You can change it later.</p>' +
         '<form id="f"><fieldset class="group"><legend>Student</legend><div class="cards">' + STUDENT.map(card).join('') + '</div></fieldset>' +
         '<fieldset class="group"><legend>Not a student</legend><div class="cards">' + OTHER.map(card).join('') + '</div></fieldset>' +
         '<div class="checks"><label class="check"><input type="checkbox" id="first"' + (draft.firstTime ? ' checked' : '') + '>This is my first CHI</label>' +
@@ -171,12 +171,12 @@ input[type=text]:focus, input[type=email]:focus { outline: none; border-color: v
         '<div class="actions"><button class="ghost" type="button" data-back>← Back</button><button class="btn" type="submit" id="go"' + (draft.role ? '' : ' disabled') + '>Continue →</button></div></form>';
     } else if (step === 3) {
       html = progress(3) + '<p class="eyebrow">Step 3 of 3</p><h1>What are you interested in?</h1>' +
-        '<p class="lede">Pick up to 4 topics. You can change them anytime from Interests on Program or People.</p>' +
+        '<p class="lede">Pick up to 4.</p>' +
         '<div class="chips" role="group" aria-label="Interests">' + CHI.availableInterests.map(function (t) {
           return '<button class="chip" type="button" data-int="' + esc(t) + '" aria-pressed="false">' + esc(t) + '</button>';
-        }).join('') + '</div><p class="hint" id="count"></p>' +
+        }).join('') + '</div>' +
         '<div class="actions"><button class="ghost" type="button" data-back>← Back</button><button class="btn" type="button" id="finish">' + (EDIT ? 'Save' : 'Finish and show me around') + '</button></div>' +
-        (EDIT ? '<p class="reset"><a href="' + ROOT + 'program/?tour=1">Replay the tour</a> · <a href="#" id="reset">Reset demo</a> (clear profile and show sign-up on next visit)</p>' : '');
+        (EDIT ? '<p class="reset"><a href="' + ROOT + 'program/?tour=1">Replay the tour</a> · <a href="#" id="reset">Reset demo</a></p>' : '');
     }
     view.innerHTML = html;
     if (step === 3) syncInterests();
@@ -191,7 +191,8 @@ input[type=text]:focus, input[type=email]:focus { outline: none; border-color: v
   }
 
   function save() {
-    STORE.write('profile', { name: draft.name.trim(), email: draft.email.trim(), role: draft.role, firstTime: draft.firstTime, presenting: draft.presenting, updatedAt: new Date().toISOString() });
+    STORE.setLang(draft.lang);
+    STORE.write('profile', { name: draft.name.trim(), email: draft.email.trim(), role: draft.role, lang: draft.lang, firstTime: draft.firstTime, presenting: draft.presenting, updatedAt: new Date().toISOString() });
     var main = draft.interests[0];
     STORE.write('interests', { primary: main, explore: draft.interests.filter(function (x) { return x !== main; }) });
     try { localStorage.setItem(STORE.KEYS.welcome, JSON.stringify('done')); } catch (e) { /* ignore */ }
@@ -201,7 +202,7 @@ input[type=text]:focus, input[type=email]:focus { outline: none; border-color: v
   view.addEventListener('submit', function (e) {
     e.preventDefault();
     if (step === 1) {
-      draft.name = document.getElementById('name').value; draft.email = document.getElementById('email').value;
+      draft.name = document.getElementById('name').value; draft.email = document.getElementById('email').value; draft.lang = document.getElementById('lang').value;
       if (!draft.name.trim()) { document.getElementById('nameErr').hidden = false; document.getElementById('name').focus(); return; }
       step = 2; render();
     } else if (step === 2 && draft.role) { step = 3; render(); }
