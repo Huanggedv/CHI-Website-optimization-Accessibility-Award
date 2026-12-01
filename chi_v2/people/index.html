@@ -24,7 +24,7 @@
   --green-soft: #f2f2f2;
   --orange: #4d4d4d;
   --orange-soft: #f2f2f2;
-  --shadow: none;
+  --shadow: 0 18px 50px rgba(0,0,0, 0.13);
   font-family: var(--sans);
   color: var(--ink);
   background: var(--canvas);
@@ -107,7 +107,7 @@ body.chi-shell-body #recommendation-catalog-title.page-hero-title {
 .filter-label { color: var(--muted); font-size: 11px; font-weight: 500; text-transform: uppercase; letter-spacing: .07em; }
 .filter-row { display: flex; flex-wrap: wrap; gap: 8px; }
 .filter-chip { min-height: 32px; padding: 0 12px; border: 1px solid var(--line); border-radius: 0; color: #333333; background: #fff; font-size: 11px; font-weight: 500; cursor: pointer; }
-.filter-chip:hover { border-color: #a9a4ef; }
+.filter-chip:hover { border-color: #000000; }
 .filter-chip.active { color: var(--purple-strong); border-color: var(--purple); background: var(--purple-soft); }
 .results-toolbar { display: flex; align-items: center; justify-content: space-between; margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--line); }
 .results-toolbar p { margin: 0; color: var(--muted); font-size: 13px; }
@@ -129,7 +129,7 @@ body.chi-shell-body #recommendation-catalog-title.page-hero-title {
 .alphabet-rail button.active { color: #fff; background: var(--deep); font-weight: 500; }
 .alphabet-rail button:disabled { color: #d9d9d9; cursor: default; }
 .person-card { position: relative; display: flex; flex-direction: column; min-height: 0; padding: 16px; border: 1px solid var(--line); background: #fff; transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease; }
-.person-card:hover { transform: translateY(-2px); border-color: #b6b1ee; box-shadow: 0 12px 28px rgba(0,0,0, .08); }
+.person-card:hover { transform: translateY(-2px); border-color: #000000; box-shadow: 0 12px 28px rgba(0,0,0, .08); }
 .person-card.selected { border: 2px solid var(--purple); padding: 15px; }
 .select-person { position: absolute; top: 16px; right: 16px; width: 32px; height: 32px; border: 1px solid var(--line); border-radius: 0; background: #fff; cursor: pointer; }
 .person-card.selected .select-person { color: #fff; border-color: var(--purple); background: var(--purple); }
@@ -241,7 +241,7 @@ body.chi-shell-body #recommendation-catalog-title.page-hero-title {
 .content-type.talk { background: var(--orange); }
 .content-lens { color: var(--muted); font-size: 11px; font-weight: 500; }
 .content-recommendation-card h3 { margin: 16px 0 7px; font-size: 18px; line-height: 1.25; letter-spacing: -.02em; }
-.content-title-button { padding: 0; border: 0; color: inherit; background: transparent; font-size: inherit; font-weight: 500; line-height: inherit; letter-spacing: inherit; text-align: left; cursor: pointer; }
+.content-title-button { padding: 0; border: 0; color: inherit; background: transparent; font-size: inherit; font-weight: 760; line-height: inherit; letter-spacing: inherit; text-align: left; cursor: pointer; }
 .content-title-button:hover { color: var(--purple-strong); text-decoration: underline; text-underline-offset: 4px; }
 .content-authors { margin: 0; color: var(--ink); font-size: 12px; font-weight: 500; }
 .content-recommendation-card .content-meta { margin: 0; color: var(--muted); font-size: 12px; }
@@ -262,7 +262,7 @@ body.chi-shell-body #recommendation-catalog-title.page-hero-title {
 .detail-back { padding: 0; border: 0; color: var(--purple-strong); background: transparent; font-weight: 500; cursor: pointer; }
 .detail-hero { margin-top: 30px; padding: 42px; border: 1px solid var(--line); background: #fff; }
 .detail-hero h1 { max-width: 940px; margin-top: 22px; font-size: clamp(38px, 4.2vw, 58px); }
-.detail-authors { margin: 25px 0 0; font-size: 16px; font-weight: 500; }
+.detail-authors { margin: 25px 0 0; font-size: 16px; font-weight: 780; }
 .detail-meta { margin: 8px 0 0; color: var(--muted); font-size: 13px; }
 .detail-reason { max-width: 760px; margin-top: 24px; padding: 17px; border-left: 4px solid var(--purple); background: var(--purple-soft); }
 .detail-reason span { color: var(--purple-strong); font-size: 10px; font-weight: 500; letter-spacing: .1em; }
@@ -360,7 +360,7 @@ footer a { color: var(--purple-strong); font-weight: 500; }
 .save-dialog h2 { margin: 8px 0 6px; font-size: 28px; }
 .save-dialog > form > p { margin: 0; color: var(--muted); }
 .save-dialog fieldset { padding: 0; margin: 24px 0 0; border: 0; }
-.save-dialog legend, .note-field { display: block; margin-bottom: 10px; font-size: 13px; font-weight: 500; }
+.save-dialog legend, .note-field { display: block; margin-bottom: 10px; font-size: 13px; font-weight: 780; }
 .choice-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .choice-option input { position: absolute; opacity: 0; pointer-events: none; }
 .choice-option span { min-height: 44px; display: flex; align-items: center; padding: 10px 12px; border: 1px solid var(--line); color: #4d4f5b; font-size: 12px; cursor: pointer; }
@@ -374,7 +374,7 @@ footer a { color: var(--purple-strong); font-weight: 500; }
 .bulk-selected-list small { color: var(--muted); font-size: 12px; text-align: right; }
 .note-field { margin-top: 22px; }
 .note-field textarea { display: block; margin-top: 10px; padding: 12px; resize: vertical; }
-.other-reason-field { display: block; margin-top: 12px; font-weight: 500; }
+.other-reason-field { display: block; margin-top: 12px; font-weight: 780; }
 .other-reason-field textarea { display: block; margin-top: 10px; padding: 12px; resize: vertical; }
 #otherReason::placeholder, #privateNote::placeholder { color: rgba(0,0,0, .42); font-weight: 400; opacity: 1; }
 #saveDialog form, #saveDialog form * { font-size: 14px; }
@@ -477,7 +477,6 @@ body.chi-shell-body h3, body.chi-shell-body h4 { font-weight: 500 !important; }
 .content-type.talk { background: transparent; color: #000; box-shadow: inset 0 0 0 1px #000; }
 .search-box { border-width: 1px; }
 .search-suggestions, .interest-bar, .select-person, .select-content, .close-button { box-shadow: none; }
-.recommendation-filter-bar select, .recommendation-filter-bar input { font-family: var(--sans) !important; letter-spacing: 0 !important; text-transform: none !important; }
 </style>
   </head>
   <body data-page="people">
@@ -785,7 +784,7 @@ const mapHref = room => `../map/?room=${encodeURIComponent(room)}`;
 const peopleBase = [
   {
     id: "maya-chen", author: "Maya Chen", initials: "MC", name: "Dr. Maya Chen", affiliation: "Carnegie Mellon University",
-    color: "#314f44", topics: ["Human-AI Interaction", "Accessibility"], relations: ["Adjacent field", "Shared method"],
+    color: "#000000", topics: ["Human-AI Interaction", "Accessibility"], relations: ["Adjacent field", "Shared method"],
     role: "Paper author", roleDetail: "Presenting a paper on contrastive explanations for AI decisions.",
     why: "Maya studies shared control through an accessibility lens—useful for questioning who can understand and override an AI system.",
     bridge: "Your HAI focus ↔ Maya’s accessibility framework", community: "Mixed-Initiative Systems · Accessible Computing",
@@ -793,7 +792,7 @@ const peopleBase = [
   },
   {
     id: "samira-okafor", author: "Samira Okafor", initials: "SO", name: "Samira Okafor", affiliation: "University of Edinburgh",
-    color: "#a54b25", topics: ["Human-AI Interaction", "Critical Design"], relations: ["Adjacent field", "Same session"],
+    color: "#000000", topics: ["Human-AI Interaction", "Critical Design"], relations: ["Adjacent field", "Same session"],
     role: "Paper author", roleDetail: "Co-presenting work on why people refuse robotic help, and how refusal can be designed.",
     why: "Samira uses speculative artifacts to expose assumptions in AI interfaces. Her work can help you frame HAI questions beyond efficiency and usability.",
     bridge: "Your interaction design ↔ Samira’s critical design practice", community: "Critical Computing · Speculative Design",
@@ -825,7 +824,7 @@ const peopleBase = [
   },
   {
     id: "joon-park", author: "Joon Park", initials: "JP", name: "Joon Park", affiliation: "KAIST",
-    color: "#1c3a2e", topics: ["Critical Design", "Learning Technologies"], relations: ["Shared method"],
+    color: "#000000", topics: ["Critical Design", "Learning Technologies"], relations: ["Shared method"],
     role: "Paper author", roleDetail: "Presenting a tool that links design critique to later iterations.",
     why: "Joon turns critical reflection into a tangible design activity. This is relevant if you want your HAI prototype to reveal its own assumptions.",
     bridge: "Your AI prototype ↔ Joon’s reflective critique toolkit", community: "Design Education · Critical AI",
@@ -1926,7 +1925,7 @@ $("#bulkSaveForm").addEventListener("submit", event => {
     if (state.saved[person.id]) return;
     state.saved[person.id] = {
       intention: "Added from multi-select", otherReason: "", context: state.view === "recommendations" || state.view === "people-related" ? "Recommendations" : "People directory", note: "",
-      savedAt: new Date().toISOString(), name: person.name, affiliation: person.affiliation
+      savedAt: new Date().toISOString(), name: person.name, affiliation: person.affiliation, role: person.role, topics: person.topics.slice()
     };
   });
   persistSaves();
@@ -1941,7 +1940,7 @@ $("#saveForm").addEventListener("submit", event => {
   event.preventDefault();
   const person = state.activePerson; const intention = $("input[name='intention']:checked")?.value; const context = $("#contextSelect").value;
   const otherReason = intention === "Other" ? $("#otherReason").value.trim() : "";
-  state.saved[person.id] = { intention, otherReason, context, note: $("#privateNote").value.trim(), savedAt: new Date().toISOString(), name: person.name, affiliation: person.affiliation };
+  state.saved[person.id] = { intention, otherReason, context, note: $("#privateNote").value.trim(), savedAt: new Date().toISOString(), name: person.name, affiliation: person.affiliation, role: person.role, topics: person.topics.slice() };
   persistSaves(); saveDialog.close(); showToast(`${person.name} saved with context.`);
 });
 $("#clearSelection").addEventListener("click", () => { state.selected.clear(); renderSelectionSurface(); updateCompareBar(); });
@@ -2014,6 +2013,17 @@ function openAuthor(name) {
   const person = people.find(p => p.author === clean || p.name === name || p.id === name);
   if (state.view !== "people") setView("people", false);
   person ? openDrawer(person) : openAuthor(clean);
+})();
+
+// Older saves have no role or topics; fill them in so My can show the same tags.
+(function backfillSaves() {
+  let changed = false;
+  Object.keys(state.saved).forEach(id => {
+    const entry = state.saved[id], person = people.find(p => p.id === id);
+    if (!person || (entry.role && entry.topics)) return;
+    entry.role = person.role; entry.topics = person.topics.slice(); changed = true;
+  });
+  if (changed) STORE.write("people", state.saved);
 })();
 
 // Plan or saves changed on another page (or in Ask CHI): refresh the parts that depend on them.

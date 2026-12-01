@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Welcome · CHI 2027</title>
+<link rel="icon" href="../shared/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../shared/site.css">
+<script src="../shared/data.js"></script>
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; font-family: var(--sans); color: var(--ink); background: var(--paper); }
+.shell { display: grid; grid-template-columns: clamp(300px, 28vw, 400px) minmax(0, 1fr); min-height: 100vh; }
+.side { position: sticky; top: 0; display: flex; flex-direction: column; height: 100vh; padding: 36px 36px; color: var(--cream); background: radial-gradient(120% 90% at 0% 0%, var(--deep-2), var(--deep) 65%); }
+.brand { display: flex; align-items: center; gap: 12px; color: inherit; text-decoration: none; }
+.brand-mark { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 0; color: var(--deep); background: var(--lime); font: 500 13px/1 var(--serif); }
+.brand b { display: block; font: 500 18px/1 var(--serif); letter-spacing: -.03em; }
+.brand small { display: block; margin-top: 4px; color: #9a9a9a; font-size: 12px; }
+.side h2 { margin: auto 0 0; font: 400 clamp(30px, 2.8vw, 40px)/1.05 var(--serif); letter-spacing: -.05em; }
+.side h2 em { color: var(--lime); font-style: normal; }
+.side-sub { margin: 12px 0 32px; color: #9a9a9a; font-size: 14px; line-height: 1.5; }
+.steps { display: grid; gap: 4px; margin: 0 0 auto; padding: 0; list-style: none; counter-reset: s; }
+.steps li { display: flex; align-items: center; gap: 12px; padding: 9px 0; color: #8c8c8c; font-size: 15px; font-weight: 500; counter-increment: s; }
+.steps li::before { content: counter(s); display: grid; place-items: center; width: 28px; height: 28px; flex: none; border: 1px solid rgba(255,255,255,.35); border-radius: 0; font: 500 12px/1 var(--serif); }
+.steps li.done { color: #cccccc; }
+.steps li.done::before { content: "✓"; border-color: var(--accent); color: var(--lime); background: var(--accent); }
+.steps li.on { color: #fff; }
+.steps li.on::before { border-color: var(--lime); color: var(--deep); background: var(--lime); }
+.side-foot { margin-top: 36px; color: #8c8c8c; font-size: 12.5px; line-height: 1.5; }
+
+.pane { display: flex; flex-direction: column; min-width: 0; }
+.top { display: flex; justify-content: flex-end; padding: 28px 48px 0; }
+.top .brand { display: none; color: var(--ink); }
+.skip { border: 0; color: var(--muted); background: none; font: 500 14px/1 var(--sans); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.skip:hover { color: var(--ink); }
+main { flex: 1; display: flex; align-items: flex-start; padding: clamp(32px, 10vh, 120px) 48px 64px; }
+#view { width: 100%; max-width: 620px; margin: 0 auto; }
+@media (min-width: 901px) { .progress { display: none !important; } }
+.progress { display: flex; gap: 6px; margin-bottom: 26px; }
+.progress span { flex: 1; height: 4px; border-radius: 0; background: var(--soft); }
+.progress span.on { background: var(--accent); }
+.eyebrow { margin: 0 0 8px; color: var(--muted); font-size: 12px; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; }
+h1 { margin: 0; font: 400 clamp(30px, 4.5vw, 42px)/1.08 var(--serif); letter-spacing: -.04em; }
+.lede { margin: 10px 0 28px; color: var(--muted); font-size: 15.5px; line-height: 1.5; }
+
+label.field { display: grid; gap: 6px; margin-bottom: 16px; font-size: 14px; font-weight: 500; }
+label.field span { color: var(--muted); font-weight: 500; }
+input[type=text], input[type=email] { width: 100%; height: 48px; padding: 0 14px; border: 1px solid var(--line); border-radius: 0; background: #fff; color: var(--ink); font: 500 16px/1 var(--sans); }
+input[type=text]:focus, input[type=email]:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+.err { margin: -8px 0 14px; color: var(--rust); font-size: 13px; font-weight: 500; }
+
+.group { margin: 0 0 18px; padding: 0; border: 0; }
+.group legend { margin-bottom: 8px; padding: 0; color: var(--muted); font-size: 12px; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; }
+.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.card { position: relative; display: grid; gap: 4px; min-height: 84px; padding: 14px; border: 1px solid var(--line); border-radius: 0; background: #fff; cursor: pointer; }
+.card input { position: absolute; opacity: 0; pointer-events: none; }
+.card b { font: 500 15px/1.2 var(--serif); }
+.card small { color: var(--muted); font-size: 12.5px; line-height: 1.35; }
+.card:hover { border-color: var(--accent); }
+.card:has(input:checked) { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); background: #f5f5f5; }
+.card:has(input:focus-visible) { outline: 3px solid var(--focus); outline-offset: 2px; }
+.checks { display: grid; gap: 10px; margin-top: 22px; }
+.check { display: flex; align-items: center; gap: 10px; font-size: 14.5px; cursor: pointer; }
+.check input { width: 18px; height: 18px; accent-color: var(--accent); }
+
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 14px; border: 1px solid var(--line); border-radius: 0; background: #fff; color: var(--ink); font: 500 14px/1 var(--sans); cursor: pointer; }
+.chip:hover { border-color: var(--accent); }
+.chip[aria-pressed="true"] { border-color: var(--accent); color: #fff; background: var(--accent); }
+.chip[aria-disabled="true"] { opacity: .45; cursor: not-allowed; }
+.chip[aria-disabled="true"]:hover { border-color: var(--line); }
+.hint { margin: 12px 0 0; color: var(--muted); font-size: 13px; }
+
+.actions { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 32px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 24px; border: 0; border-radius: 0; color: var(--cream); background: var(--deep); font: 500 15px/1 var(--serif); cursor: pointer; text-decoration: none; }
+.btn:hover { background: var(--accent-strong); }
+.btn[disabled] { opacity: .4; cursor: not-allowed; }
+.ghost { border: 0; color: var(--ink); background: none; font: 500 14px/1 var(--sans); cursor: pointer; }
+.ghost:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+.reset { margin-top: 40px; color: var(--muted); font-size: 12.5px; }
+.reset a { color: var(--accent); font-weight: 500; }
+
+@media (max-width: 900px) {
+  .shell { grid-template-columns: 1fr; }
+  .side { display: none; }
+  .top { justify-content: space-between; padding: 24px 20px 0; }
+  .top .brand { display: flex; }
+  .top .brand small { display: none; }
+  main { align-items: flex-start; padding: 32px 20px 64px; }
+}
+@media (max-width: 640px) {
+  .cards { grid-template-columns: 1fr 1fr; }
+}
+.eyebrow, .group legend { font-family: var(--mono); font-weight: 400; letter-spacing: .04em; }
+.btn:hover { background: #333; }
+</style>
+</head>
+<body data-page="welcome">
+<script src="../shared/shell.js"></script>
+<div class="shell">
+  <aside class="side">
+    <a class="brand" href="../program/"><span class="brand-mark" aria-hidden="true">CHI</span><span><b>CHI 2027</b><small>Pittsburgh · May 10–14</small></span></a>
+    <h2>Make CHI <em>yours.</em></h2>
+    <p class="side-sub">Tell us a little about you. We’ll shape your plan, recommendations and the people worth meeting.</p>
+    <ol class="steps" id="steps"><li>About you</li><li>Your role</li><li>Interests</li></ol>
+    <p class="side-foot">This is not conference registration. Your profile stays in this browser.</p>
+  </aside>
+  <div class="pane">
+    <header class="top">
+      <a class="brand" href="../program/"><span class="brand-mark" aria-hidden="true">CHI</span><span><b>CHI 2027</b><small>Pittsburgh · May 10–14</small></span></a>
+      <button class="skip" type="button" id="skip">Skip for now</button>
+    </header>
+    <main id="main"><div id="view" aria-live="polite"></div></main>
+  </div>
+</div>
+<script>
+(function () {
+  'use strict';
+  var STORE = window.CHIStore, ROOT = STORE.root;
+  var view = document.getElementById('view');
+  var params = new URLSearchParams(location.search);
+  var EDIT = params.has('edit');
+  var next = params.get('next') || 'program/';
+  if (/^(https?:)?\/\//.test(next)) next = 'program/';
+  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+
+  var old = STORE.profile() || {};
+  var interestsNow = STORE.read('interests') || {};
+  var draft = {
+    name: old.name || '', email: old.email || '', role: old.role || '',
+    firstTime: !!old.firstTime, presenting: !!old.presenting,
+    interests: old.name ? [interestsNow.primary].concat(interestsNow.explore || []).filter(Boolean) : []
+  };
+  var step = 1;
+
+  var STUDENT = [['undergrad', 'Undergraduate', 'Bachelor’s student'], ['masters', 'Master’s', 'MS, MDes, MA, MPhil'], ['phd', 'PhD', 'Doctoral student or candidate']];
+  var OTHER = [['academic', 'Academic', 'Faculty, lecturer, postdoc, researcher'], ['industry', 'Industry', 'Designer, UX researcher, engineer, PM'], ['other', 'Other', 'Journalist, policy, educator, curious']];
+
+  function progress(n) { return '<div class="progress" aria-hidden="true">' + [1, 2, 3].map(function (i) { return '<span' + (i <= n ? ' class="on"' : '') + '></span>'; }).join('') + '</div>'; }
+
+  // Step 3 updates in place (no re-render), so chips never move while you pick.
+  function syncInterests() {
+    var n = draft.interests.length, full = n >= 4;
+    view.querySelectorAll('[data-int]').forEach(function (b) {
+      var on = draft.interests.indexOf(b.getAttribute('data-int')) >= 0;
+      b.setAttribute('aria-pressed', String(on));
+      b.setAttribute('aria-disabled', String(full && !on));
+    });
+    document.getElementById('count').textContent = n ? n + ' of 4 selected' + (full ? ' · unselect one to pick another' : '') : 'Nothing selected yet';
+    document.getElementById('finish').disabled = !n;
+  }
+
+  function render() {
+    var html = '';
+    if (step === 1) {
+      html = progress(1) + '<p class="eyebrow">Step 1 of 3</p><h1>' + (EDIT ? 'Your profile' : 'Welcome to CHI 2027') + '</h1>' +
+        '<p class="lede">Takes about 30 seconds. You can change everything later.</p>' +
+        '<form id="f" novalidate><label class="field">Name<input type="text" id="name" autocomplete="name" value="' + esc(draft.name) + '" required></label>' +
+        '<p class="err" id="nameErr" hidden>Please enter your name.</p>' +
+        '<label class="field">Email <span>(optional, to keep your plan across devices)</span><input type="email" id="email" autocomplete="email" value="' + esc(draft.email) + '"></label>' +
+        '<div class="actions"><span></span><button class="btn" type="submit">Continue →</button></div></form>';
+    } else if (step === 2) {
+      var card = function (r) { return '<label class="card"><input type="radio" name="role" value="' + r[0] + '"' + (draft.role === r[0] ? ' checked' : '') + '><b>' + r[1] + '</b><small>' + r[2] + '</small></label>'; };
+      html = progress(2) + '<p class="eyebrow">Step 2 of 3</p><h1>What best describes you?</h1>' +
+        '<p class="lede">We use this to suggest people and sessions. You can change it later.</p>' +
+        '<form id="f"><fieldset class="group"><legend>Student</legend><div class="cards">' + STUDENT.map(card).join('') + '</div></fieldset>' +
+        '<fieldset class="group"><legend>Not a student</legend><div class="cards">' + OTHER.map(card).join('') + '</div></fieldset>' +
+        '<div class="checks"><label class="check"><input type="checkbox" id="first"' + (draft.firstTime ? ' checked' : '') + '>This is my first CHI</label>' +
+        '<label class="check"><input type="checkbox" id="pres"' + (draft.presenting ? ' checked' : '') + '>I’m presenting at CHI 2027</label></div>' +
+        '<div class="actions"><button class="ghost" type="button" data-back>← Back</button><button class="btn" type="submit" id="go"' + (draft.role ? '' : ' disabled') + '>Continue →</button></div></form>';
+    } else if (step === 3) {
+      html = progress(3) + '<p class="eyebrow">Step 3 of 3</p><h1>What are you interested in?</h1>' +
+        '<p class="lede">Pick up to 4 topics. You can change them anytime from Interests on Program or People.</p>' +
+        '<div class="chips" role="group" aria-label="Interests">' + CHI.availableInterests.map(function (t) {
+          return '<button class="chip" type="button" data-int="' + esc(t) + '" aria-pressed="false">' + esc(t) + '</button>';
+        }).join('') + '</div><p class="hint" id="count"></p>' +
+        '<div class="actions"><button class="ghost" type="button" data-back>← Back</button><button class="btn" type="button" id="finish">' + (EDIT ? 'Save' : 'Finish and show me around') + '</button></div>' +
+        (EDIT ? '<p class="reset"><a href="' + ROOT + 'program/?tour=1">Replay the tour</a> · <a href="#" id="reset">Reset demo</a> (clear profile and show sign-up on next visit)</p>' : '');
+    }
+    view.innerHTML = html;
+    if (step === 3) syncInterests();
+    var cur = step;
+    document.querySelectorAll('#steps li').forEach(function (li, i) {
+      li.className = i + 1 < cur ? 'done' : i + 1 === cur ? 'on' : '';
+      if (i + 1 === cur) li.setAttribute('aria-current', 'step'); else li.removeAttribute('aria-current');
+    });
+    document.getElementById('steps').hidden = false;
+    document.getElementById('skip').style.visibility = EDIT ? 'hidden' : '';
+    var h = view.querySelector('h1'); if (h && step > 1) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); }
+  }
+
+  function save() {
+    STORE.write('profile', { name: draft.name.trim(), email: draft.email.trim(), role: draft.role, firstTime: draft.firstTime, presenting: draft.presenting, updatedAt: new Date().toISOString() });
+    var main = draft.interests[0];
+    STORE.write('interests', { primary: main, explore: draft.interests.filter(function (x) { return x !== main; }) });
+    try { localStorage.setItem(STORE.KEYS.welcome, JSON.stringify('done')); } catch (e) { /* ignore */ }
+  }
+  function leave() { location.href = ROOT + next; }
+
+  view.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (step === 1) {
+      draft.name = document.getElementById('name').value; draft.email = document.getElementById('email').value;
+      if (!draft.name.trim()) { document.getElementById('nameErr').hidden = false; document.getElementById('name').focus(); return; }
+      step = 2; render();
+    } else if (step === 2 && draft.role) { step = 3; render(); }
+  });
+  view.addEventListener('change', function (e) {
+    if (e.target.name === 'role') { draft.role = e.target.value; document.getElementById('go').disabled = false; }
+    if (e.target.id === 'first') draft.firstTime = e.target.checked;
+    if (e.target.id === 'pres') draft.presenting = e.target.checked;
+  });
+  view.addEventListener('click', function (e) {
+    var t = e.target.closest('button, a'); if (!t) return;
+    if (t.hasAttribute('data-back')) { step -= 1; render(); return; }
+    if (t.hasAttribute('data-int')) {
+      var v = t.getAttribute('data-int'), i = draft.interests.indexOf(v);
+      if (i >= 0) draft.interests.splice(i, 1); else if (draft.interests.length < 4) draft.interests.push(v); else return;
+      syncInterests(); return;
+    }
+    if (t.id === 'finish') {
+      save(); if (EDIT) { leave(); return; }
+      try { localStorage.setItem('chi-tour', JSON.stringify('pending')); } catch (err) { /* ignore */ }
+      location.href = ROOT + 'program/'; return;   // the tour runs on the real Program page
+    }
+    if (t.id === 'reset') {
+      e.preventDefault();
+      try { localStorage.removeItem(STORE.KEYS.profile); localStorage.removeItem(STORE.KEYS.welcome); } catch (err) { /* ignore */ }
+      location.href = ROOT + 'welcome/';
+    }
+  });
+  document.getElementById('skip').addEventListener('click', function () {
+    try { localStorage.setItem(STORE.KEYS.welcome, JSON.stringify('skipped')); } catch (e) { /* ignore */ }
+    leave();
+  });
+  if (EDIT) next = params.get('next') || 'my/';
+  render();
+})();
+</script>
+</body>
+</html>

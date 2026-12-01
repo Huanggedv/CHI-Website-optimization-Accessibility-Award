@@ -59,6 +59,13 @@
 .chi-sep { height: 1px; margin: 12px 8px; background: rgba(255,255,255,.1); }
 .chi-label { margin: 4px 12px 6px; color: #8c8c8c; font-size: 10.5px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
 
+.chi-me { margin-top: auto; padding-top: 14px; border-top: 1px solid rgba(255,255,255,.1); }
+.chi-me a { display: flex; align-items: center; gap: 10px; padding: 8px; border-radius: 0; color: var(--cream); text-decoration: none; }
+.chi-me a:hover { background: rgba(255,255,255,.06); }
+.chi-me b { display: block; font-size: 14px; font-weight: 700; }
+.chi-me small { display: block; margin-top: 2px; color: #9a9a9a; font-size: 12px; }
+.chi-me-initials { display: grid; place-items: center; width: 34px; height: 34px; flex: none; border-radius: 50%; color: var(--deep); background: var(--lime); font: 800 12px/1 var(--serif); }
+.chi-me-signup { border: 1px dashed rgba(255,255,255,.25); }
 .chi-side-foot { margin-top: auto; padding: 14px 12px 0; color: #9a9a9a; font-size: 11.5px; line-height: 1.5; }
 .chi-side-foot b { display: block; margin-bottom: 4px; color: var(--lime); font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase; }
 .chi-side-foot p { margin: 0 0 10px; }
@@ -189,6 +196,27 @@ body.chi-shell-body .std-hero-card a { color: var(--accent-strong); font-size: 1
 body.chi-shell-body .std-hero-card a:hover { text-decoration: underline; text-underline-offset: 3px; }
 @media (max-width: 900px) { body.chi-shell-body .std-hero-grid { grid-template-columns: 1fr; gap: 26px; } body.chi-shell-body .std-hero { padding: 32px 16px 28px; } }
 
+/* ---------------- tour ---------------- */
+.chi-tour { position: fixed; inset: 0; z-index: 300; font-family: var(--sans); }
+.chi-tour-block { position: absolute; inset: 0; }
+.chi-tour-spot { position: fixed; border-radius: 0; box-shadow: 0 0 0 3px var(--lime), 0 0 0 9999px rgba(0,0,0, .62); pointer-events: none; transition: left .25s ease, top .25s ease, width .25s ease, height .25s ease; }
+.chi-tour-card { position: fixed; width: min(320px, calc(100vw - 24px)); padding: 18px 18px 14px; border-radius: 0; color: var(--ink); background: #fff; box-shadow: 0 18px 50px rgba(0, 0, 0, .28); transition: left .25s ease, top .25s ease; }
+.chi-tour-card h2 { margin: 0 0 6px; font: 700 17px/1.25 var(--serif); letter-spacing: -.02em; }
+.chi-tour-card p { margin: 0; color: #45463f; font-size: 14px; line-height: 1.5; }
+.chi-tour-foot { display: flex; align-items: center; gap: 6px; margin-top: 16px; }
+.chi-tour-count { margin-right: auto; color: var(--muted); font-size: 12.5px; font-variant-numeric: tabular-nums; }
+.chi-tour-foot button { min-height: 34px; padding: 0 12px; border: 0; border-radius: 99px; background: transparent; font: 600 13.5px/1 var(--sans); cursor: pointer; }
+.chi-tour-skip { color: var(--muted); }
+.chi-tour-skip:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+.chi-tour-back { color: var(--ink); background: var(--soft) !important; }
+.chi-tour-next { color: var(--cream); background: var(--deep) !important; padding: 0 16px !important; }
+.chi-tour-arrow { position: absolute; width: 12px; height: 12px; background: #fff; transform: rotate(45deg); }
+.chi-tour-card[data-side="right"] .chi-tour-arrow { left: -6px; margin-top: -6px; }
+.chi-tour-card[data-side="left"] .chi-tour-arrow { right: -6px; margin-top: -6px; }
+.chi-tour-card[data-side="bottom"] .chi-tour-arrow { top: -6px !important; margin-left: -6px; }
+.chi-tour-card[data-side="top"] .chi-tour-arrow { bottom: -6px; top: auto !important; margin-left: -6px; }
+@media (prefers-reduced-motion: reduce) { .chi-tour-spot, .chi-tour-card { transition: none; } }
+
 /* ==========================================================================
    Config layer — white pages, black type, thin rules, mono labels
    ========================================================================== */
@@ -222,3 +250,11 @@ body.chi-shell-body .tag,
 body.chi-shell-body .card-extras .keyword-list button,
 body.chi-shell-body .detail-keywords button { color: #000 !important; background: #fff !important; border: 1px solid #e5e5e5 !important; font-weight: 400 !important; }
 body.chi-shell-body .card-extras .keyword-list button.is-active { color: #fff !important; background: #000 !important; border-color: #000 !important; }
+/* Sidebar profile link on the white sidebar */
+.chi-me { align-self: stretch; border-top-color: #e5e5e5; }
+.chi-me a { color: #000; }
+.chi-me a:hover { background: #f2f2f2; }
+.chi-me b { font-weight: 500; }
+.chi-me small { color: #6b6b6b; }
+.chi-me-initials { color: #fff; background: #000; font-weight: 500; }
+.chi-me-signup { flex-direction: column; align-items: flex-start !important; gap: 2px !important; border: 1px dashed #cccccc; }
