@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Welcome · CHI 2027</title>
 <link rel="icon" href="../shared/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../shared/site.css">
-<script src="../shared/data.js"></script>
+<link rel="stylesheet" href="../shared/site.css?v=mx5cabec">
+<script src="../shared/data.js?v=mx5cabec"></script>
 <style>
 * { box-sizing: border-box; }
 body { margin: 0; min-height: 100vh; font-family: var(--sans); color: var(--ink); background: var(--paper); }
@@ -100,7 +100,7 @@ input[type=text]:focus, input[type=email]:focus { outline: none; border-color: v
 </style>
 </head>
 <body data-page="welcome">
-<script src="../shared/shell.js"></script>
+<script src="../shared/shell.js?v=mx5cabec"></script>
 <div class="shell">
   <aside class="side">
     <a class="brand" href="../program/"><span class="brand-mark" aria-hidden="true">CHI</span><span><b>CHI 2027</b><small>Pittsburgh · May 10–14</small></span></a>
@@ -120,6 +120,7 @@ input[type=text]:focus, input[type=email]:focus { outline: none; border-color: v
 (function () {
   'use strict';
   var STORE = window.CHIStore, ROOT = STORE.root;
+  if (!STORE.LANGS) { STORE.LANGS = [['en', 'English', 'EN', 'English']]; STORE.lang = function () { return 'en'; }; STORE.setLang = function () {}; }
   var view = document.getElementById('view');
   var params = new URLSearchParams(location.search);
   var EDIT = params.has('edit');

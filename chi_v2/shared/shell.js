@@ -370,7 +370,7 @@
   /* ---------------- Ask CHI ---------------- */
   if (page !== 'program') {
     var s = document.createElement('script');
-    s.src = ROOT + 'shared/askchi.js';
+    s.src = ROOT + 'shared/askchi.js' + (new URL(script.src).search || '');
     s.defer = true;
     document.head.appendChild(s);
   }
