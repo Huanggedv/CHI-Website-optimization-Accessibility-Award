@@ -511,6 +511,17 @@ body.chi-shell-body h3, body.chi-shell-body h4 { font-weight: 500 !important; }
 .interest-dialog .interest-grid { gap: 12px; margin: 0; }
 .interest-dialog .interest-note { margin: 0; }
 .interest-dialog .dialog-actions { margin-top: 0; padding-top: 12px; }
+
+/* Shared type scale (see site.css): section 28/400, card title 18/500, meta 13, label 11 mono */
+.recommendation-section-head .t-section { margin: 0; }
+.recommendation-section-head > a { color: #000; font-size: 13px; font-weight: 500; }
+.person-name, .person-card .person-name, .recommendation-person-card .person-name, .content-recommendation-card h3 { font-size: 18px !important; line-height: 1.25; font-weight: 500 !important; letter-spacing: -.02em; }
+.affiliation, .person-touchpoint-line, .content-recommendation-card p, .content-meta { font-size: 13px !important; line-height: 1.45; }
+.affiliation { color: #6b6b6b; }
+.person-touchpoint-line { color: #6b6b6b; }
+.detail-section-heading h2, .detail-body-grid h2, .detail-related h2 { font: 400 28px/1.15 var(--serif) !important; letter-spacing: -.03em !important; }
+.eyebrow, .section-kicker, .dialog-kicker, .panel-heading span { color: #6b6b6b !important; font-size: 11px !important; letter-spacing: .06em !important; }
+.content-authors { color: #000; font-size: 13px !important; font-weight: 500; line-height: 1.45; }
 </style>
   </head>
   <body data-page="people">
@@ -632,7 +643,7 @@ body.chi-shell-body h3, body.chi-shell-body h4 { font-weight: 500 !important; }
 
           <section class="recommendation-section recommendation-content-section" aria-labelledby="papers-sessions-title">
             <div class="recommendation-section-head">
-              <div><p id="papers-sessions-title" class="section-kicker">PAPERS, TALKS & SESSIONS</p></div>
+              <div><h2 id="papers-sessions-title" class="t-section">Papers, talks &amp; sessions</h2></div>
               <button id="moreRecommendationContent" class="section-more" type="button" aria-label="View more papers, talks and sessions">More <span aria-hidden="true">→</span></button>
             </div>
             <div id="recommendedContentGrid" class="recommended-content-grid"></div>
@@ -640,7 +651,7 @@ body.chi-shell-body h3, body.chi-shell-body h4 { font-weight: 500 !important; }
 
           <section class="recommendation-section" aria-labelledby="people-to-meet-title">
             <div class="recommendation-section-head">
-              <div><p id="people-to-meet-title" class="section-kicker">RELATED PEOPLE</p></div>
+              <div><h2 id="people-to-meet-title" class="t-section">Related people</h2></div>
               <button id="moreRecommendationPeople" class="section-more" type="button">More <span aria-hidden="true">→</span></button>
             </div>
             <div id="recommendedPeopleGrid" class="recommended-people-grid"></div>
@@ -683,7 +694,6 @@ body.chi-shell-body h3, body.chi-shell-body h4 { font-weight: 500 !important; }
         </div>
 
         <footer>
-          <p>Concept prototype · Example people for interaction testing; their papers are in the Program.</p>
           <div>
             <a href="../program/">Program</a>
             <a href="../map/">Map</a>

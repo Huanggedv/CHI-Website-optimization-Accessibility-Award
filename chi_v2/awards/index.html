@@ -24,8 +24,8 @@ button,input{font-family:inherit}
 .aw-card:hover,.aw-card:focus-within,.aw-row:hover,.aw-row:focus-within{border-color:#9A9A9A;background:#F2F2F2;box-shadow:0 8px 20px rgba(0,0,0,.08)}
 .aw-card[data-saved="true"],.aw-row[data-saved="true"]{border-color:#000000}
 .aw-title{margin:0;font-family:Geist,system-ui,sans-serif;font-size:18px;line-height:1.25;letter-spacing:-.02em;font-weight:500;color:#000000}
-.aw-authors{margin:0;font-size:12px;line-height:1.45;font-weight:500;color:#000000}
-.aw-meta{margin:0;font-size:12px;line-height:1.45;color:#6b6b6b}
+.aw-authors{margin:0;font-size:13px;line-height:1.45;font-weight:500;color:#000000}
+.aw-meta{margin:0;font-size:13px;line-height:1.45;color:#6b6b6b}
 .aw-meta a{color:inherit;text-decoration:none!important;white-space:nowrap}
 .aw-meta a:hover{color:#000000;text-decoration:underline!important;text-underline-offset:3px}
 .aw-add{position:absolute;top:16px;right:16px;width:32px;height:32px;display:grid;place-items:center;padding:0;border:1px solid #E5E5E5;background:#FFFFFF;color:#000000;font-size:16px;line-height:1;cursor:pointer;transition:border-color .15s,background-color .15s}
@@ -60,7 +60,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #0000
 <div style="position: absolute; left: 0; right: 0; bottom: 0">
 <div style="max-width: 1120px; margin: 0 auto; padding: 0 24px 40px; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px 40px">
 <h1 id="awards-title" style="margin: 0; font-family: Geist, system-ui, sans-serif; font-size: 72px; line-height: 0.95; letter-spacing: -0.045em; font-weight: 600; color: #FFFFFF">CHI 2027 Awards</h1>
-<div style="display: flex; flex-wrap: wrap; gap: 6px 28px; padding-bottom: 6px; font-size: 14px; color: rgba(255,255,255,0.8)">
+<div style="display: flex; flex-wrap: wrap; gap: 6px 28px; padding-bottom: 6px; font-size: 13px; color: rgba(255,255,255,0.8)">
 <span><b style="color: #FFFFFF; font-weight: 600">62</b> Best Papers · top 1%</span>
 <span><b style="color: #FFFFFF; font-weight: 600">213</b> Honorable Mentions · top 5%</span>
 </div>
@@ -71,14 +71,14 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #0000
 
 <section aria-labelledby="multi-h" style="max-width: 1120px; margin: 0 auto; padding: 0 24px 72px">
 <h2 id="multi-h" style="margin: 0 0 24px; font-family: Geist, system-ui, sans-serif; font-size: 32px; line-height: 1.1; letter-spacing: -0.03em; font-weight: 500">Sessions with Multiple Best Papers</h2>
-<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 0 32px">
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px">
 <sc-for list="{{multi}}" as="m" hint-placeholder-count="6">
-<div style="border-top: 1px solid #000000; padding: 16px 0 32px; display: flex; flex-direction: column; gap: 8px">
+<div class="ui-card" style="padding: 20px; display: flex; flex-direction: column; gap: 8px">
 <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px">
-<span style="font-size: 12px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: #9A9A9A">{{m.when}}</span>
+<span style="font-size: 11px; font-weight: 400; letter-spacing: 0.06em; text-transform: uppercase; color: #6b6b6b">{{m.when}}</span>
 <span style="flex: none; padding: 3px 8px; background: #000000; color: #FFFFFF; font-size: 12px; font-weight: 500">{{m.count}} Best Papers</span>
 </div>
-<h3 style="margin: 0; font-family: Geist, system-ui, sans-serif; font-size: 20px; line-height: 1.25; letter-spacing: -0.02em; font-weight: 500">{{m.session}}</h3>
+<h3 style="margin: 0; font-family: Geist, system-ui, sans-serif; font-size: 18px; line-height: 1.25; letter-spacing: -0.02em; font-weight: 500">{{m.session}}</h3>
 <a href="{{m.mapHref}}" style="font-size: 13px; color: #000000; font-weight: 600">{{m.room}} · Map</a>
 </div>
 </sc-for>
@@ -127,7 +127,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #0000
 <div role="tablist" aria-label="Conference day" style="display: flex; flex-wrap: wrap; gap: 0 16px; margin-bottom: 32px">
 <sc-for list="{{dayTabs}}" as="d" hint-placeholder-count="5">
 <button type="button" role="tab" aria-selected="{{d.selected}}" onClick="{{d.pick}}" style="flex: 1 1 150px; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: 12px 0 4px; border: 0; border-top: 2px solid {{d.border}}; background: transparent; color: {{d.fg}}; cursor: pointer; text-align: left">
-<span style="font-family: Geist, system-ui, sans-serif; font-size: 20px; line-height: 1.25; letter-spacing: -0.02em; font-weight: 500">{{d.label}}</span>
+<span style="font-family: Geist, system-ui, sans-serif; font-size: 18px; line-height: 1.25; letter-spacing: -0.02em; font-weight: 500">{{d.label}}</span>
 <span style="font-size: 13px; color: {{d.countColor}}">{{d.count}}</span>
 </button>
 </sc-for>
@@ -139,7 +139,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #0000
 <sc-for list="{{slots}}" as="s" hint-placeholder-count="2">
 <div>
 <div style="display: flex; align-items: baseline; gap: 12px; margin-bottom: 12px">
-<h3 style="margin: 0; font-family: Geist, system-ui, sans-serif; font-size: 20px; line-height: 1.25; letter-spacing: -0.02em; font-weight: 500; color: #000000">{{s.label}}</h3>
+<h3 style="margin: 0; font-family: Geist, system-ui, sans-serif; font-size: 18px; line-height: 1.25; letter-spacing: -0.02em; font-weight: 500; color: #000000">{{s.label}}</h3>
 <span style="font-size: 13px; color: #9A9A9A">{{s.count}}</span>
 </div>
 <div class="aw-grid">

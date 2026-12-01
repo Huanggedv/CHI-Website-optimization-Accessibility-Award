@@ -44,7 +44,7 @@ button:focus-visible,a:focus-visible{outline:3px solid #000000;outline-offset:2p
 <div class="glass" style="background: rgba(255,255,255,0.12); -webkit-backdrop-filter: blur(24px) saturate(140%); backdrop-filter: blur(24px) saturate(140%); border: 1px solid rgba(255,255,255,0.28); color: #FFFFFF; display: flex; flex-wrap: wrap">
 <div style="flex: 999 1 460px; min-width: 0; padding: 24px; display: flex; flex-direction: column; gap: 16px">
 <div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 16px">
-<h3 style="margin: 0; font-family: Geist, system-ui, sans-serif; font-size: 20px; line-height: 1.25; letter-spacing: -0.02em; font-weight: 500">Your requests</h3>
+<h3 style="margin: 0; font-family: Geist, system-ui, sans-serif; font-size: 18px; line-height: 1.25; letter-spacing: -0.02em; font-weight: 500">Your requests</h3>
 <span style="font-size: 13px; color: rgba(255,255,255,0.7)">{{progressText}}</span>
 </div>
 <ol aria-label="Your requests and their status" style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px">
@@ -61,8 +61,8 @@ button:focus-visible,a:focus-visible{outline:3px solid #000000;outline-offset:2p
 </ol>
 </div>
 <div style="flex: 1 1 280px; min-width: 0; padding: 24px; border-left: 1px solid rgba(255,255,255,0.28); display: flex; flex-direction: column; gap: 12px">
-<h3 style="margin: 0; font-family: Geist, system-ui, sans-serif; font-size: 20px; line-height: 1.25; letter-spacing: -0.02em; font-weight: 500">How to request</h3>
-<ol style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; font-size: 14px; line-height: 1.45; color: rgba(255,255,255,0.8)">
+<h3 style="margin: 0; font-family: Geist, system-ui, sans-serif; font-size: 18px; line-height: 1.25; letter-spacing: -0.02em; font-weight: 500">How to request</h3>
+<ol style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; font-size: 13px; line-height: 1.45; color: rgba(255,255,255,0.8)">
 <li style="display: flex; gap: 10px"><span style="flex: none; width: 16px; font-family: 'Geist Mono', monospace; color: rgba(255,255,255,0.5)">1</span><span><b style="font-weight: 500; color: #FFFFFF">Register</b> · tick the support you need</span></li>
 <li style="display: flex; gap: 10px"><span style="flex: none; width: 16px; font-family: 'Geist Mono', monospace; color: rgba(255,255,255,0.5)">2</span><span><b style="font-weight: 500; color: #FFFFFF">By 12 March</b> · confirm your requests</span></li>
 <li style="display: flex; gap: 10px"><span style="flex: none; width: 16px; font-family: 'Geist Mono', monospace; color: rgba(255,255,255,0.5)">3</span><span><b style="font-weight: 500; color: #FFFFFF">On site</b> · ask any volunteer</span></li>
@@ -89,14 +89,14 @@ button:focus-visible,a:focus-visible{outline:3px solid #000000;outline-offset:2p
 <span style="display: inline-flex; align-items: center; gap: 6px"><span style="display: inline-block; font-weight: 500; font-size: 12px; line-height: 1.4; padding: 3px 0 1px; border-bottom: 1px dashed #000000; color: #000000">Pending</span> not confirmed yet</span>
 </div>
 
-<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 0 32px">
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px">
 <sc-for list="{{shown}}" as="item" hint-placeholder-count="6">
-<article style="border-top: 1px solid #000000; padding: 20px 0 40px; display: flex; flex-direction: column; gap: 12px">
+<article class="ui-card" style="padding: 20px; display: flex; flex-direction: column; gap: 12px">
 <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px">
-<span style="font-size: 12px; color: #6b6b6b; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase">{{item.catLabel}}</span>
+<span style="font-size: 11px; color: #6b6b6b; font-weight: 400; letter-spacing: 0.06em; text-transform: uppercase">{{item.catLabel}}</span>
 <span style="flex: none; display: inline-block; padding: {{item.pillPad}}; border: {{item.pillBorder}}; border-bottom: {{item.pillUnder}}; background: {{item.pillBg}}; color: {{item.pillFg}}; font-weight: 500; font-size: 12px; line-height: 1.4">{{item.statusLabel}}</span>
 </div>
-<h3 style="margin: 0; font-family: Geist, system-ui, sans-serif; font-size: 20px; line-height: 1.25; letter-spacing: -0.02em; font-weight: 500">{{item.q}}</h3>
+<h3 style="margin: 0; font-family: Geist, system-ui, sans-serif; font-size: 18px; line-height: 1.25; letter-spacing: -0.02em; font-weight: 500">{{item.q}}</h3>
 <p style="margin: 0; font-size: 15px; line-height: 1.55; color: #333333">{{item.a}}</p>
 <sc-if value="{{item.hasDetails}}" hint-placeholder-val="{{true}}">
 <button type="button" aria-expanded="{{item.expanded}}" onClick="{{item.toggle}}" style="align-self: flex-start; margin-top: auto; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0; border: none; background: none; color: #000000; font-size: 13px; font-weight: 600; cursor: pointer">{{item.toggleLabel}}
@@ -104,7 +104,7 @@ button:focus-visible,a:focus-visible{outline:3px solid #000000;outline-offset:2p
 </button>
 </sc-if>
 <sc-if value="{{item.open}}" hint-placeholder-val="{{false}}">
-<p style="margin: 0; padding: 14px 16px; background: #F5F5F5; font-size: 14px; line-height: 1.55; color: #333333">{{item.d}}</p>
+<p style="margin: 0; padding: 14px 16px; background: #F5F5F5; font-size: 15px; line-height: 1.55; color: #333333">{{item.d}}</p>
 </sc-if>
 </article>
 </sc-for>
@@ -113,9 +113,9 @@ button:focus-visible,a:focus-visible{outline:3px solid #000000;outline-offset:2p
 
 <section aria-labelledby="venue-h" style="max-width: 1120px; margin: 0 auto; padding: 0 24px 72px">
 <h2 id="venue-h" style="margin: 0 0 24px; font-family: Geist, system-ui, sans-serif; font-size: 32px; line-height: 1.1; letter-spacing: -0.03em; font-weight: 500">Venue Facilities</h2>
-<p style="margin: -12px 0 20px; color: #6b6b6b; font-size: 14px">Tap a level or a space to open it on the <a href="../map/">Map</a>.</p>
+<p style="margin: -12px 0 20px; color: #6b6b6b; font-size: 13px">Tap a level or a space to open it on the <a href="../map/">Map</a>.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: stretch">
-<div style="flex: 999 1 560px; min-width: 0; border-top: 1px solid #000000">
+<div class="ui-card" style="flex: 999 1 560px; min-width: 0; padding: 0 20px">
 <sc-for list="{{floors}}" as="fl" hint-placeholder-count="5">
 <div style="display: flex; align-items: stretch; gap: 16px; padding: 16px 0; border-bottom: 1px solid {{fl.line}}">
 <a href="{{fl.href}}" aria-label="Open level {{fl.code}} on the Map" style="flex: none; width: 56px; min-height: 44px; background: #000000; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-family: Geist, system-ui, sans-serif; font-weight: 700; font-size: 15px; text-decoration: none">{{fl.code}}</a>
@@ -127,19 +127,19 @@ button:focus-visible,a:focus-visible{outline:3px solid #000000;outline-offset:2p
 </div>
 </sc-for>
 </div>
-<div style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 0">
-<div style="flex: 1 1 0; border-top: 1px solid #000000; padding: 16px 0 20px; display: flex; flex-direction: column; justify-content: center; gap: 6px">
-<div style="font-size: 12px; color: #6b6b6b; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase">Longest walk</div>
+<div style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<div class="ui-card" style="flex: 1 1 0; padding: 16px 20px; display: flex; flex-direction: column; justify-content: center; gap: 6px">
+<div style="font-size: 11px; color: #6b6b6b; font-weight: 400; letter-spacing: 0.06em; text-transform: uppercase">Longest walk</div>
 <div style="font-family: Geist, system-ui, sans-serif; font-size: 32px; line-height: 1.1; letter-spacing: -0.03em; font-weight: 500">≈ 350 m</div>
 <div style="font-size: 13px; color: #6b6b6b">Main building → keynote auditorium</div>
 </div>
-<div style="flex: 1 1 0; border-top: 1px solid #000000; padding: 16px 0 20px; display: flex; flex-direction: column; justify-content: center; gap: 6px">
-<div style="font-size: 12px; color: #6b6b6b; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase">Indoor temperature</div>
+<div class="ui-card" style="flex: 1 1 0; padding: 16px 20px; display: flex; flex-direction: column; justify-content: center; gap: 6px">
+<div style="font-size: 11px; color: #6b6b6b; font-weight: 400; letter-spacing: 0.06em; text-transform: uppercase">Indoor temperature</div>
 <div style="font-family: Geist, system-ui, sans-serif; font-size: 32px; line-height: 1.1; letter-spacing: -0.03em; font-weight: 500">23–25 °C</div>
 <div style="font-size: 13px; color: #6b6b6b">Bring a light jacket</div>
 </div>
-<div style="flex: 1 1 0; border-top: 1px solid #000000; padding: 16px 0 20px; display: flex; flex-direction: column; justify-content: center; gap: 6px">
-<div style="font-size: 12px; color: #6b6b6b; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase">Emergency</div>
+<div class="ui-card" style="flex: 1 1 0; padding: 16px 20px; display: flex; flex-direction: column; justify-content: center; gap: 6px">
+<div style="font-size: 11px; color: #6b6b6b; font-weight: 400; letter-spacing: 0.06em; text-transform: uppercase">Emergency</div>
 <div style="font-family: Geist, system-ui, sans-serif; font-size: 32px; line-height: 1.1; letter-spacing: -0.03em; font-weight: 500; color: #000000">911</div>
 <div style="font-size: 13px; color: #6b6b6b">Non-urgent help: any student volunteer</div>
 </div>
