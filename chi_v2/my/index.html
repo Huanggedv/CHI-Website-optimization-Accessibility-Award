@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>My · CHI 2027</title>
 <link rel="icon" href="../shared/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../shared/site.css?v=mx5m02za">
-<script src="../shared/data.js?v=mx5m02za"></script>
-<script src="../shared/awards-data.js?v=mx5m02za"></script>
+<link rel="stylesheet" href="../shared/site.css?v=mx5m1mls">
+<script src="../shared/data.js?v=mx5m1mls"></script>
+<script src="../shared/awards-data.js?v=mx5m1mls"></script>
 <style>
 * { box-sizing: border-box; }
 .my { width: min(960px, calc(100% - 64px)); margin: 0 auto; padding: 44px 0 96px; }
@@ -44,6 +44,7 @@
 .rows { margin: 0; padding: 0; list-style: none; }
 .row { display: grid; grid-template-columns: 136px 44px minmax(0, 1fr) 32px; column-gap: 16px; align-items: center; min-height: 76px; padding: 14px 4px; border-bottom: 1px solid var(--soft); }
 .row:last-child { border-bottom: 0; }
+.rows .row:has(a.title) { cursor: pointer; }
 .rows .move { display: grid; grid-template-columns: 136px 44px minmax(0, 1fr) 32px; column-gap: 16px; align-items: center; padding: 8px 4px; border-bottom: 1px solid var(--soft); color: #6b6b6b; font-size: 13px; }
 .rows .move .mark { display: grid; place-items: center; }
 .rows .move div { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
@@ -97,7 +98,7 @@
 </style>
 </head>
 <body data-page="my">
-<script src="../shared/shell.js?v=mx5m02za"></script>
+<script src="../shared/shell.js?v=mx5m1mls"></script>
 <main class="my" id="main" tabindex="-1">
   <h1>My</h1>
   <p class="my-lede" id="lede"><a href="../welcome/?next=my%2F">Create your profile</a></p>
@@ -300,6 +301,13 @@
   window.addEventListener('pageshow', render);
   render();
 })();
+
+// Whole row opens its item (the title link); buttons and other links inside the row keep their job.
+document.addEventListener('click', function (e) {
+  var row = e.target.closest && e.target.closest('.rows .row');
+  if (!row || e.target.closest('a, button, input, select, textarea, label')) return;
+  var link = row.querySelector('a.title'); if (link) link.click();
+});
 </script>
 </body>
 </html>
