@@ -234,6 +234,119 @@
   I18N.use(lang());
   window.addEventListener('chi-store', function (e) { if (e.detail && e.detail.key === 'chi-lang' && lang() !== I18N.code) I18N.use(lang()); });
 
+
+  /* ---------------- display settings (text size, font, contrast, spacing, motion, photos) ---------------- */
+  // Stored in localStorage 'chi-display'; applied as data-* on <html> so site.css can restyle every page, Program included.
+  var DISP_KEY = 'chi-display';
+  var DISP_DEFAULT = { size: '100', font: 'standard', contrast: 'standard', spacing: 'standard', motion: 'standard', photos: 'colour' };
+  var DISP_PRESETS = [
+    ['default', 'Default', {}],
+    ['large', 'Larger text', { size: '130' }],
+    ['contrast', 'High contrast', { contrast: 'high' }],
+    ['reading', 'Easy reading', { font: 'lexend', spacing: 'wide' }],
+    ['calm', 'Calm', { motion: 'reduced', photos: 'grey' }]
+  ];
+  var DISP_OPTIONS = [
+    ['size', 'Text size', [['100', '100%'], ['115', '115%'], ['130', '130%'], ['150', '150%']]],
+    ['font', 'Font', [['standard', 'Standard'], ['atkinson', 'Atkinson Hyperlegible'], ['lexend', 'Lexend'], ['opendyslexic', 'OpenDyslexic']]],
+    ['contrast', 'Contrast', [['standard', 'Standard'], ['high', 'High']]],
+    ['spacing', 'Text spacing', [['standard', 'Standard'], ['wide', 'Wide']]],
+    ['motion', 'Motion', [['standard', 'Standard'], ['reduced', 'Reduced']]],
+    ['photos', 'Photos', [['colour', 'Colour'], ['grey', 'Grey']]]
+  ];
+  function dispRead() {
+    var v = {}; try { v = JSON.parse(localStorage.getItem(DISP_KEY)) || {}; } catch (e) { /* ignore */ }
+    var out = {}; for (var k in DISP_DEFAULT) out[k] = v[k] || DISP_DEFAULT[k];
+    return out;
+  }
+  function dispPreset(d) {
+    for (var i = 0; i < DISP_PRESETS.length; i++) {
+      var want = DISP_PRESETS[i][2], ok = true;
+      for (var k in DISP_DEFAULT) if (d[k] !== (want[k] || DISP_DEFAULT[k])) { ok = false; break; }
+      if (ok) return DISP_PRESETS[i][0];
+    }
+    return 'custom';
+  }
+  function dispApply() {
+    var d = dispRead(), h = document.documentElement;
+    for (var k in d) h.setAttribute('data-' + (k === 'size' ? 'textsize' : k), d[k]);
+    hcSet(d.contrast === 'high');
+    if (!document.getElementById('chi-hc-filter')) {
+      var svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      svg.id = 'chi-hc-filter'; svg.setAttribute('aria-hidden', 'true'); svg.setAttribute('width', '0'); svg.setAttribute('height', '0');
+      svg.style.cssText = 'position:absolute;width:0;height:0;overflow:hidden';
+      // High contrast: a gamma curve keeps black and white but darkens every grey, so light grey text and borders pass WCAG.
+      svg.innerHTML = '<filter id="chi-hc" color-interpolation-filters="sRGB"><feComponentTransfer>' +
+        '<feFuncR type="gamma" exponent="1.8"/><feFuncG type="gamma" exponent="1.8"/><feFuncB type="gamma" exponent="1.8"/></feComponentTransfer></filter>';
+      body.appendChild(svg);
+    }
+    if (!document.getElementById('chi-fonts')) {
+      var ln = document.createElement('link'); ln.id = 'chi-fonts'; ln.rel = 'stylesheet';
+      ln.href = ROOT + 'shared/fonts/fonts.css' + (new URL(script.src).search || ''); document.head.appendChild(ln);
+    }
+  }
+
+  // High contrast, part 2: the gamma filter darkens greys, but light text on dark photos/banners would get dimmer.
+  // So every text element below 7:1 against its real background is pushed to pure black or pure white.
+  var HC = { on: false, obs: null, timer: 0 };
+  function hcParse(c) { var m = /rgba?\(([\d.]+),\s*([\d.]+),\s*([\d.]+)(?:,\s*([\d.]+))?/.exec(c); return m ? [+m[1], +m[2], +m[3], m[4] == null ? 1 : +m[4]] : null; }
+  function hcLum(c) { var a = [c[0], c[1], c[2]].map(function (v) { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }); return 0.2126 * a[0] + 0.7152 * a[1] + 0.0722 * a[2]; }
+  function hcBg(el, memo) {
+    var chain = [], bg = null;
+    for (var n = el; n && n.nodeType === 1; n = n.parentElement) {
+      if (memo.has(n)) { bg = memo.get(n); break; }
+      chain.push(n);
+      var cs = getComputedStyle(n), c = hcParse(cs.backgroundColor);
+      if (c && c[3] > 0.5) { bg = c; break; }
+      if (cs.backgroundImage && cs.backgroundImage !== 'none' && !/gradient\(/.test(cs.backgroundImage)) { bg = 'image'; break; }
+    }
+    if (!bg) bg = [255, 255, 255, 1];
+    chain.forEach(function (n) { memo.set(n, bg); });
+    return bg;
+  }
+  function hcRun() {
+    if (!HC.on) return;
+    var memo = new Map();
+    document.querySelectorAll('body *').forEach(function (el) {
+      if (el.closest('svg, .chi-disp-panel')) return;
+      var hasText = false;
+      for (var c = el.firstChild; c; c = c.nextSibling) if (c.nodeType === 3 && c.nodeValue.trim()) { hasText = true; break; }
+      if (!hasText && !/^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName)) return;
+      if (el.hasAttribute('data-hc')) el.style.removeProperty('color');
+      var fg = hcParse(getComputedStyle(el).color); if (!fg) return;
+      var bg = hcBg(el, memo), dark, lfg = hcLum(fg);
+      // Never flip light text to dark (or the reverse) unless the background clearly calls for it.
+      if (bg === 'image') dark = lfg > 0.4; else dark = hcLum(bg) < 0.4 || lfg > 0.6;
+      var lf = hcLum(fg), lb = bg === 'image' ? (dark ? 0 : 1) : hcLum(bg);
+      var ratio = (Math.max(lf, lb) + 0.05) / (Math.min(lf, lb) + 0.05);
+      if (ratio < 7 || fg[3] < 1) { el.style.setProperty('color', dark ? '#fff' : '#000', 'important'); el.setAttribute('data-hc', ''); }
+      else if (el.hasAttribute('data-hc')) el.removeAttribute('data-hc');
+    });
+  }
+  function hcSchedule() { clearTimeout(HC.timer); HC.timer = setTimeout(hcRun, 120); }
+  function hcSet(on) {
+    if (on === HC.on) { if (on) hcSchedule(); return; }
+    HC.on = on;
+    if (on) {
+      HC.obs = new MutationObserver(function (list) {
+        for (var i = 0; i < list.length; i++) { var t = list[i].target; if (!(t.nodeType === 1 && t.hasAttribute && t.hasAttribute('data-hc') && list[i].type === 'attributes')) { hcSchedule(); return; } }
+      });
+      HC.obs.observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['class', 'hidden'] });
+      hcSchedule();
+      window.addEventListener('load', hcSchedule);
+    } else {
+      if (HC.obs) HC.obs.disconnect(); HC.obs = null;
+      document.querySelectorAll('[data-hc]').forEach(function (el) { el.style.removeProperty('color'); el.removeAttribute('data-hc'); });
+    }
+  }
+  function dispWrite(d) {
+    try { localStorage.setItem(DISP_KEY, JSON.stringify(d)); } catch (e) { /* ignore */ }
+    dispApply();
+    window.dispatchEvent(new CustomEvent('chi-store', { detail: { key: DISP_KEY } }));
+  }
+  dispApply();
+  window.addEventListener('storage', function (e) { if (e.key === DISP_KEY) dispApply(); });
+
   /* ---------------- first visit → welcome ---------------- */
   if (page === 'welcome') { window.CHIShell = { root: ROOT, page: page }; return; }
   if (!profile() && !read('welcome')) {
@@ -310,6 +423,7 @@
   }
   setActive(page === 'people' && location.hash === '#recommendations' ? 'recommendations' : page);
 
+  var dispPanel = null;
   function refreshMe() {
     var el = document.getElementById('chiMe'), p = profile(); if (!el) return;
     var esc = function (t) { return String(t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
@@ -318,10 +432,12 @@
       '<ul class="chi-lang-menu" role="listbox" aria-label="Language" hidden>' + LANGS.map(function (l) {
         return '<li role="option" tabindex="-1" data-lang="' + l[0] + '" aria-selected="' + (l[0] === L[0]) + '"><span lang="' + l[0] + '">' + esc(l[1]) + '</span><small>' + esc(l[3]) + '</small></li>';
       }).join('') + '</ul>';
+    var dispBtn = '<button type="button" class="chi-disp" aria-haspopup="dialog" aria-expanded="' + String(!!(dispPanel && !dispPanel.hidden)) + '" aria-controls="chiDisp" aria-label="Display settings" data-tip="Display">' +
+      '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18 8 6l5 12M4.7 14h6.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="square"/><path d="M19.5 10.2v7.8M19.5 12.6c-.5-1.5-1.6-2.3-2.9-2.3-1.7 0-2.9 1.4-2.9 3.9s1.2 3.9 2.9 3.9c1.3 0 2.4-.8 2.9-2.3" fill="none" stroke="currentColor" stroke-width="1.7"/></svg></button>';
     el.innerHTML = p
       ? '<a href="' + ROOT + 'welcome/?edit=1"><span class="chi-me-initials" aria-hidden="true">' + esc(p.name.trim().split(/\s+/).map(function (w) { return w.charAt(0); }).slice(0, 2).join('').toUpperCase()) + '</span>' +
-        '<span><b>' + esc(p.name) + '</b><small>' + esc(ROLES[p.role] || 'Edit profile') + '</small></span></a>' + langBtn
-      : '<a class="chi-me-signup" href="' + ROOT + 'welcome/?next=' + encodeURIComponent(location.pathname.slice(new URL(ROOT).pathname.length)) + '"><b>Create your profile</b><small>Personalise Program and People</small></a>';
+        '<span><b>' + esc(p.name) + '</b><small>' + esc(ROLES[p.role] || 'Edit profile') + '</small></span></a>' + dispBtn + langBtn
+      : '<a class="chi-me-signup" href="' + ROOT + 'welcome/?next=' + encodeURIComponent(location.pathname.slice(new URL(ROOT).pathname.length)) + '"><b>Create your profile</b><small>Personalise Program and People</small></a>' + dispBtn;
   }
   refreshMe();
   window.addEventListener('chi-store', refreshMe);
@@ -340,6 +456,7 @@
     var b = e.target.closest('.chi-lang');
     if (b) {
       e.preventDefault();
+      dispClose(false);
       var m = side.querySelector('.chi-lang-menu'), open = m.hidden;
       m.hidden = !open; b.setAttribute('aria-expanded', String(open));
       if (open) { var cur = m.querySelector('[aria-selected="true"]') || m.firstChild; cur.focus(); cur.scrollIntoView({ block: 'nearest' }); }
@@ -363,6 +480,87 @@
     else if (e.key === 'Enter' || e.key === ' ') { if (i >= 0) { e.preventDefault(); items[i].click(); } }
   });
   document.addEventListener('pointerdown', function (e) { if (!e.target.closest('.chi-me')) closeLang(); });
+
+  /* ---------------- display settings panel ---------------- */
+  var dispOpener = null;
+  function dispPanelHTML() {
+    var d = dispRead(), cur = dispPreset(d);
+    var esc = function (t) { return String(t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+    var glyph = { default: 'Aa', large: 'Aa', contrast: 'Aa', reading: 'Aa', calm: '' };
+    var presets = DISP_PRESETS.map(function (pr) {
+      return '<label class="cd-tile cd-p-' + pr[0] + '"><input type="radio" name="cd-preset" value="' + pr[0] + '"' + (cur === pr[0] ? ' checked' : '') + '>' +
+        '<span class="cd-glyph" aria-hidden="true">' + (glyph[pr[0]] || '<svg viewBox="0 0 24 24"><path d="M3 13c3-4 6-4 9 0s6 4 9 0" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>') + '</span>' +
+        '<span class="cd-name">' + esc(pr[1]) + '</span></label>';
+    }).join('');
+    var rows = DISP_OPTIONS.map(function (op) {
+      return '<fieldset class="cd-row cd-row-' + op[0] + '"><legend>' + esc(op[1]) + '</legend><div class="cd-seg">' + op[2].map(function (o) {
+        var show = op[0] === 'size' ? '<span class="cd-a" style="font-size:' + ({ '100': 12, '115': 15, '130': 18, '150': 22 })[o[0]] + 'px" aria-hidden="true">A</span><span class="sr-only">' + esc(o[1]) + '</span>'
+          : op[0] === 'font' ? '<span class="cd-aa cd-f-' + o[0] + '" aria-hidden="true">Aa</span><small>' + esc(o[1]) + '</small>'
+          : esc(o[1]);
+        return '<label' + (op[0] === 'font' ? ' class="cd-font"' : '') + '><input type="radio" name="cd-' + op[0] + '" value="' + o[0] + '"' + (d[op[0]] === o[0] ? ' checked' : '') + '><span>' + show + '</span></label>';
+      }).join('') + '</div></fieldset>';
+    }).join('');
+    var openCustom = dispPanel && dispPanel.querySelector('.cd-more') && dispPanel.querySelector('.cd-more').getAttribute('aria-expanded') === 'true';
+    return '<div class="cd-head"><h2 id="chiDispTitle">Display</h2><button type="button" class="cd-x" aria-label="Close">' +
+      '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="1.8"/></svg></button></div>' +
+      '<fieldset class="cd-presets"><legend class="sr-only">Presets</legend>' + presets + '</fieldset>' +
+      (cur === 'custom' ? '<p class="cd-custom-note">Custom settings</p>' : '') +
+      '<button type="button" class="cd-more" aria-expanded="' + !!openCustom + '" aria-controls="cdCustom"><span>Customize</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>' +
+      '<div class="cd-custom" id="cdCustom"' + (openCustom ? '' : ' hidden') + '>' + rows + '</div>' +
+      '<div class="cd-foot"><button type="button" class="cd-reset">Reset</button><a href="' + ROOT + 'accessibility/#statement">Accessibility statement</a></div>';
+  }
+  function dispRender(keepFocusName) {
+    if (!dispPanel) return;
+    dispPanel.innerHTML = dispPanelHTML();
+    if (keepFocusName) { var f = dispPanel.querySelector('input[name="' + keepFocusName + '"]:checked') || dispPanel.querySelector('input[name="' + keepFocusName + '"]'); if (f) f.focus(); }
+  }
+  function dispOpen() {
+    if (!dispPanel) {
+      dispPanel = document.createElement('div');
+      dispPanel.className = 'chi-disp-panel'; dispPanel.id = 'chiDisp';
+      dispPanel.setAttribute('role', 'dialog'); dispPanel.setAttribute('aria-labelledby', 'chiDispTitle'); dispPanel.hidden = true;
+      body.appendChild(dispPanel);
+      dispPanel.addEventListener('change', function (e) {
+        var t = e.target; if (!t || t.type !== 'radio') return;
+        if (t.name === 'cd-preset') {
+          var pr = DISP_PRESETS.filter(function (x) { return x[0] === t.value; })[0], d = {};
+          for (var k in DISP_DEFAULT) d[k] = pr[2][k] || DISP_DEFAULT[k];
+          dispWrite(d);
+        } else {
+          var cur = dispRead(); cur[t.name.slice(3)] = t.value; dispWrite(cur);
+        }
+        dispRender(t.name);
+      });
+      dispPanel.addEventListener('click', function (e) {
+        if (e.target.closest('.cd-x')) { dispClose(true); return; }
+        if (e.target.closest('.cd-reset')) { dispWrite(JSON.parse(JSON.stringify(DISP_DEFAULT))); dispRender('cd-preset'); if (window.CHIShell) window.CHIShell.toast('Display reset'); return; }
+        var more = e.target.closest('.cd-more');
+        if (more) { var open = more.getAttribute('aria-expanded') !== 'true'; more.setAttribute('aria-expanded', String(open)); dispPanel.querySelector('.cd-custom').hidden = !open; }
+      });
+      dispPanel.addEventListener('keydown', function (e) { if (e.key === 'Escape') { e.preventDefault(); dispClose(true); } });
+    }
+    dispOpener = document.activeElement;
+    dispRender();
+    dispPanel.hidden = false;
+    var b = side.querySelector('.chi-disp'); if (b) b.setAttribute('aria-expanded', 'true');
+    var first = dispPanel.querySelector('input[name="cd-preset"]:checked') || dispPanel.querySelector('input[name="cd-preset"]');
+    if (first) first.focus();
+  }
+  function dispClose(returnFocus) {
+    if (!dispPanel || dispPanel.hidden) return;
+    dispPanel.hidden = true;
+    var b = side.querySelector('.chi-disp'); if (b) b.setAttribute('aria-expanded', 'false');
+    if (returnFocus) { var nb = side.querySelector('.chi-disp') || dispOpener; if (nb) nb.focus(); }
+  }
+  side.addEventListener('click', function (e) {
+    if (!e.target.closest('.chi-disp')) return;
+    e.preventDefault(); closeLang();
+    if (dispPanel && !dispPanel.hidden) dispClose(false); else dispOpen();
+  });
+  document.addEventListener('pointerdown', function (e) {
+    if (dispPanel && !dispPanel.hidden && !e.target.closest('.chi-disp-panel') && !e.target.closest('.chi-disp')) dispClose(false);
+  });
+
   window.addEventListener('pageshow', refreshMe);
 
   function refreshCount() { var el = document.getElementById('chiMyCount'); if (el) el.textContent = String(myCount()); }

@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Map · CHI 2027</title>
 <link rel="icon" href="../shared/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../shared/site.css?v=mx5en6qx">
-<script src="../shared/data.js?v=mx5en6qx"></script>
-<script src="../shared/awards-data.js?v=mx5en6qx"></script>
+<link rel="stylesheet" href="../shared/site.css?v=mx5fpgxv">
+<script src="../shared/data.js?v=mx5fpgxv"></script>
+<script src="../shared/awards-data.js?v=mx5fpgxv"></script>
 <style>
 :root{
   --bg:var(--paper); --surface:var(--card); --surface-2:var(--soft); --ink-2:#444444; --line-2:#cccccc;
@@ -349,10 +349,11 @@ svg.ov{width:100%;height:auto;max-height:100%;display:block}
 .plan .lbl{font-size:calc(13px / var(--k, 2.5))!important;font-weight:500!important}
 .plan .sub{font-size:calc(10px / var(--k, 2.5))!important;font-weight:500!important;letter-spacing:.04em}
 .nextchip,.pill,.lyr,.floorbar button,.facts-key,.seg button{font-size:13px!important}
+.srow .st .acc-icons{display:flex;margin-top:6px}.srow .st .acc-icons li{width:22px;height:22px}.srow .st .acc-icons li svg{width:14px;height:14px}
 </style>
 </head>
 <body data-page="map">
-<script src="../shared/shell.js?v=mx5en6qx"></script>
+<script src="../shared/shell.js?v=mx5fpgxv"></script>
 <div class="app">
   <div class="main">
     <header class="topbar">
@@ -407,6 +408,8 @@ const LAYER_ICON = {
   lift:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#3b6fd8"/><path d="M8.5 10.5 12 6.5l3.5 4zM8.5 13.5l3.5 4 3.5-4z" fill="#fff"/></svg>',
   wc:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#7a4fd6"/><text x="12" y="15.5" text-anchor="middle" font-size="9" font-weight="800" fill="#fff" font-family="sans-serif">WC</text></svg>',
   seat:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#6b7280"/><rect x="6.5" y="10" width="11" height="2.6" rx=".8" fill="#fff"/><rect x="7.5" y="12.6" width="1.6" height="4" fill="#fff"/><rect x="14.9" y="12.6" width="1.6" height="4" fill="#fff"/></svg>',
+  prayer:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#57534e"/><circle cx="12" cy="7.4" r="2.2" fill="#fff"/><path d="M12 10.4c-2 0-3.1 1.7-3.4 4.1l-2.5 1v1.7h11.8v-1.7l-2.5-1c-.3-2.4-1.4-4.1-3.4-4.1z" fill="#fff"/></svg>',
+  nursing:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#57534e"/><path d="M10.6 5.5h2.8v1.6l1.4 1.7v8.7a1 1 0 0 1-1 1h-3.6a1 1 0 0 1-1-1V8.8l1.4-1.7z" fill="#fff"/><path d="M9.2 12h3M9.2 14.4h3" stroke="#57534e" stroke-width="1"/></svg>',
   busy:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="var(--busy)"/><path d="M6.5 10h2.5l3-2.5v9L9 14H6.5z" fill="#fff"/><path d="M14.5 9.5a3.5 3.5 0 0 1 0 5M16.5 7.5a6.3 6.3 0 0 1 0 9" stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>'
 };
 
@@ -434,7 +437,7 @@ function planSVG(f, selName=S.sel, withRoute=false){
   <defs><pattern id="busy" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="var(--busy-soft)"/><line x1="0" y1="0" x2="0" y2="7" stroke="var(--busy)" stroke-width=".8" opacity=".22"/></pattern></defs>`;
   if (f.id!=="AUD") s+=`<rect class="corr" x="10" y="${CORR.y}" width="340" height="${CORR.h}" rx="0"/>`;
   [...f.rooms].sort((a,b)=>(a===sel)-(b===sel)).forEach(r=>{
-    const hit = FD && ((FD==="quiet"&&r.quiet)||(FD==="busy"&&r.busy)); const dim = FD && !hit && r!==sel;
+    const hit = FD && ROOM_LAYER[FD] && ROOM_LAYER[FD](r); const dim = FD && !hit && r!==sel;
     const cls=["room", r===sel?"sel":"", r.quiet&&r!==sel?"quiet":"", r.busy&&r!==sel?"busy":"", hit?"hit":"", dim?"dim":""].join(" ");
     const label = title(r.name)+(r.busy?", busy and loud":"");
     s+=`<rect class="${cls}" x="${r.x}" y="${r.y}" width="${r.w}" height="${r.h}" rx="0" tabindex="0" role="button" aria-label="${esc(label)}" data-room="${esc(r.name)}"/>`;
@@ -459,14 +462,18 @@ const FIND = {
   lift:{short:"Elevator", title:"Elevators", note:"Step-free access between levels."},
   wc:{short:"Restroom", title:"Accessible restrooms", note:"Every restroom has a wheelchair-accessible stall."},
   seat:{short:"Seating", title:"Seating", note:"Places to sit and rest along the corridors."},
+  prayer:{short:"Prayer", title:"Prayer rooms", note:"Separate prayer rooms, open all day."},
+  nursing:{short:"Nursing", title:"Nursing room", note:"A private room for nursing and pumping, next to childcare."},
   busy:{short:"Busy", title:"Busy & loud areas", note:"Crowded and noisy — you may want to avoid these at peak times."}
 };
+// Layers that highlight whole rooms (the others mark facilities along the corridor).
+const ROOM_LAYER = { quiet:r=>!!r.quiet, busy:r=>!!r.busy, prayer:r=>r.note==="Prayer room", nursing:r=>/nursing/i.test(r.note||"") };
 function lvl(id){ return id==="AUD" ? "Auditorium" : "Level "+id; }
 function facNear(f,x){ const rs=f.rooms.filter(r=>!r.quiet); if(!rs.length) return ""; const r=rs.reduce((a,b)=>Math.abs(b.x+b.w/2-x.x)<Math.abs(a.x+a.w/2-x.x)?b:a); return "Near "+title(r.name); }
 function findItems(k){
   const out=[];
   FLOORS.forEach(f=>{
-    if (k==="quiet"||k==="busy") f.rooms.filter(r=>k==="quiet"?r.quiet:r.busy).forEach(r=>out.push({floor:f.id, name:title(r.name), meta:landmark(r), room:r.name}));
+    if (ROOM_LAYER[k]) f.rooms.filter(ROOM_LAYER[k]).forEach(r=>out.push({floor:f.id, name:title(r.name), meta:landmark(r), room:r.name}));
     else f.fac.filter(x=>x.type===k).forEach(x=>out.push({floor:f.id, name:x.type==="lift"?x.label:FIND[k].title.replace(/s$/,""), meta:x.type==="lift"?"":facNear(f,x)}));
   });
   return out;
@@ -475,7 +482,7 @@ function setFind(k){
   if (S.find===k){ S.find=null; render(); return; }
   S.find=k; S.sel=null; S.route=false; S.tab="map"; S.view="map";
   const items=findItems(k);
-  if (S.floor==="ALL" && ["quiet","busy","lift"].includes(k)) { render(); return; }
+  if (S.floor==="ALL" && (ROOM_LAYER[k]||k==="lift")) { render(); return; }
   if (items.length && !items.some(i=>i.floor===S.floor)) S.floor=items[0].floor;
   render();
 }
@@ -633,6 +640,7 @@ function overviewSVG(compact=false){
     f.rooms.forEach(r=>{
       if (r.quiet) s+=`<polygon class="z-quiet${S.find==="quiet"?" on":""}" points="${poly(i,r)}"/>`;
       else if (r.busy) s+=`<polygon class="z-busy${S.find==="busy"?" on":""}" points="${poly(i,r)}"/>`;
+      if (S.find && S.find!=="quiet" && S.find!=="busy" && ROOM_LAYER[S.find] && ROOM_LAYER[S.find](r)) s+=`<polygon class="z-quiet on" points="${poly(i,r)}"/>`;
       if (isT && r===tgt) s+=`<polygon class="z-tgt" points="${poly(i,r)}"/>`;
     });
     lifts.forEach(x=>{ const q=pt(i,x,150); s+=`<circle cx="${q[0]}" cy="${q[1]}" r="${S.find==="lift"?4.5:3.5}" class="ldot"/>`; });
@@ -772,10 +780,10 @@ ${(()=>{ const n=nextUp(); return n?`<button class="quick" data-open="${esc(n.ro
     const upcoming=all.filter(e=>e.date>TODAY||(e.date===TODAY&&e.end>NOW)), past=all.filter(e=>!upcoming.includes(e));
     const ordered=[...upcoming,...past];
     const row=e=>{ const live=e.date===TODAY&&e.start<=NOW&&NOW<e.end, done=past.includes(e), mine=e.sessionId&&plan.includes(e.sessionId);
-      const label=`${e.title}, ${dayShort(e.date)} ${e.start} to ${e.end}, ${e.kind}${e.awards?`, ${e.awards} award paper${e.awards>1?"s":""}`:""}${mine?", in My plan":""}${live?", happening now":""}`;
+      const label=`${e.title}, ${dayShort(e.date)} ${e.start} to ${e.end}, ${e.kind}${e.awards?`, ${e.awards} award paper${e.awards>1?"s":""}`:""}${mine?", in My plan":""}${live?", happening now":""}${e.sessionId&&CHI.accessLabels?CHI.accessLabels(e.sessionId,S.sel).map(l=>", "+l).join(""):""}`;
       return `<li><a class="srow${done?" done":""}" href="${e.href}" aria-label="${esc(label)}" title="${esc(label)}">
         <span class="sw">${live?'<em class="live">Now</em>':`${esc(dayShort(e.date).split(",")[0])} ${e.start}`}</span>
-        <span class="st">${esc(e.title)}</span>
+        <span class="st">${esc(e.title)}${e.sessionId&&CHI.accessIconsHTML?CHI.accessIconsHTML(e.sessionId,S.sel):""}</span>
         <span class="sk" aria-hidden="true">${mine?SICON.check:e.kind==="Program"?SICON.cal:SICON.award}${e.awards>1?`<i>${e.awards}</i>`:""}</span></a></li>`; };
     const shown=ordered.slice(0,3), more=ordered.slice(3);
     const sess = all.length
@@ -822,6 +830,8 @@ const INTENTS=[
   {k:"lift", words:["wheelchair","step-free","step free","elevator","lift","accessible","access","ramp","mobility"], label:"Step-free access: elevators", sub:"Every session room is step-free · show elevators"},
   {k:"wc", words:["restroom","toilet","bathroom","washroom","wc","loo"], label:"Accessible restrooms", sub:"Show on the map"},
   {k:"seat", words:["seat","sit","bench","seating"], label:"Seating", sub:"Places to sit along the corridors"},
+  {k:"prayer", words:["prayer","pray","faith","multi-faith","worship","meditation","religious"], label:"Prayer rooms", sub:"Show on the map"},
+  {k:"nursing", words:["nursing","lactation","breastfeed","breastfeeding","pump","pumping","baby","childcare","parent"], label:"Nursing room", sub:"Show on the map"},
   {k:"busy", words:["busy","crowd","crowded","loud","noisy","noise"], label:"Busy & loud areas", sub:"Show on the map"},
   {k:"full", words:["full","fill","small room","popular","capacity","seats","packed"], label:"Sessions that may fill up", sub:"Small rooms today — arrive early"}];
 function matchIntents(q){ return INTENTS.filter(it=>it.words.some(w=>q.includes(w)||(q.length>=3&&w.startsWith(q)))); }
@@ -866,6 +876,8 @@ function syncURL(){
   const p=new URLSearchParams(location.search), room=p.get("room"), find=p.get("find"), level=p.get("level");
   if (p.get("view")==="list") S.view="list";
   if (level && F[level]) S.floor=level;
+  const from=p.get("from");
+  if (room && ROOMS[room] && from && ROOMS[from] && from!==room) { ARRIVED=room; openRoom(room, true); S.from=from; S.floor=routeView(); render(); return; }
   if (room && ROOMS[room]) { ARRIVED=room; openRoom(room); return; }
   if (find && FIND[find]) { setFind(find); return; }
   render();

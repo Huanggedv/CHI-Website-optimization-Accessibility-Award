@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>My · CHI 2027</title>
 <link rel="icon" href="../shared/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../shared/site.css?v=mx5en6qx">
-<script src="../shared/data.js?v=mx5en6qx"></script>
-<script src="../shared/awards-data.js?v=mx5en6qx"></script>
+<link rel="stylesheet" href="../shared/site.css?v=mx5fpgxv">
+<script src="../shared/data.js?v=mx5fpgxv"></script>
+<script src="../shared/awards-data.js?v=mx5fpgxv"></script>
 <style>
 * { box-sizing: border-box; }
 .my { width: min(960px, calc(100% - 64px)); margin: 0 auto; padding: 44px 0 96px; }
@@ -44,6 +44,12 @@
 .rows { margin: 0; padding: 0; list-style: none; }
 .row { display: grid; grid-template-columns: 136px 44px minmax(0, 1fr) 32px; column-gap: 16px; align-items: center; min-height: 76px; padding: 14px 4px; border-bottom: 1px solid var(--soft); }
 .row:last-child { border-bottom: 0; }
+.rows .move { display: grid; grid-template-columns: 136px 44px minmax(0, 1fr) 32px; column-gap: 16px; align-items: center; padding: 8px 4px; border-bottom: 1px solid var(--soft); color: #6b6b6b; font-size: 13px; }
+.rows .move .mark { display: grid; place-items: center; }
+.rows .move div { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.rows .move a { color: #000; text-underline-offset: 3px; }
+.rows .move.is-tight { color: #000; }
+@media (max-width: 640px) { .rows .move { grid-template-columns: 36px minmax(0, 1fr); } .rows .move .t, .rows .move > span:last-child { display: none; } }
 .row .t { font: 700 14px/1.2 var(--serif); font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .row a.title { color: var(--ink); font-weight: 500; font-size: 18px; line-height: 1.25; letter-spacing: -.02em; text-decoration: none; }
 .row a.title:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
@@ -91,7 +97,7 @@
 </style>
 </head>
 <body data-page="my">
-<script src="../shared/shell.js?v=mx5en6qx"></script>
+<script src="../shared/shell.js?v=mx5fpgxv"></script>
 <main class="my" id="main" tabindex="-1">
   <h1>My</h1>
   <p class="my-lede" id="lede"><a href="../welcome/?next=my%2F">Create your profile</a></p>
@@ -133,6 +139,24 @@
 
   var tab = /^#(plan|papers|people)$/.test(location.hash) ? location.hash.slice(1) : 'plan';
   var clock = function (t) { if (!/^\d{1,2}:\d{2}$/.test(t)) return t; var hm = t.split(':').map(Number), h = hm[0] % 12 || 12; return h + ':' + String(hm[1]).padStart(2, '0') + (hm[0] < 12 ? ' AM' : ' PM'); };
+  // Moving between rooms: a row between two planned sessions when you change floor or building.
+  var NEEDS = (function () { var p = STORE.profile && STORE.profile(); return p && Array.isArray(p.needs) ? p.needs : []; })();
+  var mins = function (hhmm) { var m = /^(\d\d):(\d\d)$/.exec(hhmm || ''); return m ? +m[1] * 60 + +m[2] : null; };
+  function moveRow(a, b) {
+    var ra = CHI.venueRooms[a.room], rb = CHI.venueRooms[b.room];
+    if (!ra || !rb || a.room === b.room) return '';
+    var aud = ra.floor === 'AUD' || rb.floor === 'AUD';
+    if (!aud && ra.floor === rb.floor && NEEDS.indexOf('time') < 0) return '';
+    var walk = aud ? 10 : ra.floor === rb.floor ? 3 : 6;
+    if (NEEDS.indexOf('time') >= 0 || NEEDS.indexOf('stepfree') >= 0) walk = Math.round(walk * 1.5);
+    var gap = (mins(b.start) != null && mins(a.end) != null) ? mins(b.start) - mins(a.end) : null;
+    var tight = gap != null && gap < walk + (NEEDS.indexOf('time') >= 0 ? 15 : 5);
+    var text = aud ? (rb.floor === 'AUD' ? 'Walk to the Auditorium · about ' + walk + ' min' : 'Walk back to the main building · about ' + walk + ' min')
+      : ra.floor === rb.floor ? 'Same floor · about ' + walk + ' min'
+      : (NEEDS.indexOf('stepfree') >= 0 ? 'Change floors: ' + ra.floor + ' → ' + rb.floor + ' · about ' + walk + ' min by elevator' : 'Change floors: ' + ra.floor + ' → ' + rb.floor + ' · about ' + walk + ' min');
+    return '<li class="move' + (tight ? ' is-tight' : '') + '"><span class="t"></span><span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 4v16M7 15l5 5 5-5"/></svg></span>' +
+      '<div>' + (tight ? '<span class="badge clash">Tight</span>' : '') + '<span>' + esc(text) + '</span> <a href="../map/?room=' + encodeURIComponent(b.room) + '&amp;from=' + encodeURIComponent(a.room) + '">Directions</a></div><span></span></li>';
+  }
   var range = function (i) { if (i.date === '9999') return 'TBA'; var a = clock(i.start), b = clock(i.end); return (a.slice(-2) === b.slice(-2) ? a.slice(0, -3) : a) + '–' + b; };
   var roomLink = function (room) { return room ? '<a href="' + mapLink(room) + '">' + esc(CHI.roomLabel(room)) + '</a>' : '<span>Room TBA</span>'; };
   var x = function (list, id, title) { return '<button class="remove" type="button" data-remove="' + list + '" data-id="' + esc(id) + '" aria-label="Remove ' + esc(title) + '" title="Remove">×</button>'; };
@@ -202,12 +226,16 @@
       plan.forEach(function (i) { if (days.indexOf(i.date) < 0) days.push(i.date); });
       days.forEach(function (d) {
         html += '<h2 class="day">' + (d === '9999' ? 'Not scheduled yet' : esc(dayLong(d)) + (d === CHI.now.date ? ' · Today' : '')) + '</h2><ul class="rows">';
+        var prevItem = null;
         plan.filter(function (i) { return i.date === d; }).forEach(function (i) {
           var st = state(i, next);
+          if (prevItem && st !== 'past' && i.room && prevItem.room) html += moveRow(prevItem, i);
+          prevItem = i;
           html += '<li class="row' + (i.clash && st !== 'past' ? ' is-clash' : '') + (st ? ' is-' + st : '') + '"><span class="t">' + esc(range(i)) + '</span><span class="mark dot" aria-hidden="true"></span>' +
             '<div><a class="title" href="' + i.href + '">' + esc(i.title) + '</a><div class="meta">' +
             (st === 'past' ? '<span class="badge state">Ended</span>' : st === 'live' ? '<span class="badge now">Happening now</span>' : st === 'next' ? '<span class="badge next">Up next</span>' : '') + roomLink(i.room) +
             (i.kind === 'award' ? '<span class="badge award">Best Paper</span>' : '') +
+            (i.kind === 'program' && CHI.accessIconsHTML ? CHI.accessIconsHTML(i.key, i.room) : '') +
             (i.clash && st !== 'past' ? '<span class="badge clash">Overlaps</span>' : '') + '</div></div>' +
             x(i.kind === 'program' ? 'plan' : 'awards', i.key, i.title) + '</li>';
         });
