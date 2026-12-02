@@ -403,7 +403,7 @@
   top.innerHTML = brand + '<button class="chi-menu" type="button" aria-controls="chiSide" aria-expanded="false">Menu</button>';
 
   // Phones: the five main places sit in a bottom tab bar; Awards, Accessibility and settings stay in Menu.
-  var TABS = [['program', 'Program', 'program/'], ['map', 'Map', 'map/'], ['people', 'People', 'people/'], ['recommendations', 'Discover', 'people/#recommendations'], ['my', 'My', 'my/']];
+  var TABS = [['program', 'Program', 'program/'], ['map', 'Map', 'map/'], ['people', 'People', 'people/'], ['recommendations', 'Recommended', 'people/#recommendations'], ['my', 'My', 'my/']];
   var tabbar = document.createElement('nav');
   tabbar.className = 'chi-tabbar';
   tabbar.setAttribute('aria-label', 'Main');
@@ -414,6 +414,15 @@
 
   body.classList.add('chi-shell-body');
   body.appendChild(tabbar);
+  // Long labels in some languages ("Recommendations", "Recomendaciones"): shrink that one label to fit its tab instead of cutting it off.
+  function fitTabLabels() {
+    [].forEach.call(tabbar.querySelectorAll('a > span:not(.chi-badge)'), function (sp) {
+      sp.style.fontSize = ''; sp.style.letterSpacing = '';
+      var fs = 11; while (sp.scrollWidth > sp.clientWidth + 0.5 && fs > 9) { fs -= 0.5; sp.style.fontSize = fs + 'px'; sp.style.letterSpacing = '-0.01em'; }
+    });
+  }
+  new MutationObserver(function () { requestAnimationFrame(fitTabLabels); }).observe(tabbar, { childList: true, characterData: true, subtree: true });
+  window.addEventListener('resize', fitTabLabels); requestAnimationFrame(fitTabLabels);
   body.insertBefore(side, body.firstChild);
   body.insertBefore(top, body.firstChild);
   body.insertBefore(skip, body.firstChild);

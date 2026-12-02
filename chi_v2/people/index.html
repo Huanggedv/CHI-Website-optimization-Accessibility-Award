@@ -9,8 +9,8 @@
     />
     <title>People · CHI 2027</title>
     <link rel="icon" href="../shared/favicon.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="../shared/site.css?v=mx6h96z6" />
-    <script src="../shared/data.js?v=mx6h96z6"></script>
+    <link rel="stylesheet" href="../shared/site.css?v=mx6hnc6m" />
+    <script src="../shared/data.js?v=mx6hnc6m"></script>
     <style>
 :root {
   /* aliases onto the shared site palette (shared/site.css) */
@@ -601,7 +601,9 @@ main { padding-bottom: 96px; }
   .hero, .directory, .recommendation-hero, .recommendation-controls, .recommendation-section, .recommendation-catalog-page, .content-detail-page, footer { width: calc(100% - 32px) !important; }
   .hero { padding-top: 20px; }
   .hero-grid, .recommendation-hero-grid { display: flex !important; align-items: center; justify-content: space-between; gap: 12px; }
-  .page-hero-title, .hero h1, .recommendation-hero h1 { font-size: 40px !important; }
+  .page-hero-title, .hero h1, .recommendation-hero h1 { font-size: 40px !important; overflow-wrap: normal !important; word-break: normal !important; hyphens: none; }
+  /* a long title (e.g. "Recommendations") keeps whole words and pushes the Interests button to its own line */
+  .hero-grid, .recommendation-hero-grid { flex-wrap: wrap; row-gap: 14px !important; }
   .interest-bar { min-width: 0; min-height: 40px; padding: 0 12px; }
   /* Directory: no box around the whole thing, filters scroll sideways in one line */
   .directory { padding: 0 !important; border: 0 !important; }
@@ -651,7 +653,7 @@ main { padding-bottom: 96px; }
 </style>
   </head>
   <body data-page="people">
-    <script src="../shared/shell.js?v=mx6h96z6"></script>
+    <script src="../shared/shell.js?v=mx6hnc6m"></script>
     <div class="app-shell">
 
       <main class="main-content" id="main" tabindex="-1">
@@ -664,7 +666,7 @@ main { padding-bottom: 96px; }
 
         <div id="peopleView">
         <section class="hero">
-          <button id="backToDiscoverFromPeople" class="detail-back people-context-back" type="button" hidden>← Back to Discover</button>
+          <button id="backToDiscoverFromPeople" class="detail-back people-context-back" type="button" hidden>← Back to Recommendations</button>
           <div class="hero-grid">
             <div>
               <h1 id="page-title" class="page-hero-title">People</h1>
@@ -745,7 +747,7 @@ main { padding-bottom: 96px; }
           <section class="recommendation-hero" aria-labelledby="recommendations-title">
             <div class="recommendation-hero-grid">
               <div>
-                <h1 id="recommendations-title" class="page-hero-title">Discover</h1>
+                <h1 id="recommendations-title" class="page-hero-title">Recommendations</h1>
               </div>
               <button id="editRecommendationInterests" class="interest-bar" type="button" aria-haspopup="dialog" aria-label="Edit interests, 4 selected">
                 <span aria-hidden="true">◎</span><strong>Interests</strong><em id="recommendationInterestCount">4</em>
@@ -782,7 +784,7 @@ main { padding-bottom: 96px; }
 
         <div id="recommendationCatalogView" hidden>
           <section class="recommendation-catalog-page" aria-labelledby="recommendation-catalog-title">
-            <button id="backToRecommendationHome" class="detail-back catalog-back" type="button">← Back to Discover</button>
+            <button id="backToRecommendationHome" class="detail-back catalog-back" type="button">← Back to Recommendations</button>
             <header class="catalog-header">
               <h1 id="recommendation-catalog-title" class="page-hero-title">Papers, talks &amp; sessions</h1>
               <button id="editCatalogInterests" class="interest-bar" type="button" aria-haspopup="dialog" aria-label="Edit interests, 4 selected">
@@ -802,7 +804,7 @@ main { padding-bottom: 96px; }
 
         <div id="recommendationPeopleCatalogView" hidden>
           <section class="recommendation-catalog-page" aria-labelledby="recommendation-people-catalog-title">
-            <button id="backToRecommendationPeopleHome" class="detail-back catalog-back" type="button">← Back to Discover</button>
+            <button id="backToRecommendationPeopleHome" class="detail-back catalog-back" type="button">← Back to Recommendations</button>
             <header class="catalog-header">
               <h1 id="recommendation-people-catalog-title" class="page-hero-title">Related people</h1>
             </header>
