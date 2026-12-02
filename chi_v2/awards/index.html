@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <title>Awards · CHI 2027</title>
 <link rel="icon" href="../shared/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../shared/site.css?v=mx6eb3mx">
-<script src="../shared/awards-data.js?v=mx6eb3mx"></script>
+<link rel="stylesheet" href="../shared/site.css?v=mx6fszm5">
+<script src="../shared/awards-data.js?v=mx6fszm5"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 </head>
 <body data-page="awards">
-<script src="../shared/shell.js?v=mx6eb3mx"></script>
+<script src="../shared/shell.js?v=mx6fszm5"></script>
 <template id="dc-template">
 <helmet>
 <style>
@@ -22,12 +22,12 @@ body{margin:0;background:#FFFFFF}
 #dc-root h2{font-size:26px!important;margin-bottom:16px!important}
 .aw-card,.aw-session{min-height:0!important}
 /* topic filters: one sideways-scrolling row */
-#dc-root [role="group"][aria-label="Filter by topic"]{flex-direction:row!important;overflow-x:auto;margin:0 -16px;padding:0 16px 4px;scrollbar-width:none}
-#dc-root [role="group"][aria-label="Filter by topic"]::-webkit-scrollbar{display:none}
-#dc-root [role="group"][aria-label="Filter by topic"]>div{flex-wrap:nowrap!important;flex:none}
-#dc-root [role="group"][aria-label="Filter by topic"] button{flex:none!important;min-height:40px!important;white-space:nowrap}
-#dc-root [role="tablist"][aria-label="Award type"]{flex:1 1 100%}
-#dc-root [role="tablist"][aria-label="Award type"] button,#dc-root [role="group"][aria-label="View"] button{min-height:44px!important;padding:0 14px!important;font-size:14px!important}
+#dc-root .aw-topics{flex-direction:row!important;overflow-x:auto;margin:0 -16px;padding:0 16px 4px;scrollbar-width:none}
+#dc-root .aw-topics::-webkit-scrollbar{display:none}
+#dc-root .aw-topics>div{flex-wrap:nowrap!important;flex:none}
+#dc-root .aw-topics button{flex:none!important;min-height:40px!important;white-space:nowrap}
+#dc-root .aw-types{flex:1 1 100%}
+#dc-root .aw-types button,#dc-root .aw-view button{min-height:44px!important;padding:0 14px!important;font-size:14px!important}
 }
 a{color:#000000}a:hover{color:#000000}
 button,input{font-family:inherit}
@@ -114,7 +114,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #0000
 <h2 id="list-h" style="margin: 0 0 24px; font-family: Geist, system-ui, sans-serif; font-size: 32px; line-height: 1.1; letter-spacing: -0.03em; font-weight: 500">Award Papers</h2>
 <div style="display: flex; flex-direction: column; gap: 16px; margin-bottom: 32px">
 <div style="display: flex; flex-wrap: wrap; align-items: stretch; gap: 12px">
-<div role="tablist" aria-label="Award type" style="display: flex; background: #F2F2F2">
+<div role="tablist" class="aw-types" aria-label="Award type" style="display: flex; background: #F2F2F2">
 <sc-for list="{{tabs}}" as="t" hint-placeholder-count="2">
 <button type="button" role="tab" aria-selected="{{t.selected}}" onClick="{{t.pick}}" style="flex: 1 1 auto; white-space: nowrap; min-height: 52px; padding: 0 20px; border: none; background: {{t.bg}}; color: {{t.fg}}; font-size: 15px; font-weight: 500; cursor: pointer; box-shadow: {{t.shadow}}">{{t.label}}</button>
 </sc-for>
@@ -124,13 +124,13 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #0000
 <span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Search award papers</span>
 <input type="search" placeholder="Search titles, authors, sessions" value="{{query}}" onChange="{{onQuery}}" style="flex: 1; min-width: 0; border: none; outline: none; font-size: 15px; color: #000000; background: transparent">
 </label>
-<div role="group" aria-label="View" style="display: flex; background: #F2F2F2">
+<div role="group" class="aw-view" aria-label="View" style="display: flex; background: #F2F2F2">
 <sc-for list="{{views}}" as="v" hint-placeholder-count="2">
 <button type="button" aria-pressed="{{v.pressed}}" onClick="{{v.pick}}" style="flex: 1 1 auto; white-space: nowrap; min-height: 52px; padding: 0 20px; border: none; background: {{v.bg}}; color: {{v.fg}}; font-size: 15px; font-weight: 500; cursor: pointer; box-shadow: {{v.shadow}}">{{v.label}}</button>
 </sc-for>
 </div>
 </div>
-<div role="group" aria-label="Filter by topic" style="display: flex; flex-direction: column; gap: 8px">
+<div role="group" class="aw-topics" aria-label="Filter by topic" style="display: flex; flex-direction: column; gap: 8px">
 <div style="display: flex; flex-wrap: wrap; gap: 8px">
 <sc-for list="{{topicsA}}" as="tp" hint-placeholder-count="6">
 <button type="button" aria-pressed="{{tp.pressed}}" onClick="{{tp.pick}}" style="flex: 1 1 auto; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 14px; border: 0; background: {{tp.bg}}; color: {{tp.fg}}; font-size: 13px; font-weight: 500; cursor: pointer">{{tp.label}} <span style="font-size: 12px; font-weight: 500; color: {{tp.countColor}}">{{tp.count}}</span></button>
@@ -337,7 +337,7 @@ class Component extends DCLogic {
   }
 }
 </script>
-<script src="../shared/dc-lite.js?v=mx6eb3mx"></script>
+<script src="../shared/dc-lite.js?v=mx6fszm5"></script>
 <script>
 // Scroll to a paper linked from Map or My (e.g. ?day=Tue#paper-3772318.3790804) once it is rendered.
 (function () {

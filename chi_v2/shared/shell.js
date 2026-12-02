@@ -118,13 +118,16 @@
     var MONTHS = { January: 0, February: 1, March: 2, April: 3, May: 4, June: 5, July: 6, August: 7, September: 8, October: 9, November: 10, December: 11 };
     function esc(x) { return x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
     function compile(p) {   // [english pattern, translation] → {re, names, out}
-      var names = [], src = esc(p[0]).replace(/\\\{(n|m|x)\\\}/g, function (_, k) { names.push(k); return k === 'x' ? '(.+?)' : '(\\d[\\d,]*)'; });
+      // {x} never swallows a " · " unless the pattern has one itself ("Level {x}" must not eat "M2 · Near Elevator B")
+      var X = p[0].indexOf(' · ') >= 0 ? '(.+?)' : '((?:(?! · ).)+?)';
+      var names = [], src = esc(p[0]).replace(/\\\{(n|m|x)\\\}/g, function (_, k) { names.push(k); return k === 'x' ? X : '(\\d[\\d,]*)'; });
       return { re: new RegExp('^' + src + '$'), names: names, out: p[1] };
     }
     function fmt(d, opts) { try { return new Intl.DateTimeFormat(LOC[code] || code, opts).format(d); } catch (e) { return null; } }
     function date(s) {
       var m;
       if ((m = s.match(/^(Mon|Tue|Wed|Thu|Fri|Sat|Sun)$/))) return fmt(new Date(2027, 4, 9 + WD[m[1]]), { weekday: 'short' });
+      if ((m = s.match(/^(Mon|Tue|Wed|Thu|Fri|Sat|Sun) (\d{1,2}:\d\d(?: [AP]M)?)$/))) { var w = fmt(new Date(2027, 4, 9 + WD[m[1]]), { weekday: 'short' }); return w && w + ' ' + m[2]; }
       if ((m = s.match(/^May (\d{1,2})$/))) return fmt(new Date(2027, 4, +m[1]), { month: 'short', day: 'numeric' });
       if ((m = s.match(/^(\d{1,2}) (January|February|March|April|May|June|July|August|September|October|November|December)$/))) return fmt(new Date(2027, MONTHS[m[2]], +m[1]), { month: 'long', day: 'numeric' });
       if ((m = s.match(/^(Mon|Tue|Wed|Thu|Fri|Sat|Sun),? (?:May (\d{1,2})|(\d{1,2}) May)(?: (\d{1,2}:\d\d(?: [AP]M)?))?$/))) {
