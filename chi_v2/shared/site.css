@@ -396,3 +396,6 @@ html[data-motion="reduced"] *, html[data-motion="reduced"] *::before, html[data-
 .acc-details li.is-off svg { opacity: .45; }
 .acc-sample { display: block; color: #6b6b6b; font-size: 12px; }
 .acc-icons li.is-match { border: 2px solid currentColor; }
+
+/* No one-word last lines in body text */
+p, li, dd, small { text-wrap: pretty; }

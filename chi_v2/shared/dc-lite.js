@@ -85,6 +85,7 @@
           var ev = name.slice(2).toLowerCase();
           if (ev === 'change' && (tag === 'input' || tag === 'textarea')) ev = 'input';
           el.addEventListener(ev, fn);
+          (el._dcl || (el._dcl = [])).push([ev, fn]);
         }
         continue;
       }
@@ -108,7 +109,9 @@
     var vals = comp.renderVals ? comp.renderVals() : {};
     var frag = document.createDocumentFragment();
     renderChildren(tpl.content, vals, frag, '');
-    root.replaceChildren(frag);
+    // Patch the live DOM instead of replacing it: images are not reloaded, focus and scroll stay put,
+    // and the page does not flash on every state change.
+    if (root.firstChild) morph(root, frag); else root.replaceChildren(frag);
     if (focusPath) {
       var again = root.querySelector('[data-dc-path="' + focusPath + '"]');
       if (again) {
@@ -116,6 +119,35 @@
         try { if (selS != null) again.setSelectionRange(selS, selE); } catch (e) {}
       }
     }
+  }
+  function syncListeners(oldEl, newEl) {
+    (oldEl._dcl || []).forEach(function (l) { oldEl.removeEventListener(l[0], l[1]); });
+    oldEl._dcl = (newEl._dcl || []).slice();
+    oldEl._dcl.forEach(function (l) { oldEl.addEventListener(l[0], l[1]); });
+  }
+  function morph(oldParent, newParent) {
+    var news = Array.prototype.slice.call(newParent.childNodes);
+    var olds = Array.prototype.slice.call(oldParent.childNodes);
+    for (var i = 0; i < news.length; i++) {
+      var n = news[i], o = olds[i];
+      if (!o) { oldParent.appendChild(n); continue; }
+      if (o.nodeType !== n.nodeType || (n.nodeType === 1 && (o.localName !== n.localName || o.namespaceURI !== n.namespaceURI))) {
+        oldParent.replaceChild(n, o); continue;
+      }
+      if (n.nodeType !== 1) { if (o.nodeValue !== n.nodeValue && !(o._dcEn === n.nodeValue)) { o.nodeValue = n.nodeValue; } o._dcEn = n.nodeValue; continue; }
+      // attributes
+      var na = n.attributes, k;
+      for (k = o.attributes.length - 1; k >= 0; k--) { var an = o.attributes[k].name; if (!n.hasAttribute(an)) o.removeAttribute(an); }
+      for (k = 0; k < na.length; k++) {
+        var at = na[k], prev = o._dcAttr && o._dcAttr[at.name];
+        if (o.getAttribute(at.name) !== at.value && prev !== at.value) o.setAttribute(at.name, at.value);
+        (o._dcAttr || (o._dcAttr = {}))[at.name] = at.value;
+      }
+      if ((o.localName === 'input' || o.localName === 'textarea') && o !== document.activeElement && o.value !== n.value) o.value = n.value;
+      syncListeners(o, n);
+      morph(o, n);
+    }
+    for (var j = olds.length - 1; j >= news.length; j--) oldParent.removeChild(olds[j]);
   }
   function scheduleRender() {
     if (pending) return;

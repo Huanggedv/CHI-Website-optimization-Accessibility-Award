@@ -9,8 +9,8 @@
     />
     <title>People · CHI 2027</title>
     <link rel="icon" href="../shared/favicon.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="../shared/site.css?v=mx5mezkr" />
-    <script src="../shared/data.js?v=mx5mezkr"></script>
+    <link rel="stylesheet" href="../shared/site.css?v=mx5oj3q4" />
+    <script src="../shared/data.js?v=mx5oj3q4"></script>
     <style>
 :root {
   /* aliases onto the shared site palette (shared/site.css) */
@@ -564,6 +564,12 @@ main { padding-bottom: 96px; }
 
 .session-expanded .secondary-button { display: inline-flex; align-items: center; min-height: 42px; padding: 0 16px; vertical-align: top; text-decoration: none; }
 .saved-action { color: #000 !important; border-color: #000 !important; background: #fff !important; }
+.detail-session-card { display: grid; grid-template-columns: 118px 1fr; gap: 16px; align-items: center; padding: 18px 20px; color: inherit; text-decoration: none; }
+.detail-session-card:hover { border-color: #9a9a9a; background: #fff; }
+.detail-session-card b, .detail-session-card small { display: block; }
+.detail-session-card b { font-size: 17px; }
+.detail-session-card small { margin-top: 5px; color: var(--muted); font-size: 12px; }
+.detail-session-card .room-link { color: #000; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 /* Detail page: flat outlines only, no grey fills or thick side bars */
 .detail-hero-row { display: grid; grid-template-columns: minmax(0, 760px) auto; gap: 24px; align-items: end; justify-content: space-between; margin-top: 24px; }
 .detail-hero-row .detail-reason { margin: 0; padding: 0; border: 0; background: none; }
@@ -584,7 +590,7 @@ main { padding-bottom: 96px; }
 </style>
   </head>
   <body data-page="people">
-    <script src="../shared/shell.js?v=mx5mezkr"></script>
+    <script src="../shared/shell.js?v=mx5oj3q4"></script>
     <div class="app-shell">
 
       <main class="main-content" id="main" tabindex="-1">
@@ -621,7 +627,6 @@ main { padding-bottom: 96px; }
               <label class="search-box" for="searchInput">
                 <span aria-hidden="true">⌕</span>
                 <input id="searchInput" type="search" placeholder="Search a person, institution, topic or method" autocomplete="off" role="combobox" aria-autocomplete="list" aria-controls="peopleSuggestions" aria-expanded="false" />
-                <kbd>/</kbd>
               </label>
               <div id="peopleSuggestions" class="search-suggestions" role="listbox" aria-label="People search suggestions" hidden></div>
             </div>
@@ -633,7 +638,6 @@ main { padding-bottom: 96px; }
               <label class="search-box" for="affiliationSearchInput">
                 <span aria-hidden="true">⌕</span>
                 <input id="affiliationSearchInput" type="search" placeholder="Search an institution or research community" autocomplete="off" role="combobox" aria-autocomplete="list" aria-controls="affiliationSuggestions" aria-expanded="false" />
-                <kbd>/</kbd>
               </label>
               <div id="affiliationSuggestions" class="search-suggestions" role="listbox" aria-label="Affiliation search suggestions" hidden></div>
             </div>
@@ -1801,7 +1805,8 @@ function renderContentDetail(item) {
     const sessionKey = `${item.id}:${session.id}`; // "session:<rec>:<programSessionId>" → plan
     const open = state.activeSession === sessionKey;
     const sessionSaved = state.scheduleSaves.has(`session:${sessionKey}`);
-    return `<article class="detail-session-card ${open ? "open" : ""}"><button class="session-open" type="button" data-session-key="${sessionKey}" aria-expanded="${open}"><span class="session-day">${escapeHtml(session.time.split(" · ")[0])}</span><span><b>${escapeHtml(session.title)}</b><small>${escapeHtml(session.time)} · ${escapeHtml(session.location)}</small></span><i class="chev" data-tip="${open ? "Hide session details" : "View session details"}"><span class="sr-only">${open ? "Hide session details" : "View session details"}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></i></button>${open ? `<div class="session-expanded"><dl><div><dt>TIME</dt><dd>${escapeHtml(session.time)}</dd></div><div><dt>LOCATION</dt><dd><a href="${mapHref(session.room)}">${escapeHtml(session.location)}</a></dd></div><div><dt>FORMAT</dt><dd>${escapeHtml(session.format)}</dd></div><div><dt>PEOPLE</dt><dd>${escapeHtml(session.host)}</dd></div></dl><button class="secondary-button session-specific-schedule ${sessionSaved ? "saved-action" : ""}" type="button" data-session-key="${sessionKey}">${sessionSaved ? "✓ In My plan" : "Add this session to My plan"}</button> <a class="secondary-button" href="${programHref(session.id)}">Open in Program</a></div>` : ""}</article>`;
+    // One flat row: the card opens the session in Program; the room opens the Map.
+    return `<a class="detail-session-card" href="${programHref(session.id)}"><span class="session-day">${escapeHtml(session.time.split(" · ")[0])}</span><span><b>${escapeHtml(session.title)}</b><small>${escapeHtml(session.time)} · <span class="room-link" role="link" tabindex="0" data-href="${mapHref(session.room)}">${escapeHtml(session.location)}</span></small></span></a>`;
   }).join("");
   $("#contentDetail").innerHTML = `
     <button id="backToRecommendations" class="detail-back" type="button">← Back to Recommendations</button>
@@ -1814,7 +1819,11 @@ function renderContentDetail(item) {
   const toggleSave = () => { state.contentSaves.has(item.id) ? state.contentSaves.delete(item.id) : state.contentSaves.add(item.id); persistRecommendationFeedback(); renderRecommendations(); renderContentDetail(item); showToast(state.contentSaves.has(item.id) ? "Paper saved." : "Paper removed."); };
   const toggleSchedule = () => { state.scheduleSaves.has(item.id) ? state.scheduleSaves.delete(item.id) : state.scheduleSaves.add(item.id); persistRecommendationFeedback(); renderRecommendations(); renderContentDetail(item); showToast(state.scheduleSaves.has(item.id) ? "Added to My plan." : "Removed from My plan."); };
   $("#detailSave").addEventListener("click", toggleSave); $("#detailSchedule").addEventListener("click", toggleSchedule);
-  $$(".session-open").forEach(button => button.addEventListener("click", () => { state.activeSession = state.activeSession === button.dataset.sessionKey ? null : button.dataset.sessionKey; renderContentDetail(item); }));
+  $$(".detail-session-card .room-link").forEach(link => {
+    const go = event => { event.preventDefault(); event.stopPropagation(); location.href = link.dataset.href; };
+    link.addEventListener("click", go);
+    link.addEventListener("keydown", event => { if (event.key === "Enter") go(event); });
+  });
   $$(".session-specific-schedule").forEach(button => button.addEventListener("click", () => { const key = `session:${button.dataset.sessionKey}`; state.scheduleSaves.has(key) ? state.scheduleSaves.delete(key) : state.scheduleSaves.add(key); persistRecommendationFeedback(); renderContentDetail(item); showToast(state.scheduleSaves.has(key) ? "Session added to My plan." : "Session removed from My plan."); }));
   $$(".material-action:not([disabled])").forEach(button => button.addEventListener("click", () => showToast("Prototype action: the verified resource link would open here.")));
   $$(".related-person").forEach(button => button.addEventListener("click", () => openDrawer(people.find(person => person.id === button.dataset.personId))));
