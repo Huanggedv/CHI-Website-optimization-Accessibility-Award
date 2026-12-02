@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <title>Accessibility · CHI 2027</title>
 <link rel="icon" href="../shared/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../shared/site.css?v=mx5oj3q4">
+<link rel="stylesheet" href="../shared/site.css?v=mx5owgyw">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 </head>
 <body data-page="accessibility">
-<script src="../shared/shell.js?v=mx5oj3q4"></script>
+<script src="../shared/shell.js?v=mx5owgyw"></script>
 <template id="dc-template">
 <helmet>
 <style>
@@ -95,20 +95,20 @@ button:focus-visible,a:focus-visible{outline:3px solid #000000;outline-offset:2p
 <sc-for list="{{cols}}" as="col" hint-placeholder-count="3">
 <div style="flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 16px">
 <sc-for list="{{col.items}}" as="item" hint-placeholder-count="3">
-<article class="ui-card faq-card" style="padding: 16px 18px; display: flex; flex-direction: column; gap: 8px">
+<article class="ui-card faq-card" style="box-sizing: border-box; padding: 14px 16px; display: flex; flex-direction: column; gap: 6px">
 <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px">
 <span style="font-size: 11px; color: #6b6b6b; font-weight: 400; letter-spacing: 0.06em; text-transform: uppercase">{{item.catLabel}}</span>
 <span style="flex: none; display: inline-block; padding: {{item.pillPad}}; border: {{item.pillBorder}}; border-bottom: {{item.pillUnder}}; background: {{item.pillBg}}; color: {{item.pillFg}}; font-weight: 500; font-size: 12px; line-height: 1.4">{{item.statusLabel}}</span>
 </div>
-<h3 style="margin: 0; font-family: Geist, system-ui, sans-serif; font-size: 18px; line-height: 1.25; letter-spacing: -0.02em; font-weight: 500">{{item.q}}</h3>
-<p style="margin: 0; font-size: 15px; line-height: 1.55; color: #333333">{{item.a}}</p>
+<h3 style="margin: 0; font-family: Geist, system-ui, sans-serif; font-size: 17px; line-height: 1.25; letter-spacing: -0.02em; font-weight: 500">{{item.q}}</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.45; color: #333333">{{item.a}}</p>
 <sc-if value="{{item.hasDetails}}" hint-placeholder-val="{{true}}">
-<button type="button" class="faq-toggle" aria-expanded="{{item.expanded}}" aria-label="{{item.toggleLabel}}" onClick="{{item.toggle}}" style="align-self: flex-start; margin-top: auto; display: inline-grid; place-items: center; width: 32px; min-height: 32px; margin: 0 0 -6px -8px; padding: 0; border: none; background: none; color: #000000; cursor: pointer">
+<button type="button" class="faq-toggle" aria-expanded="{{item.expanded}}" aria-label="{{item.toggleLabel}}" onClick="{{item.toggle}}" style="align-self: flex-start; margin-top: auto; display: inline-grid; place-items: center; width: 28px; min-height: 28px; margin: 0 0 -6px -7px; padding: 0; border: none; background: none; color: #000000; cursor: pointer">
 <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6l6-6"></path></svg>
 </button>
 </sc-if>
 <sc-if value="{{item.open}}" hint-placeholder-val="{{false}}">
-<p style="margin: 0; padding-top: 12px; border-top: 1px solid #E5E5E5; font-size: 15px; line-height: 1.55; color: #333333">{{item.d}}</p>
+<p class="faq-detail" style="margin: 0; padding-top: 10px; border-top: 1px solid #E5E5E5; font-size: 15px; line-height: 1.55; color: #333333">{{item.d}}</p>
 </sc-if>
 </article>
 </sc-for>
@@ -305,7 +305,7 @@ class Component extends DCLogic {
   }
 }
 </script>
-<script src="../shared/dc-lite.js?v=mx5oj3q4"></script>
+<script src="../shared/dc-lite.js?v=mx5owgyw"></script>
 <script>
 // FAQ cards: closed cards in the same row share one height, so the grid looks even;
 // an opened card grows and only pushes down its own column.
@@ -315,13 +315,20 @@ class Component extends DCLogic {
     var cards = [].slice.call(document.querySelectorAll('.faq-card'));
     if (!cards.length) return;
     cards.forEach(function (c) { c.style.minHeight = ''; });
+    // Measure every card as if it were closed (an open card's extra text is hidden while measuring),
+    // so opening one never changes the others.
+    var closedH = new Map();
+    cards.forEach(function (c) {
+      var d = c.querySelector('.faq-detail'), was = d && d.style.display;
+      if (d) d.style.display = 'none';
+      closedH.set(c, c.offsetHeight);
+      if (d) d.style.display = was || '';
+    });
     // Same height within each visual row (the n-th card of every column), so rows line up without big gaps.
     var rows = {};
     cards.forEach(function (c) { var i = Array.prototype.indexOf.call(c.parentNode.children, c); (rows[i] || (rows[i] = [])).push(c); });
     Object.keys(rows).forEach(function (i) {
-      var closed = rows[i].filter(function (c) { var t = c.querySelector('.faq-toggle'); return !t || t.getAttribute('aria-expanded') !== 'true'; });
-      if (!closed.length) return;
-      var h = Math.max.apply(null, closed.map(function (c) { return c.offsetHeight; }));
+      var h = Math.max.apply(null, rows[i].map(function (c) { return closedH.get(c); }));
       rows[i].forEach(function (c) { c.style.minHeight = h + 'px'; });
     });
   }

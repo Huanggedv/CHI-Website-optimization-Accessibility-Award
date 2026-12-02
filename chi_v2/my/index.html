@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>My · CHI 2027</title>
 <link rel="icon" href="../shared/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../shared/site.css?v=mx5oj3q4">
-<script src="../shared/data.js?v=mx5oj3q4"></script>
-<script src="../shared/awards-data.js?v=mx5oj3q4"></script>
+<link rel="stylesheet" href="../shared/site.css?v=mx5owgyw">
+<script src="../shared/data.js?v=mx5owgyw"></script>
+<script src="../shared/awards-data.js?v=mx5owgyw"></script>
 <style>
 * { box-sizing: border-box; }
 .my { width: min(960px, calc(100% - 64px)); margin: 0 auto; padding: 44px 0 96px; }
@@ -46,7 +46,26 @@
 .rows { margin: 0; padding: 0; list-style: none; }
 .row { display: grid; grid-template-columns: 136px 44px minmax(0, 1fr) 32px; column-gap: 16px; align-items: center; min-height: 76px; padding: 14px 4px; border-bottom: 1px solid var(--soft); }
 .row:last-child { border-bottom: 0; }
-.rows .row:has(a.title) { cursor: pointer; }
+.rows .row:has(.title) { cursor: pointer; }
+button.title { padding: 0; border: 0; background: none; color: inherit; text-align: left; cursor: pointer; }
+/* Person panel: opens on My, so you never leave the page */
+.mp-backdrop { position: fixed; inset: 0; z-index: 240; background: rgba(0,0,0,.2); }
+.mp-panel { position: fixed; top: 0; right: 0; bottom: 0; z-index: 250; width: min(420px, 100vw); overflow-y: auto; padding: 24px 28px 32px; border-left: 1px solid #000; background: #fff; }
+.mp-panel[hidden], .mp-backdrop[hidden] { display: none; }
+.mp-close { position: absolute; top: 16px; right: 16px; width: 40px; height: 40px; border: 1px solid var(--line); background: #fff; font-size: 20px; line-height: 1; cursor: pointer; }
+.mp-close:hover { border-color: #000; }
+.mp-head { display: flex; gap: 14px; align-items: center; margin: 24px 0 18px; padding-right: 48px; }
+.mp-head h2 { margin: 0; font: 400 28px/1.15 var(--sans); letter-spacing: -.02em; }
+.mp-head p { margin: 4px 0 0; color: #6b6b6b; font-size: 14px; }
+.mp-sec { padding: 14px 0; border-top: 1px solid var(--line); }
+.mp-sec h3 { margin: 0 0 6px; color: #6b6b6b; font: 400 11px/1.3 var(--mono); letter-spacing: .06em; text-transform: uppercase; }
+.mp-sec p { margin: 0; font-size: 15px; }
+.mp-sec textarea { display: block; width: 100%; min-height: 90px; padding: 10px 12px; border: 1px solid var(--line); font: inherit; font-size: 15px; resize: vertical; }
+.mp-sec textarea:focus { border-color: #000; outline: none; }
+.mp-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.mp-actions { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 18px; border-top: 1px solid var(--line); }
+.mp-actions a, .mp-actions button { display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px; border: 1px solid var(--line); background: #fff; color: #000; font: inherit; font-size: 14px; font-weight: 500; text-decoration: none; cursor: pointer; }
+.mp-actions a:hover, .mp-actions button:hover { border-color: #000; }
 .rows .move { display: grid; grid-template-columns: 136px 44px minmax(0, 1fr) 32px; column-gap: 16px; align-items: center; padding: 8px 4px; border-bottom: 1px solid var(--soft); color: #6b6b6b; font-size: 13px; }
 .rows .move .mark { display: grid; place-items: center; }
 .rows .move div { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
@@ -54,8 +73,8 @@
 .rows .move.is-tight { color: #000; }
 @media (max-width: 640px) { .rows .move { grid-template-columns: 36px minmax(0, 1fr); } .rows .move .t, .rows .move > span:last-child { display: none; } }
 .row .t { font: 700 14px/1.2 var(--serif); font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.row a.title { color: var(--ink); font-weight: 500; font-size: 18px; line-height: 1.25; letter-spacing: -.02em; text-decoration: none; }
-.row a.title:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+.row a.title, .row button.title { font-family: var(--sans); color: var(--ink); font-weight: 500; font-size: 18px; line-height: 1.25; letter-spacing: -.02em; text-decoration: none; }
+.row a.title:hover, .row button.title:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
 .row .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin-top: 5px; color: var(--muted); font-size: 13px; }
 .row .meta a { color: var(--accent); font-weight: 600; }
 .row .note { margin-top: 5px; color: var(--ink); font-size: 13px; }
@@ -100,7 +119,7 @@
 </style>
 </head>
 <body data-page="my">
-<script src="../shared/shell.js?v=mx5oj3q4"></script>
+<script src="../shared/shell.js?v=mx5owgyw"></script>
 <main class="my" id="main" tabindex="-1">
   <h1>My</h1>
   <p class="my-lede" id="lede"><a href="../welcome/?next=my%2F">Create your profile</a></p>
@@ -268,7 +287,7 @@
         var aff = p.affiliation && !/not listed/i.test(p.affiliation) ? p.affiliation : '';
         var tags = (p.topics || []).map(function (t) { return '<span class="ptag">' + esc(t) + '</span>'; }).join('');
         return '<li class="row"><span class="t">' + esc(p.role || 'Saved') + '</span><span class="mark">' + personAvatar({ id: id, name: name }) + '</span>' +
-          '<div><a class="title" href="../people/?person=' + encodeURIComponent(id) + '">' + esc(name) + '</a>' + (aff ? '<span class="aff">' + esc(aff) + '</span>' : '') +
+          '<div><button type="button" class="title" data-person="' + esc(id) + '">' + esc(name) + '</button>' + (aff ? '<span class="aff">' + esc(aff) + '</span>' : '') +
           '<div class="meta">' + tags + (p.intention ? '<span>' + esc(p.intention) + '</span>' : '') + '</div>' +
           (p.note ? '<div class="note">“' + esc(p.note) + '”</div>' : '') + '</div>' + x('people', id, name) + '</li>';
       }).join('') + '</ul>';
@@ -297,6 +316,38 @@
     else STORE.write(list, STORE.read(list).filter(function (x) { return x !== id; }));
     window.CHIShell.toast('Removed.');
   });
+  // ---- person panel (stays on My) ----
+  var mpOpener = null, mpBackdrop = document.createElement('div'), mpPanel = document.createElement('aside');
+  mpBackdrop.className = 'mp-backdrop'; mpBackdrop.hidden = true;
+  mpPanel.className = 'mp-panel'; mpPanel.hidden = true; mpPanel.setAttribute('role', 'dialog'); mpPanel.setAttribute('aria-labelledby', 'mpName');
+  document.body.appendChild(mpBackdrop); document.body.appendChild(mpPanel);
+  function closePerson() {
+    if (mpPanel.hidden) return;
+    mpPanel.hidden = true; mpBackdrop.hidden = true;
+    if (mpOpener && document.contains(mpOpener)) mpOpener.focus();
+    else { var again = mpOpener && document.querySelector('[data-person="' + mpOpener.getAttribute('data-person') + '"]'); if (again) again.focus(); }
+  }
+  function openPerson(id) {
+    var all = STORE.read('people') || {}, p = all[id]; if (!p) return;
+    var name = p.name || titleCase(id), aff = p.affiliation && !/not listed/i.test(p.affiliation) ? p.affiliation : '';
+    mpOpener = document.activeElement;
+    mpPanel.innerHTML = '<button type="button" class="mp-close" aria-label="Close">×</button>' +
+      '<div class="mp-head">' + personAvatar({ id: id, name: name }) + '<div><h2 id="mpName">' + esc(name) + '</h2>' + (aff ? '<p>' + esc(aff) + '</p>' : '') + (p.role ? '<p>' + esc(p.role) + '</p>' : '') + '</div></div>' +
+      ((p.topics || []).length ? '<div class="mp-sec"><div class="mp-tags">' + p.topics.map(function (t) { return '<span class="ptag">' + esc(t) + '</span>'; }).join('') + '</div></div>' : '') +
+      (p.intention ? '<div class="mp-sec"><h3>Why are you saving them?</h3><p>' + esc(p.intention === 'Other' && p.otherReason ? p.otherReason : p.intention) + '</p></div>' : '') +
+      (p.context ? '<div class="mp-sec"><h3>Where did you notice them?</h3><p>' + esc(p.context) + '</p></div>' : '') +
+      '<div class="mp-sec"><h3><label for="mpNote">Private note</label></h3><textarea id="mpNote" maxlength="400">' + esc(p.note || '') + '</textarea></div>' +
+      '<div class="mp-actions"><a href="../people/?person=' + encodeURIComponent(id) + '">Open in People</a><button type="button" class="mp-remove">Remove</button></div>';
+    mpPanel.hidden = false; mpBackdrop.hidden = false;
+    var note = mpPanel.querySelector('#mpNote'), t = 0;
+    note.addEventListener('input', function () { clearTimeout(t); t = setTimeout(function () { var cur = STORE.read('people') || {}; if (cur[id]) { cur[id].note = note.value.trim(); STORE.write('people', cur); } }, 300); });
+    mpPanel.querySelector('.mp-close').addEventListener('click', closePerson);
+    mpPanel.querySelector('.mp-remove').addEventListener('click', function () { var cur = STORE.read('people') || {}; delete cur[id]; STORE.write('people', cur); mpOpener = null; closePerson(); window.CHIShell.toast('Removed.'); });
+    mpPanel.querySelector('.mp-close').focus();
+  }
+  mpBackdrop.addEventListener('click', closePerson);
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closePerson(); });
+  app.addEventListener('click', function (e) { var b = e.target.closest('[data-person]'); if (b) openPerson(b.getAttribute('data-person')); });
   window.addEventListener('hashchange', function () { var h = location.hash.slice(1); if (/^(plan|papers|people)$/.test(h) && h !== tab) { tab = h; render(); } });
   window.addEventListener('chi-store', render);
   window.addEventListener('storage', render);
@@ -308,7 +359,7 @@
 document.addEventListener('click', function (e) {
   var row = e.target.closest && e.target.closest('.rows .row');
   if (!row || e.target.closest('a, button, input, select, textarea, label')) return;
-  var link = row.querySelector('a.title'); if (link) link.click();
+  var link = row.querySelector('.title'); if (link) link.click();
 });
 </script>
 </body>
