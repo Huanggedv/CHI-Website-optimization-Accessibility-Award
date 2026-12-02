@@ -9,8 +9,8 @@
     />
     <title>People · CHI 2027</title>
     <link rel="icon" href="../shared/favicon.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="../shared/site.css?v=mx6fszm5" />
-    <script src="../shared/data.js?v=mx6fszm5"></script>
+    <link rel="stylesheet" href="../shared/site.css?v=mx6gdcmm" />
+    <script src="../shared/data.js?v=mx6gdcmm"></script>
     <style>
 :root {
   /* aliases onto the shared site palette (shared/site.css) */
@@ -485,8 +485,10 @@ footer a { color: var(--purple-strong); font-weight: 500; }
   .alphabet-rail { top: 8px; z-index: 25; grid-template-columns: repeat(13, 1fr); order: -1; padding: 4px; }
   .alphabet-rail button { height: 28px; }
   .people-grid-group, .affiliation-grid-group { grid-template-columns: 1fr; }
-  .choice-grid { grid-template-columns: 1fr; }
-  .interest-grid { grid-template-columns: 1fr; }
+  .choice-grid { grid-template-columns: 1fr 1fr; }
+  .interest-grid { grid-template-columns: 1fr 1fr; gap: 8px !important; }
+  .interest-grid label { min-height: 44px; padding: 8px 10px; gap: 8px; }
+  .interest-grid input { width: 16px; height: 16px; }
   .compare-bar { width: calc(100% - 24px); min-width: 0; bottom: 12px; }
   .compare-bar .primary-button { padding-inline: 10px; }
 }
@@ -579,6 +581,9 @@ main { padding-bottom: 96px; }
 .research-materials { background: #fff !important; }
 .material-icon { color: #000 !important; background: #fff !important; border: 1px solid #000; }
 .material-card.unavailable-card { color: #6b6b6b; background: #fff !important; }
+/* icon top lines up with the small label next to it */
+.material-card > div:nth-child(2) > span { display: block; line-height: 14px; }
+.material-card h3 { margin-top: 8px; }
 .material-card.unavailable-card .material-icon { color: #6b6b6b !important; border-color: #e5e5e5; }
 .material-card button:disabled { background: #fff !important; border-color: #e5e5e5 !important; color: #6b6b6b !important; }
 .detail-session-card.open { border-color: #000; box-shadow: none !important; }
@@ -643,7 +648,7 @@ main { padding-bottom: 96px; }
 </style>
   </head>
   <body data-page="people">
-    <script src="../shared/shell.js?v=mx6fszm5"></script>
+    <script src="../shared/shell.js?v=mx6gdcmm"></script>
     <div class="app-shell">
 
       <main class="main-content" id="main" tabindex="-1">
@@ -819,7 +824,6 @@ main { padding-bottom: 96px; }
         <div><span>MY PEOPLE</span><h2 id="savedPanelTitle">Saved with intention</h2></div>
         <button id="closeSaved" class="close-button" type="button" aria-label="Close saved people">×</button>
       </div>
-      <p class="panel-intro">Remember why you saved someone and what you want to do after the conference moment.</p>
       <div id="savedList"></div>
     </aside>
 
@@ -835,7 +839,6 @@ main { padding-bottom: 96px; }
           <legend class="sr-only">Research interests</legend>
         </fieldset>
         <p id="interestSearchStatus" class="interest-note" role="status" hidden>Nothing close yet. Add it as your own, or try a broader word.</p>
-        <p class="interest-note">Shared with People and Recommendations. The first one you pick is your starting point.</p>
         <div class="dialog-actions">
           <button class="primary-button" type="submit">Done</button>
         </div>
@@ -845,9 +848,7 @@ main { padding-bottom: 96px; }
     <dialog id="saveDialog" class="save-dialog">
       <form id="saveForm" method="dialog">
         <button id="closeSaveDialog" class="close-button" type="button" aria-label="Close save dialog">×</button>
-        <span class="dialog-kicker">SAVE WITH INTENTION</span>
         <h2 id="saveDialogTitle">Save this person</h2>
-        <p>Give this connection enough context to be useful later.</p>
 
         <fieldset>
           <legend>Why are you saving them?</legend>
@@ -892,7 +893,6 @@ main { padding-bottom: 96px; }
     <dialog id="bulkPlanDialog" class="save-dialog bulk-save-dialog">
       <form id="bulkPlanForm" method="dialog">
         <button id="closeBulkPlanDialog" class="close-button" type="button" aria-label="Close plan confirmation dialog">×</button>
-        <span class="dialog-kicker">ADD TO MY PLAN</span>
         <h2>Confirm selected content</h2>
         <p>Add the associated sessions to My Plan? Selected papers will also appear under Saved papers in My.</p>
         <ul id="bulkPlanList" class="bulk-selected-list" aria-live="polite"></ul>
@@ -1878,7 +1878,7 @@ function renderContentDetail(item) {
     link.addEventListener("keydown", event => { if (event.key === "Enter") go(event); });
   });
   $$(".session-specific-schedule").forEach(button => button.addEventListener("click", () => { const key = `session:${button.dataset.sessionKey}`; state.scheduleSaves.has(key) ? state.scheduleSaves.delete(key) : state.scheduleSaves.add(key); persistRecommendationFeedback(); renderContentDetail(item); showToast(state.scheduleSaves.has(key) ? "Session added to My plan." : "Session removed from My plan."); }));
-  $$(".material-action:not([disabled])").forEach(button => button.addEventListener("click", () => showToast("Prototype action: the verified resource link would open here.")));
+  $$(".material-action:not([disabled])").forEach(button => button.addEventListener("click", () => showToast("Not available yet.")));
   $$(".related-person").forEach(button => button.addEventListener("click", () => openDrawer(people.find(person => person.id === button.dataset.personId))));
 }
 

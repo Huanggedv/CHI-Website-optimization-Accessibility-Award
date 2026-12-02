@@ -431,3 +431,6 @@ p, li, dd, small { text-wrap: pretty; }
   /* No zoom-on-focus on iOS */
   .chi-shell-body input, .chi-shell-body select, .chi-shell-body textarea { font-size: 16px !important; }
 }
+
+/* no grey flash when tapping buttons and links on phones */
+button, a, [role="button"], summary, label { -webkit-tap-highlight-color: transparent; }
