@@ -127,6 +127,7 @@
     function date(s) {
       var m;
       if ((m = s.match(/^(Mon|Tue|Wed|Thu|Fri|Sat|Sun)$/))) return fmt(new Date(2027, 4, 9 + WD[m[1]]), { weekday: 'short' });
+      if ((m = s.match(/^(Mon|Tue|Wed|Thu|Fri|Sat|Sun) (\d{1,2}) May (\d{1,2}:\d\d(?: [AP]M)?(?:–\d{1,2}:\d\d(?: [AP]M)?)?)$/))) { var dd = fmt(new Date(2027, 4, +m[2]), { weekday: 'short', month: 'short', day: 'numeric' }); return dd && dd + ' ' + m[3]; }
       if ((m = s.match(/^(Mon|Tue|Wed|Thu|Fri|Sat|Sun) (\d{1,2}:\d\d(?: [AP]M)?)$/))) { var w = fmt(new Date(2027, 4, 9 + WD[m[1]]), { weekday: 'short' }); return w && w + ' ' + m[2]; }
       if ((m = s.match(/^May (\d{1,2})$/))) return fmt(new Date(2027, 4, +m[1]), { month: 'short', day: 'numeric' });
       if ((m = s.match(/^(\d{1,2}) (January|February|March|April|May|June|July|August|September|October|November|December)$/))) return fmt(new Date(2027, MONTHS[m[2]], +m[1]), { month: 'long', day: 'numeric' });
@@ -172,7 +173,7 @@
       if (out !== cur) n.nodeValue = out;
     }
     function doAttrs(el) {
-      if (skip(el)) return;
+      if (el && el.tagName === 'TEXTAREA' ? skip(el.parentElement) : skip(el)) return;   // a textarea's own text is the user's, but its placeholder/label are ours
       var map = attrOrig.get(el);
       for (var i = 0; i < ATTRS.length; i++) {
         var a = ATTRS[i], cur = el.getAttribute(a); if (cur == null) continue;

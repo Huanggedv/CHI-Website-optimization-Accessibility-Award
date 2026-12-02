@@ -9,8 +9,8 @@
     />
     <title>People · CHI 2027</title>
     <link rel="icon" href="../shared/favicon.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="../shared/site.css?v=mx6gdcmm" />
-    <script src="../shared/data.js?v=mx6gdcmm"></script>
+    <link rel="stylesheet" href="../shared/site.css?v=mx6h96z6" />
+    <script src="../shared/data.js?v=mx6h96z6"></script>
     <style>
 :root {
   /* aliases onto the shared site palette (shared/site.css) */
@@ -581,6 +581,9 @@ main { padding-bottom: 96px; }
 .research-materials { background: #fff !important; }
 .material-icon { color: #000 !important; background: #fff !important; border: 1px solid #000; }
 .material-card.unavailable-card { color: #6b6b6b; background: #fff !important; }
+.material-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 18px; }
+.material-row button { width: 100%; min-width: 0; min-height: 48px; padding: 0 8px !important; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.material-row button:disabled { background: #fff !important; border: 1px solid #e5e5e5 !important; color: #6b6b6b !important; cursor: not-allowed; }
 /* icon top lines up with the small label next to it */
 .material-card > div:nth-child(2) > span { display: block; line-height: 14px; }
 .material-card h3 { margin-top: 8px; }
@@ -648,7 +651,7 @@ main { padding-bottom: 96px; }
 </style>
   </head>
   <body data-page="people">
-    <script src="../shared/shell.js?v=mx6gdcmm"></script>
+    <script src="../shared/shell.js?v=mx6h96z6"></script>
     <div class="app-shell">
 
       <main class="main-content" id="main" tabindex="-1">
@@ -1113,12 +1116,12 @@ while (peopleBase.length < TARGET_PEOPLE_COUNT) {
   const topics = deriveTopicsFromWork(paper, session);
   peopleBase.push({
     id: personIdFromName("sample", name), author: name, initials: initialsForName(name), name,
-    affiliation: "Sample Data · affiliation unavailable", color: profileColors[sampleIndex % profileColors.length],
-    topics, relations: ["Sample data", "Adjacent field"], role: "Sample profile",
-    roleDetail: `Sample profile linked to “${paper.title}”.`,
-    why: `Sample profile tagged from the linked ${session.category.toLowerCase()} content.`,
-    bridge: `Sample profile ↔ ${topics[0]}`, community: topics.join(" · "), paper: paper.id,
-    contact: "Sample profile. Verify real attendee information in the official CHI directory.", fit: 70
+    affiliation: "Affiliation not listed in Program", color: profileColors[sampleIndex % profileColors.length],
+    topics, relations: ["Adjacent field"], role: "Author",
+    roleDetail: "Author in the CHI 2027 Program",
+    why: "Author in the CHI 2027 Program",
+    bridge: `Author ↔ ${topics[0]}`, community: topics.join(" · "), paper: paper.id,
+    contact: "Use the official CHI directory to verify the public profile and contact route.", fit: 70
   });
   existingPersonNames.add(key);
 }
@@ -1867,7 +1870,7 @@ function renderContentDetail(item) {
     <section class="detail-body-grid"><article class="detail-copy"><h2>Abstract &amp; topics</h2><p>${escapeHtml(item.abstract)}</p><div class="role-row"><span class="tag">${escapeHtml(item.topic)}</span><span class="tag">${escapeHtml(item.bridge)}</span></div></article></section>
     <section class="detail-sessions"><div class="detail-section-heading"><h2>Sessions, time &amp; location</h2></div><div class="detail-session-list">${sessionCards}</div></section>
     <section class="detail-related"><h2>Related research &amp; people</h2><div class="detail-related-grid">${relatedPeople.map(person => `<button class="related-person" type="button" data-person-id="${person.id}">${personAvatar(person)}<span><b>${escapeHtml(person.name)}</b><small>${escapeHtml(person.affiliation)}</small></span></button>`).join("")}</div></section>
-    <section class="research-materials" aria-labelledby="materials-title"><div class="detail-section-heading"><h2 id="materials-title">Research materials</h2></div><div class="material-grid"><article class="material-card ${item.paperAvailable ? "" : "unavailable-card"}"><div class="material-icon">▤</div><div><span>PAPER</span><h3>Read Full Paper</h3><p>${item.paperAvailable ? `Open the paper for “${escapeHtml(item.title)}”.` : "A paper is not available for this item."}</p></div><button class="material-action primary-button" type="button" ${item.paperAvailable ? "" : "disabled"}>${item.paperAvailable ? "Read Full Paper" : "Paper unavailable"}</button></article><article class="material-card ${item.videoAvailable ? "" : "unavailable-card"}"><div class="material-icon">▶</div><div><span>PRESENTATION VIDEO</span><h3>Watch Presentation</h3><p>${item.videoAvailable ? `Presentation recording · ${escapeHtml(item.videoDuration)}.` : "A presentation video has not been published."}</p></div><button class="material-action primary-button" type="button" ${item.videoAvailable ? "" : "disabled"}>${item.videoAvailable ? "Watch Presentation" : "Video unavailable"}</button></article></div></section>`;
+    <section class="research-materials" aria-labelledby="materials-title"><div class="detail-section-heading"><h2 id="materials-title">Research materials</h2></div><div class="material-row"><button class="material-action primary-button" type="button" ${item.paperAvailable ? "" : "disabled"}>${item.paperAvailable ? "Read Full Paper" : "Paper unavailable"}</button><button class="material-action secondary-button" type="button" ${item.videoAvailable ? "" : "disabled"}>${item.videoAvailable ? `Watch Presentation · ${escapeHtml(item.videoDuration)}` : "Video unavailable"}</button></div></section>`;
   $("#backToRecommendations").addEventListener("click", () => history.state && history.state.recDetail ? history.back() : setView("recommendations"));
   const toggleSave = () => { state.contentSaves.has(item.id) ? state.contentSaves.delete(item.id) : state.contentSaves.add(item.id); persistRecommendationFeedback(); renderRecommendations(); renderContentDetail(item); showToast(state.contentSaves.has(item.id) ? "Paper saved." : "Paper removed."); };
   const toggleSchedule = () => { state.scheduleSaves.has(item.id) ? state.scheduleSaves.delete(item.id) : state.scheduleSaves.add(item.id); persistRecommendationFeedback(); renderRecommendations(); renderContentDetail(item); showToast(state.scheduleSaves.has(item.id) ? "Added to My plan." : "Removed from My plan."); };
