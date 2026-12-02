@@ -9,8 +9,8 @@
     />
     <title>People · CHI 2027</title>
     <link rel="icon" href="../shared/favicon.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="../shared/site.css?v=mx5lmw1m" />
-    <script src="../shared/data.js?v=mx5lmw1m"></script>
+    <link rel="stylesheet" href="../shared/site.css?v=mx5lp3p9" />
+    <script src="../shared/data.js?v=mx5lp3p9"></script>
     <style>
 :root {
   /* aliases onto the shared site palette (shared/site.css) */
@@ -106,6 +106,9 @@ body.chi-shell-body #recommendation-catalog-title.page-hero-title {
 .filter-section.compact { margin-top: 12px; }
 .filter-label { color: var(--muted); font-size: 11px; font-weight: 500; text-transform: uppercase; letter-spacing: .07em; }
 .filter-row { display: flex; flex-wrap: wrap; gap: 8px; }
+/* Fixed-width chips on a shared grid, so the topic and relationship rows line up column by column. */
+#topicFilters, #relationFilters { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+#topicFilters .filter-chip, #relationFilters .filter-chip { width: 100%; min-width: 0; justify-content: center; text-align: center; white-space: normal; }
 .filter-chip { min-height: 32px; padding: 0 12px; border: 1px solid var(--line); border-radius: 0; color: #333333; background: #fff; font-size: 11px; font-weight: 500; cursor: pointer; }
 .filter-chip:hover { border-color: #000000; }
 .filter-chip.active { color: var(--purple-strong); border-color: var(--purple); background: var(--purple-soft); }
@@ -557,7 +560,7 @@ main { padding-bottom: 96px; }
 </style>
   </head>
   <body data-page="people">
-    <script src="../shared/shell.js?v=mx5lmw1m"></script>
+    <script src="../shared/shell.js?v=mx5lp3p9"></script>
     <div class="app-shell">
 
       <main class="main-content" id="main" tabindex="-1">
@@ -587,10 +590,7 @@ main { padding-bottom: 96px; }
             <button id="affiliationsTab" class="directory-tab" role="tab" aria-selected="false" type="button">Affiliations</button>
           </div>
 
-          <div class="directory-header">
-            <h2 id="directory-title" class="sr-only">People</h2>
-            <a href="https://programs.sigchi.org/chi/2027/people" target="_blank" rel="noreferrer">Official directory</a>
-          </div>
+          <h2 id="directory-title" class="sr-only">People</h2>
 
           <div id="peopleSearchPanel" class="search-panel">
             <div class="search-autocomplete">
