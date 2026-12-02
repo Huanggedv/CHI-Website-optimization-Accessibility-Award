@@ -9,8 +9,8 @@
     />
     <title>People · CHI 2027</title>
     <link rel="icon" href="../shared/favicon.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="../shared/site.css?v=mx5lys6s" />
-    <script src="../shared/data.js?v=mx5lys6s"></script>
+    <link rel="stylesheet" href="../shared/site.css?v=mx5m02za" />
+    <script src="../shared/data.js?v=mx5m02za"></script>
     <style>
 :root {
   /* aliases onto the shared site palette (shared/site.css) */
@@ -236,6 +236,10 @@ body.chi-shell-body #recommendation-catalog-title.page-hero-title {
 
 .recommended-content-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-top: 26px; }
 .interest-rows { display: grid; gap: 28px; margin-top: 26px; }
+/* Whole person card opens the profile; the name is the keyboard target. */
+.person-card { cursor: pointer; }
+.person-open { all: unset; cursor: pointer; }
+.person-open:focus-visible { outline: 3px solid #000; outline-offset: 2px; }
 .interest-row { display: grid; gap: 12px; }
 .interest-row-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
 .interest-row-cards .person-card { margin: 0; }
@@ -560,7 +564,7 @@ main { padding-bottom: 96px; }
 </style>
   </head>
   <body data-page="people">
-    <script src="../shared/shell.js?v=mx5lys6s"></script>
+    <script src="../shared/shell.js?v=mx5m02za"></script>
     <div class="app-shell">
 
       <main class="main-content" id="main" tabindex="-1">
@@ -1502,12 +1506,9 @@ function personCard(person) {
       <button class="select-person" type="button" aria-label="${isSelected ? "Deselect" : "Select"} ${escapeHtml(person.name)}" aria-pressed="${isSelected}" data-tip="${isSelected ? "Deselect" : "Select to add to My People"}">${isSelected ? "✓" : "+"}</button>
       <div class="person-head">
         ${personAvatar(person)}
-        <div><h3 class="person-name">${escapeHtml(person.name)}</h3><p class="affiliation">${escapeHtml(person.affiliation)}</p></div>
+        <div><h3 class="person-name"><button class="person-open" type="button" aria-label="View details for ${escapeHtml(person.name)}">${escapeHtml(person.name)}</button></h3><p class="affiliation">${escapeHtml(person.affiliation)}</p></div>
       </div>
       <p class="person-touchpoint-line"><span>${escapeHtml(person.touchpoint)}</span></p>
-      <div class="person-actions">
-        <button class="go-arrow view-details" type="button" aria-label="View details for ${escapeHtml(person.name)}" data-tip="View details"><span aria-hidden="true">›</span></button>
-      </div>
     </article>`;
 }
 
@@ -1533,7 +1534,7 @@ function bindCardEvents() {
   $$(".person-card", peopleGrid).forEach(card => {
     const person = people.find(item => item.id === card.dataset.personId);
     $(".select-person", card).addEventListener("click", () => toggleSelection(person.id));
-    $(".view-details", card).addEventListener("click", () => openDrawer(person));
+    card.addEventListener("click", event => { if (event.target.closest(".select-person, a")) return; openDrawer(person); });
   });
 }
 
@@ -1752,12 +1753,9 @@ function recommendationPersonCard(person) {
       <button class="select-person rec-select-person" type="button" aria-label="${isSelected ? "Deselect" : "Select"} ${escapeHtml(person.name)}" aria-pressed="${isSelected}" data-tip="${isSelected ? "Deselect" : "Select to add to My People"}">${isSelected ? "✓" : "+"}</button>
       <div class="person-head">
         ${personAvatar(person)}
-        <div><h3 class="person-name">${escapeHtml(person.name)}</h3><p class="affiliation">${escapeHtml(person.affiliation)}</p></div>
+        <div><h3 class="person-name"><button class="person-open" type="button" aria-label="View details for ${escapeHtml(person.name)}">${escapeHtml(person.name)}</button></h3><p class="affiliation">${escapeHtml(person.affiliation)}</p></div>
       </div>
       <p class="person-touchpoint-line"><span>${escapeHtml(person.touchpoint)}</span></p>
-      <div class="person-actions">
-        <button class="rec-details go-arrow" type="button" aria-label="View details for ${escapeHtml(person.name)}" data-tip="View details"><span aria-hidden="true">›</span></button>
-      </div>
     </article>`;
 }
 
@@ -1892,7 +1890,7 @@ function bindRecommendationPersonEvents(root) {
   $$(".recommendation-person-card", root).forEach(card => {
     const person = people.find(item => item.id === card.dataset.personId);
     $(".rec-select-person", card).addEventListener("click", () => toggleSelection(person.id));
-    $(".rec-details", card).addEventListener("click", () => openDrawer(person));
+    card.addEventListener("click", event => { if (event.target.closest(".select-person, a")) return; openDrawer(person); });
   });
 }
 
