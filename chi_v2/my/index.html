@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>My · CHI 2027</title>
 <link rel="icon" href="../shared/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../shared/site.css?v=mx5m5guw">
-<script src="../shared/data.js?v=mx5m5guw"></script>
-<script src="../shared/awards-data.js?v=mx5m5guw"></script>
+<link rel="stylesheet" href="../shared/site.css?v=mx5m6lm2">
+<script src="../shared/data.js?v=mx5m6lm2"></script>
+<script src="../shared/awards-data.js?v=mx5m6lm2"></script>
 <style>
 * { box-sizing: border-box; }
 .my { width: min(960px, calc(100% - 64px)); margin: 0 auto; padding: 44px 0 96px; }
@@ -40,6 +40,8 @@
 /* One row system for all three tabs:
    [lead 136px: time or role] [mark 44px: timeline dot or avatar] [content: title + one meta line] [× 32px] */
 .day { margin: 22px 0 4px; color: #6b6b6b; font: 400 11px/1.3 var(--mono); letter-spacing: .06em; text-transform: uppercase; }
+/* A light line between days, same as the tab underline */
+.rows + .day { margin-top: 28px; padding-top: 24px; border-top: 1px solid var(--line); }
 .panel > .rows:first-child { margin-top: 8px; }
 .rows { margin: 0; padding: 0; list-style: none; }
 .row { display: grid; grid-template-columns: 136px 44px minmax(0, 1fr) 32px; column-gap: 16px; align-items: center; min-height: 76px; padding: 14px 4px; border-bottom: 1px solid var(--soft); }
@@ -98,7 +100,7 @@
 </style>
 </head>
 <body data-page="my">
-<script src="../shared/shell.js?v=mx5m5guw"></script>
+<script src="../shared/shell.js?v=mx5m6lm2"></script>
 <main class="my" id="main" tabindex="-1">
   <h1>My</h1>
   <p class="my-lede" id="lede"><a href="../welcome/?next=my%2F">Create your profile</a></p>
