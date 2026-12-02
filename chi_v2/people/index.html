@@ -9,8 +9,8 @@
     />
     <title>People · CHI 2027</title>
     <link rel="icon" href="../shared/favicon.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="../shared/site.css?v=mx5fpgxv" />
-    <script src="../shared/data.js?v=mx5fpgxv"></script>
+    <link rel="stylesheet" href="../shared/site.css?v=mx5lmw1m" />
+    <script src="../shared/data.js?v=mx5lmw1m"></script>
     <style>
 :root {
   /* aliases onto the shared site palette (shared/site.css) */
@@ -122,7 +122,8 @@ body.chi-shell-body #recommendation-catalog-title.page-hero-title {
 .alphabet-group { scroll-margin-top: 90px; }
 .alphabet-group + .alphabet-group { margin-top: 28px; }
 .alphabet-heading { margin: 0 0 12px; padding-bottom: 8px; border-bottom: 1px solid var(--line); color: var(--purple-strong); font-size: 18px; line-height: 1; }
-.people-grid-group, .affiliation-grid-group { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.people-grid-group, .affiliation-grid-group { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+@media (max-width: 1180px) { .people-grid-group, .affiliation-grid-group { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .alphabet-rail { position: sticky; top: 82px; display: grid; gap: 1px; padding: 5px 0; overflow: hidden; border: 1px solid var(--line); border-radius: 0; background: #fff; }
 .alphabet-rail button { width: 100%; height: 23px; padding: 0; border: 0; color: #8c8c8c; background: transparent; font-size: 10px; font-weight: 500; cursor: pointer; }
 .alphabet-rail button:hover:not(:disabled) { color: var(--purple-strong); background: var(--purple-soft); }
@@ -229,6 +230,15 @@ body.chi-shell-body #recommendation-catalog-title.page-hero-title {
 .recommendation-empty { grid-column: 1 / -1; padding: 32px; border: 1px dashed #cccccc; background: #fafafa; color: var(--muted); text-align: center; }
 
 .recommended-content-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-top: 26px; }
+.interest-rows { display: grid; gap: 28px; margin-top: 26px; }
+.interest-row { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 24px; align-items: start; }
+.interest-row-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.interest-row-cards .person-card { margin: 0; }
+.interest-chip { display: inline-block; padding: 7px 10px; border: 1px solid #000; color: #000; font-size: 13px; font-weight: 500; line-height: 1.25; }
+.interest-chip.is-primary { color: #fff; background: #000; }
+.content-recommendation-card { cursor: pointer; }
+@media (max-width: 1180px) { .interest-row { grid-template-columns: 1fr; gap: 12px; } }
+@media (max-width: 900px) { .interest-row-cards { grid-template-columns: 1fr; } }
 .content-recommendation-card { position: relative; display: flex; flex-direction: column; min-height: 230px; padding: 16px 48px 16px 16px; border: 1px solid var(--line); background: #fff; transition: background-color .18s ease, border-color .18s ease, box-shadow .18s ease; }
 .content-recommendation-card:hover, .content-recommendation-card:focus-within { border-color: #9a9a9a; background: var(--green-soft); box-shadow: 0 8px 20px rgba(0,0,0, .08); }
 .content-recommendation-card.selected { border: 2px solid var(--green); padding: 15px 47px 15px 15px; }
@@ -372,9 +382,28 @@ footer a { color: var(--purple-strong); font-weight: 500; }
 .bulk-selected-list li { display: flex; justify-content: space-between; gap: 18px; padding: 12px 14px; border: 1px solid var(--line); background: #fafafa; }
 .bulk-selected-list b { font-size: 13px; }
 .bulk-selected-list small { color: var(--muted); font-size: 12px; text-align: right; }
+.bulk-save-dialog:has(.bulk-people) { width: min(760px, calc(100% - 28px)); }
+.bulk-people { max-height: 52vh; }
+.bulk-people .bulk-person { display: block; padding: 0; background: #fff; }
+.bp-row { display: grid; grid-template-columns: minmax(120px, 200px) minmax(0, 1fr) 40px; gap: 10px; align-items: center; padding: 10px 10px 10px 14px; }
+.bp-name { display: grid; gap: 2px; min-width: 0; }
+.bp-name b { font-size: 14px; }
+.bp-name small { text-align: left !important; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bp-note { width: 100%; min-height: 40px; padding: 0 12px; border: 1px solid var(--line); background: #fff; font: inherit; font-size: 14px; }
+.bp-note:focus { border-color: #000; outline: none; }
+.bp-more { position: relative; display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 1px solid var(--line); background: #fff; color: #000; cursor: pointer; }
+.bp-more svg { width: 18px; height: 18px; transition: transform .15s; }
+.bp-more:hover { border-color: #000; }
+.bp-more[aria-expanded="true"] { border-color: #000; }
+.bp-more[aria-expanded="true"] svg { transform: rotate(180deg); }
+.bp-detail { padding: 4px 14px 16px; border-top: 1px solid var(--line); }
+.bp-detail fieldset { margin-top: 14px !important; }
+.bp-detail .other-reason-field textarea { display: block; width: 100%; margin-top: 8px; padding: 10px; }
+@media (max-width: 640px) { .bp-row { grid-template-columns: minmax(0, 1fr) 40px; } .bp-note { grid-column: 1 / -1; grid-row: 2; } }
 .note-field { margin-top: 22px; }
 .note-field textarea { display: block; margin-top: 10px; padding: 12px; resize: vertical; }
 .other-reason-field { display: block; margin-top: 12px; font-weight: 500; }
+.other-reason-field[hidden] { display: none; }
 .other-reason-field textarea { display: block; margin-top: 10px; padding: 12px; resize: vertical; }
 #otherReason::placeholder, #privateNote::placeholder { color: rgba(0,0,0, .42); font-weight: 400; opacity: 1; }
 #saveDialog form, #saveDialog form * { font-size: 14px; }
@@ -528,7 +557,7 @@ main { padding-bottom: 96px; }
 </style>
   </head>
   <body data-page="people">
-    <script src="../shared/shell.js?v=mx5fpgxv"></script>
+    <script src="../shared/shell.js?v=mx5lmw1m"></script>
     <div class="app-shell">
 
       <main class="main-content" id="main" tabindex="-1">
@@ -772,8 +801,8 @@ main { padding-bottom: 96px; }
         <button id="closeBulkSaveDialog" class="close-button" type="button" aria-label="Close confirmation dialog">×</button>
         <span class="dialog-kicker">ADD TO MY PEOPLE</span>
         <h2>Confirm selected people</h2>
-        <p>Would you like to add all selected people to My People?</p>
-        <ul id="bulkSelectedList" class="bulk-selected-list" aria-live="polite"></ul>
+        <p>Add a quick note now, or open details for more.</p>
+        <ul id="bulkSelectedList" class="bulk-selected-list bulk-people"></ul>
         <div class="dialog-actions">
           <button id="cancelBulkSave" class="secondary-button" type="button">Cancel</button>
           <button id="confirmBulkSave" class="primary-button" type="submit">Add to My People</button>
@@ -1085,6 +1114,11 @@ const contentRecommendations = expandedRecBase.map(r => {
     meta: `${r.type} · ${sessionWhen(s)} · ${CHI.roomLabel(s.room)}`,
     description: paper ? paper.abstract.split(". ")[0] + "." : s.description,
     abstract: paper ? paper.abstract : s.description };
+});
+// Every item gets the interests it belongs to, so Discover can group it under the user's own interests.
+contentRecommendations.forEach(item => {
+  const paper = item.contentId ? PAPERS[item.contentId] : { title: item.title, abstract: item.abstract };
+  item.topics = [...new Set([item.topic, ...deriveTopicsFromWork(paper, SESSIONS[item.sessionId])])];
 });
 const sessionDetails = Object.fromEntries(contentRecommendations.map(r => {
   const s = SESSIONS[r.sessionId];
@@ -1531,7 +1565,30 @@ function selectedPeople() {
 function openBulkSaveDialog() {
   const selected = selectedPeople();
   if (!selected.length) return;
-  $("#bulkSelectedList").innerHTML = selected.map(person => `<li><b>${escapeHtml(person.name)}</b><small>${escapeHtml(person.affiliation)}</small></li>`).join("");
+  // Each person: a quick note right away, plus optional details (why, where) — the same fields as "Save with intention".
+  const contexts = [...$("#contextSelect").options].map(o => o.value ? o.value : "");
+  $("#bulkSelectedList").innerHTML = selected.map(person => {
+    const id = person.id, ex = state.saved[id] || {}, known = person.affiliation && !/not listed/i.test(person.affiliation);
+    return `<li class="bulk-person" data-person-id="${id}">
+      <div class="bp-row">
+        <div class="bp-name"><b>${escapeHtml(person.name)}</b>${known ? `<small>${escapeHtml(person.affiliation)}</small>` : ""}</div>
+        <input class="bp-note" type="text" maxlength="240" value="${escapeHtml(ex.note || "")}" placeholder="Quick note — field, where you met" aria-label="Note for ${escapeHtml(person.name)}">
+        <button class="bp-more" type="button" aria-expanded="false" aria-controls="bp-${id}" aria-label="More details for ${escapeHtml(person.name)}" data-tip="More details"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>
+      </div>
+      <div class="bp-detail" id="bp-${id}" hidden>
+        <fieldset><legend>Why are you saving them?</legend><div class="choice-grid">${intentions.map(item => `<label class="choice-option"><input type="radio" name="bp-intent-${id}" value="${escapeHtml(item)}" ${ex.intention === item ? "checked" : ""}><span>${escapeHtml(item)}</span></label>`).join("")}</div>
+          <label class="other-reason-field bp-other" hidden>Other reason<textarea rows="2" maxlength="240" placeholder="Write your own reason for saving this person.">${escapeHtml(ex.otherReason || "")}</textarea></label></fieldset>
+        <fieldset><legend>Where did you notice them? <small>(optional)</small></legend>
+          <select class="bp-context">${contexts.map(v => `<option value="${escapeHtml(v)}" ${(ex.context || "") === v ? "selected" : ""}>${escapeHtml(v || "Not sure yet")}</option>`).join("")}</select></fieldset>
+      </div>
+    </li>`;
+  }).join("");
+  $$(".bulk-person", bulkSaveDialog).forEach(li => {
+    const more = $(".bp-more", li), detail = $(".bp-detail", li), other = $(".bp-other", li);
+    more.addEventListener("click", () => { const open = more.getAttribute("aria-expanded") !== "true"; more.setAttribute("aria-expanded", String(open)); detail.hidden = !open; });
+    const syncOther = () => { other.hidden = ($("input[type=radio]:checked", li) || {}).value !== "Other"; };
+    li.addEventListener("change", syncOther); syncOther();
+  });
   $("#confirmBulkSave").textContent = `Add ${selected.length} to My People`;
   bulkSaveDialog.showModal();
 }
@@ -1715,9 +1772,6 @@ function contentRecommendationCard(item) {
       <h3><button class="content-title-button" type="button">${escapeHtml(item.title)}</button></h3>
       <p class="content-authors">${escapeHtml(item.authors)}</p>
       <p class="affiliation">${escapeHtml(item.meta.replace(/^[^·]+·\s*/, ""))}</p>
-      <div class="recommendation-actions">
-        <button class="content-details go-arrow" type="button" aria-label="View details for ${escapeHtml(item.title)}" data-tip="View details"><span aria-hidden="true">›</span></button>
-      </div>
     </article>`;
 }
 
@@ -1736,10 +1790,10 @@ function renderContentDetail(item) {
   $("#contentDetail").innerHTML = `
     <button id="backToRecommendations" class="detail-back" type="button">← Back to Recommendations</button>
     <header class="detail-hero"><div class="content-type-row"><span class="content-type ${item.type.toLowerCase()}">${item.type.toUpperCase()}</span><span class="content-lens">${escapeHtml(item.topic)}</span></div><h1>${escapeHtml(item.title)}</h1><p class="detail-authors">${escapeHtml(item.authors)}</p><p class="detail-meta">${escapeHtml(item.meta)}</p><div class="detail-reason"><span>WHY THIS APPEARED</span><p>${escapeHtml(personalizedReason(item.why))}</p></div><div class="detail-primary-actions"><button id="detailSave" class="secondary-button ${saved ? "saved-action" : ""}" type="button" ${item.contentId ? "" : "hidden"}>${saved ? "✓ Saved" : "Save paper"}</button><button id="detailSchedule" class="primary-button ${scheduled ? "scheduled" : ""}" type="button">${scheduled ? "✓ In My plan" : "Add to My plan"}</button></div></header>
-    <section class="research-materials" aria-labelledby="materials-title"><div class="detail-section-heading"><p class="section-kicker">RESEARCH MATERIALS</p><h2 id="materials-title">Read or watch before choosing a session.</h2></div><div class="material-grid"><article class="material-card ${item.paperAvailable ? "" : "unavailable-card"}"><div class="material-icon">▤</div><div><span>PAPER</span><h3>Read Full Paper</h3><p>${item.paperAvailable ? `Open the paper for “${escapeHtml(item.title)}”.` : "A paper is not available for this item."}</p></div><button class="material-action primary-button" type="button" ${item.paperAvailable ? "" : "disabled"}>${item.paperAvailable ? "Read Full Paper" : "Paper unavailable"}</button></article><article class="material-card ${item.videoAvailable ? "" : "unavailable-card"}"><div class="material-icon">▶</div><div><span>PRESENTATION VIDEO</span><h3>Watch Presentation</h3><p>${item.videoAvailable ? `Presentation recording · ${escapeHtml(item.videoDuration)}.` : "A presentation video has not been published."}</p></div><button class="material-action primary-button" type="button" ${item.videoAvailable ? "" : "disabled"}>${item.videoAvailable ? "Watch Presentation" : "Video unavailable"}</button></article></div></section>
-    <section class="detail-body-grid"><article class="detail-copy"><p class="section-kicker">ABSTRACT & TOPICS</p><h2>Understand the research first.</h2><p>${escapeHtml(item.abstract)}</p><div class="role-row"><span class="tag">${escapeHtml(item.topic)}</span><span class="tag">${escapeHtml(item.bridge)}</span></div></article><aside class="session-summary"><p class="section-kicker">CONFERENCE CONNECTION</p><h2>${sessions.length} ${sessions.length === 1 ? "session" : "sessions"}</h2><p>Each session below opens independently, so you can check its time, place and format before adding it to your schedule.</p></aside></section>
-    <section class="detail-sessions"><div class="detail-section-heading"><p class="section-kicker">SESSIONS, TIME & LOCATION</p><h2>Open every session before deciding.</h2></div><div class="detail-session-list">${sessionCards}</div></section>
-    <section class="detail-related"><p class="section-kicker">RELATED RESEARCH & PEOPLE</p><h2>Continue into the conference network.</h2><div class="detail-related-grid">${relatedPeople.map(person => `<button class="related-person" type="button" data-person-id="${person.id}">${personAvatar(person)}<span><b>${escapeHtml(person.name)}</b><small>${escapeHtml(person.affiliation)}</small></span><i>View profile →</i></button>`).join("")}</div></section>`;
+    <section class="research-materials" aria-labelledby="materials-title"><div class="detail-section-heading"><h2 id="materials-title">Research materials</h2></div><div class="material-grid"><article class="material-card ${item.paperAvailable ? "" : "unavailable-card"}"><div class="material-icon">▤</div><div><span>PAPER</span><h3>Read Full Paper</h3><p>${item.paperAvailable ? `Open the paper for “${escapeHtml(item.title)}”.` : "A paper is not available for this item."}</p></div><button class="material-action primary-button" type="button" ${item.paperAvailable ? "" : "disabled"}>${item.paperAvailable ? "Read Full Paper" : "Paper unavailable"}</button></article><article class="material-card ${item.videoAvailable ? "" : "unavailable-card"}"><div class="material-icon">▶</div><div><span>PRESENTATION VIDEO</span><h3>Watch Presentation</h3><p>${item.videoAvailable ? `Presentation recording · ${escapeHtml(item.videoDuration)}.` : "A presentation video has not been published."}</p></div><button class="material-action primary-button" type="button" ${item.videoAvailable ? "" : "disabled"}>${item.videoAvailable ? "Watch Presentation" : "Video unavailable"}</button></article></div></section>
+    <section class="detail-body-grid"><article class="detail-copy"><h2>Abstract &amp; topics</h2><p>${escapeHtml(item.abstract)}</p><div class="role-row"><span class="tag">${escapeHtml(item.topic)}</span><span class="tag">${escapeHtml(item.bridge)}</span></div></article><aside class="session-summary"><p class="section-kicker">CONFERENCE CONNECTION</p><h2>${sessions.length} ${sessions.length === 1 ? "session" : "sessions"}</h2><p>Each session below opens independently, so you can check its time, place and format before adding it to your schedule.</p></aside></section>
+    <section class="detail-sessions"><div class="detail-section-heading"><h2>Sessions, time &amp; location</h2></div><div class="detail-session-list">${sessionCards}</div></section>
+    <section class="detail-related"><h2>Related research &amp; people</h2><div class="detail-related-grid">${relatedPeople.map(person => `<button class="related-person" type="button" data-person-id="${person.id}">${personAvatar(person)}<span><b>${escapeHtml(person.name)}</b><small>${escapeHtml(person.affiliation)}</small></span></button>`).join("")}</div></section>`;
   $("#backToRecommendations").addEventListener("click", () => history.state && history.state.recDetail ? history.back() : setView("recommendations"));
   const toggleSave = () => { state.contentSaves.has(item.id) ? state.contentSaves.delete(item.id) : state.contentSaves.add(item.id); persistRecommendationFeedback(); renderRecommendations(); renderContentDetail(item); showToast(state.contentSaves.has(item.id) ? "Paper saved." : "Paper removed."); };
   const toggleSchedule = () => { state.scheduleSaves.has(item.id) ? state.scheduleSaves.delete(item.id) : state.scheduleSaves.add(item.id); persistRecommendationFeedback(); renderRecommendations(); renderContentDetail(item); showToast(state.scheduleSaves.has(item.id) ? "Added to My plan." : "Removed from My plan."); };
@@ -1773,19 +1827,35 @@ function filteredContentRecommendations() {
   );
 }
 
+// One row per interest (primary first), each with its own tag, so it is clear why things are recommended.
+function interestRowsFor(items, matches, card, perRow) {
+  const topics = state.recommendationTopic !== "All topics" ? [state.recommendationTopic] : [state.interests.primary, ...state.interests.explore].filter(Boolean);
+  const used = new Set();
+  return topics.map((topic, index) => {
+    const hits = items.filter(item => matches(item, topic));
+    const fresh = hits.filter(item => !used.has(item.id)), seen = hits.filter(item => used.has(item.id));
+    const row = (fresh.length ? fresh : seen).slice(0, perRow);
+    row.forEach(item => used.add(item.id));
+    if (!row.length) return "";
+    const primary = topic === state.interests.primary && state.recommendationTopic === "All topics";
+    return `<div class="interest-row"><div class="interest-row-label"><span class="interest-chip${primary ? " is-primary" : ""}">${escapeHtml(topic)}</span></div><div class="interest-row-cards">${row.map(card).join("")}</div></div>`;
+  }).join("");
+}
+
 function renderRecommendations() {
   const peopleResults = recommendationPeople();
-  const contentResults = filteredContentRecommendations();
-  const visiblePeople = peopleResults.slice(0, 3);
-  const visibleContent = contentResults.slice(0, 6);
-  $("#recommendedPeopleGrid").innerHTML = visiblePeople.length
-    ? visiblePeople.map(recommendationPersonCard).join("")
-    : `<div class="recommendation-empty">No people match the current research topic.</div>`;
-  $("#recommendedContentGrid").innerHTML = visibleContent.length
-    ? visibleContent.map(contentRecommendationCard).join("")
-    : `<div class="recommendation-empty">No content matches the current filters.</div>`;
+  const contentResults = contentRecommendations.filter(item =>
+    (state.recommendationType === "All types" || item.type === state.recommendationType) &&
+    (state.recommendationDate === "All dates" || item.date === state.recommendationDate));
+  const peoplePool = people.filter(person => !person.id.startsWith("sample-")).sort((a, b) => b.fit - a.fit || a.name.localeCompare(b.name));
+  const contentRows = interestRowsFor(contentResults, (item, topic) => item.topics.includes(topic), contentRecommendationCard, 3);
+  const peopleRows = interestRowsFor(peoplePool, (person, topic) => person.topics.includes(topic), recommendationPersonCard, 3);
+  $("#recommendedPeopleGrid").className = "interest-rows";
+  $("#recommendedContentGrid").className = "interest-rows";
+  $("#recommendedPeopleGrid").innerHTML = peopleRows || `<div class="recommendation-empty">No people match the current research topic.</div>`;
+  $("#recommendedContentGrid").innerHTML = contentRows || `<div class="recommendation-empty">No content matches the current filters.</div>`;
   const contentMore = $("#moreRecommendationContent");
-  contentMore.hidden = contentResults.length <= 6;
+  contentMore.hidden = contentResults.length <= 3;
   contentMore.innerHTML = `More <span aria-hidden="true">→</span>`;
   const peopleMore = $("#moreRecommendationPeople");
   peopleMore.hidden = peopleResults.length <= 3;
@@ -1805,8 +1875,8 @@ function bindContentCardEvents(root) {
   $$(".content-recommendation-card", root).forEach(card => {
     const item = contentRecommendations.find(content => content.id === card.dataset.contentId);
     $(".select-content", card).addEventListener("click", () => toggleContentSelection(item.id));
-    $(".content-title-button", card).addEventListener("click", () => openContentDetail(item));
-    $(".content-details", card).addEventListener("click", () => openContentDetail(item));
+    // The whole card opens the detail; the title button is the keyboard / screen-reader target.
+    card.addEventListener("click", event => { if (event.target.closest(".select-content, a")) return; openContentDetail(item); });
   });
 }
 
@@ -1969,10 +2039,14 @@ $("#bulkSaveForm").addEventListener("submit", event => {
   event.preventDefault();
   const selected = selectedPeople();
   selected.forEach(person => {
-    if (state.saved[person.id]) return;
+    const li = $(`.bulk-person[data-person-id="${person.id}"]`, bulkSaveDialog), ex = state.saved[person.id] || {};
+    const intention = li && $("input[type=radio]:checked", li) ? $("input[type=radio]:checked", li).value : (ex.intention || "Added from multi-select");
+    const note = li ? $(".bp-note", li).value.trim() : (ex.note || "");
+    const context = li ? $(".bp-context", li).value : (ex.context || "");
     state.saved[person.id] = {
-      intention: "Added from multi-select", otherReason: "", context: state.view === "recommendations" || state.view === "people-related" ? "Recommendations" : "People directory", note: "",
-      savedAt: new Date().toISOString(), name: person.name, affiliation: person.affiliation, role: person.role, topics: person.topics.slice()
+      intention, otherReason: intention === "Other" && li ? $(".bp-other textarea", li).value.trim() : "",
+      context: context || ex.context || (state.view === "recommendations" || state.view === "people-related" ? "Recommendations" : "People directory"), note,
+      savedAt: ex.savedAt || new Date().toISOString(), name: person.name, affiliation: person.affiliation, role: person.role, topics: person.topics.slice()
     };
   });
   persistSaves();

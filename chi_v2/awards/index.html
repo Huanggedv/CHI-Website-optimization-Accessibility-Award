@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <title>Awards · CHI 2027</title>
 <link rel="icon" href="../shared/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../shared/site.css?v=mx5fpgxv">
-<script src="../shared/awards-data.js?v=mx5fpgxv"></script>
+<link rel="stylesheet" href="../shared/site.css?v=mx5lmw1m">
+<script src="../shared/awards-data.js?v=mx5lmw1m"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 </head>
 <body data-page="awards">
-<script src="../shared/shell.js?v=mx5fpgxv"></script>
+<script src="../shared/shell.js?v=mx5lmw1m"></script>
 <template id="dc-template">
 <helmet>
 <style>
@@ -48,6 +48,15 @@ button,input{font-family:inherit}
 .aw-row .aw-add{top:50%;right:52px;margin-top:-16px}
 @media (max-width:600px){.aw-row{flex-direction:column;gap:6px;padding-right:56px}.aw-row .aw-add{top:16px;right:16px;margin-top:0}.aw-row .aw-go{top:auto;bottom:12px;margin-top:0}}
 button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #000000;outline-offset:2px}
+/* Whole card is the link: .aw-go stretches over the card (no arrow); + and room links sit above it. */
+.aw-go,.aw-row .aw-go{inset:0;top:0;right:0;bottom:0;left:0;width:auto;height:auto;margin:0;font-size:0;z-index:1;cursor:pointer;transform:none!important}
+.aw-go>span{display:none}
+.aw-go:focus-visible{outline-offset:-3px}
+.aw-go[data-tip]::after{top:auto;bottom:12px;right:14px}
+.aw-add,.aw-meta a{z-index:2}
+.aw-meta a{position:relative}
+.aw-row{padding-right:64px}
+.aw-row .aw-add{right:16px}
 </style>
 </helmet>
 <div style="font-family: 'Geist', system-ui, sans-serif; color: #000000; background: #FFFFFF; min-height: 100vh">
@@ -315,7 +324,7 @@ class Component extends DCLogic {
   }
 }
 </script>
-<script src="../shared/dc-lite.js?v=mx5fpgxv"></script>
+<script src="../shared/dc-lite.js?v=mx5lmw1m"></script>
 <script>
 // Scroll to a paper linked from Map or My (e.g. ?day=Tue#paper-3772318.3790804) once it is rendered.
 (function () {
