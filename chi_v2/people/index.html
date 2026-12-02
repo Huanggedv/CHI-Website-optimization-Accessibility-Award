@@ -9,8 +9,8 @@
     />
     <title>People · CHI 2027</title>
     <link rel="icon" href="../shared/favicon.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="../shared/site.css?v=mx5vtzt8" />
-    <script src="../shared/data.js?v=mx5vtzt8"></script>
+    <link rel="stylesheet" href="../shared/site.css?v=mx6eb3mx" />
+    <script src="../shared/data.js?v=mx6eb3mx"></script>
     <style>
 :root {
   /* aliases onto the shared site palette (shared/site.css) */
@@ -610,10 +610,18 @@ main { padding-bottom: 96px; }
   .compare-bar { bottom: calc(76px + env(safe-area-inset-bottom)) !important; }
   /* Discover */
   .recommendation-controls { padding: 0 !important; border: 0 !important; }
-  .recommendation-filter-bar { grid-template-columns: 1fr 1fr !important; gap: 8px; }
-  .recommendation-filter-bar label::after { bottom: 17px; }
-  .recommendation-filter-bar select { min-height: 42px; }
-  .recommendation-filter-bar > button { grid-column: 1 / -1; min-height: 40px; }
+  /* one row: three selects, plus a small clear button only while a filter is set */
+  .recommendation-filter-bar, .catalog-filter-bar { grid-template-columns: minmax(0,1.1fr) minmax(0,1fr) minmax(0,1fr) 40px !important; gap: 6px !important; padding: 0 !important; border: 0 !important; }
+  .recommendation-filter-bar.is-idle { grid-template-columns: minmax(0,1.1fr) minmax(0,1fr) minmax(0,1fr) !important; }
+  .recommendation-filter-bar.is-idle > button { display: none !important; }
+  .recommendation-filter-bar label::after { right: 9px; bottom: 16px; width: 6px; height: 6px; }
+  .recommendation-filter-bar select { min-height: 40px; padding: 0 20px 0 9px; text-overflow: ellipsis; white-space: nowrap; }
+  .recommendation-filter-bar > button { grid-column: auto !important; width: 40px; min-width: 0 !important; min-height: 40px; padding: 0 !important; font-size: 0 !important; position: relative; }
+  .recommendation-filter-bar > button::before, .recommendation-filter-bar > button::after { content: ""; position: absolute; left: 50%; top: 50%; width: 14px; height: 1.5px; background: currentColor; transform: translate(-50%,-50%) rotate(45deg); }
+  .recommendation-filter-bar > button::after { transform: translate(-50%,-50%) rotate(-45deg); }
+  .catalog-filter-bar { margin-top: 20px !important; }
+  .recommendation-section { padding-top: 36px !important; }
+  .recommendation-section + .recommendation-section { padding-top: 48px !important; }
   .recommendation-section-head { flex-direction: row !important; align-items: baseline !important; justify-content: space-between; }
   .recommendation-section-head h2 { font-size: 24px !important; }
   .content-recommendation-card, .recommendation-person-card { min-height: 0 !important; }
@@ -635,7 +643,7 @@ main { padding-bottom: 96px; }
 </style>
   </head>
   <body data-page="people">
-    <script src="../shared/shell.js?v=mx5vtzt8"></script>
+    <script src="../shared/shell.js?v=mx6eb3mx"></script>
     <div class="app-shell">
 
       <main class="main-content" id="main" tabindex="-1">
@@ -2054,6 +2062,16 @@ $$('.recommendation-lens').forEach(button => button.addEventListener("click", ()
 $("#recommendationTopic").addEventListener("change", event => { state.recommendationTopic = event.target.value; renderRecommendations(); });
 $("#recommendationType").addEventListener("change", event => { state.recommendationType = event.target.value; renderRecommendations(); });
 $("#recommendationDate").addEventListener("change", event => { state.recommendationDate = event.target.value; renderRecommendations(); });
+function syncFilterIdle() {
+  document.querySelectorAll(".recommendation-filter-bar").forEach(bar => {
+    const idle = [...bar.querySelectorAll("select")].every(sel => sel.selectedIndex <= 0);
+    bar.classList.toggle("is-idle", idle);
+    const clear = bar.querySelector("button"); if (clear) clear.title = clear.textContent.trim();
+  });
+}
+["change", "click"].forEach(type => document.addEventListener(type, event => { if (event.target.closest && event.target.closest(".recommendation-filter-bar")) setTimeout(syncFilterIdle); }));
+addEventListener("hashchange", () => setTimeout(syncFilterIdle));
+setTimeout(syncFilterIdle);
 $("#clearRecommendationFilters").addEventListener("click", () => {
   state.recommendationTopic = "All topics"; state.recommendationType = "All types"; state.recommendationDate = "All dates";
   syncRecommendationFilterControls();

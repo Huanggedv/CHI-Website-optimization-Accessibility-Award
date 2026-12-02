@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Map · CHI 2027</title>
 <link rel="icon" href="../shared/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../shared/site.css?v=mx5vtzt8">
-<script src="../shared/data.js?v=mx5vtzt8"></script>
-<script src="../shared/awards-data.js?v=mx5vtzt8"></script>
+<link rel="stylesheet" href="../shared/site.css?v=mx6eb3mx">
+<script src="../shared/data.js?v=mx6eb3mx"></script>
+<script src="../shared/awards-data.js?v=mx6eb3mx"></script>
 <style>
 :root{
   --bg:var(--paper); --surface:var(--card); --surface-2:var(--soft); --ink-2:#444444; --line-2:#cccccc;
@@ -307,7 +307,9 @@ svg.ov{width:100%;height:auto;max-height:100%;display:block}
   .floorbar button{flex:1;min-width:0;padding:10px 0}
   .nextchip{position:static;order:-2;max-width:none!important;width:100%}
   .plan .lbl{font-size:calc(10px / var(--k,2.5))!important}
-  .layerbar{margin-top:0!important}
+  .layerbar{margin-top:0!important;display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px!important;width:100%;padding:4px!important}
+  .lyr{min-width:0;padding:0 6px 0 4px;gap:6px}
+  .lyr span,.lyr{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 }
 /* ---- compact room panel ---- */
 .panel h2{font-size:24px}
@@ -363,7 +365,7 @@ svg.ov{width:100%;height:auto;max-height:100%;display:block}
 </style>
 </head>
 <body data-page="map">
-<script src="../shared/shell.js?v=mx5vtzt8"></script>
+<script src="../shared/shell.js?v=mx6eb3mx"></script>
 <div class="app">
   <div class="main">
     <header class="topbar">
@@ -896,15 +898,45 @@ window.addEventListener("chi-store", ()=>render());
 
 // Keep room numbers the same on-screen size on every floor and screen width
 function fitPlanText(){ document.querySelectorAll('svg.plan').forEach(function(sv){ var b=sv.getBoundingClientRect(); if(!b.width) return; var k=Math.min(b.width/360, b.height/270); sv.style.setProperty('--k', k.toFixed(4)); }); }
-new MutationObserver(function(){ requestAnimationFrame(fitPlanText); }).observe(document.body,{childList:true,subtree:true});
+var planMO=new MutationObserver(function(){ requestAnimationFrame(fitPlanText); }); planMO.observe(document.body,{childList:true,subtree:true});
 // Small screens: when room labels would run into each other, keep the selected one and hide the ones that collide.
 function declutterLabels(){ document.querySelectorAll('svg.plan').forEach(function(sv){
-  var ls=[].slice.call(sv.querySelectorAll('text.lbl')); ls.forEach(function(t){ t.style.visibility=''; });
-  var boxes=ls.map(function(t){ var b=t.getBBox(); return {t:t,x1:b.x-1,x2:b.x+b.width+1,y1:b.y,y2:b.y+b.height,sel:t.classList.contains('sel')}; });
+  var k=parseFloat(getComputedStyle(sv).getPropertyValue('--k'))||2.5, base=13/k, floor=11/k, pad=3/k, NS='http://www.w3.org/2000/svg';
+  // Room numbers must stay inside their room. One size per plan (largest that lets every label fit, never below 11px on screen);
+  // a label that is still too wide breaks onto two lines, then turns sideways in a tall narrow room, else it is hidden.
+  var items=[].slice.call(sv.querySelectorAll('text.lbl')).map(function(t){
+    t.style.visibility=''; t.removeAttribute('transform');
+    var parts=t.querySelectorAll('tspan'), full=parts.length===2 ? parts[0].textContent+(t.dataset.sep||'')+parts[1].textContent : t.textContent;
+    var r=t.previousElementSibling; while(r && r.tagName.toLowerCase()!=='rect') r=r.previousElementSibling;
+    if(!r) return null;
+    var m=full.match(/^(.+?\/)(.+)$/)||full.match(/^(.+?)\s·\s(.+)$/)||full.match(/^(\S+)\s(.+)$/);
+    t.textContent=full; t.style.setProperty('font-size', base+'px','important');
+    var w1=t.getBBox().width, w2=Infinity;
+    if(m){ t.textContent=m[1]; var a=t.getBBox().width; t.textContent=m[2]; w2=Math.max(a,t.getBBox().width); t.textContent=full; }
+    var x=+r.getAttribute('x'), y=+r.getAttribute('y'), w=+r.getAttribute('width'), h=+r.getAttribute('height');
+    if(m) t.dataset.sep=full.slice(m[1].length, full.length-m[2].length);
+    return {t:t,full:full,m:m,w1:w1,w2:w2,cx:x+w/2,cy:y+h/2,rw:w-2*pad,rh:h-2*pad};
+  }).filter(Boolean);
+  var fs=base;
+  items.forEach(function(o){ var best=Math.min(base, o.rw*base/o.w1, o.rh); if(o.m) best=Math.max(best, Math.min(base, o.rw*base/o.w2, o.rh/2.3)); fs=Math.min(fs, Math.max(floor,best)); });
+  items.forEach(function(o){ var t=o.t, sc=fs/base; t.style.setProperty('font-size', fs+'px','important');
+    function single(){ t.textContent=o.full; t.setAttribute('x',o.cx); t.setAttribute('y', o.cy+fs*0.35); }
+    if(o.w1*sc<=o.rw && fs<=o.rh){ single(); return; }
+    if(o.m && o.w2*sc<=o.rw && fs*2.3<=o.rh){ t.textContent=''; t.setAttribute('x',o.cx); t.setAttribute('y', o.cy-fs*0.22);
+      [o.m[1],o.m[2]].forEach(function(part,n){ var ts=document.createElementNS(NS,'tspan'); ts.setAttribute('x',o.cx); ts.setAttribute('dy', n?'1.15em':'0'); ts.textContent=part; t.appendChild(ts); }); return; }
+    if(o.w1*sc<=o.rh && fs<=o.rw){ single(); t.setAttribute('transform','rotate(-90 '+o.cx+' '+o.cy+')'); return; }
+    single();
+    if(t.classList.contains('sel')){ var f2=Math.max(fs*0.6, fs*o.rw/(o.w1*sc)); t.style.setProperty('font-size', f2+'px','important'); t.setAttribute('y', o.cy+f2*0.35); }
+    else t.style.visibility='hidden';
+  });
+  items.forEach(function(o){ var sub=o.t.nextElementSibling; if(!sub || !sub.classList.contains('sub')) return; sub.style.visibility='';
+    var hidden=o.t.style.visibility==='hidden' || o.t.hasAttribute('transform') || o.t.querySelector('tspan');
+    if(hidden || sub.getBBox().width>o.rw) sub.style.visibility='hidden'; });
+  var boxes=items.filter(function(o){return o.t.style.visibility!=='hidden'}).map(function(o){ var t=o.t, b=t.getBoundingClientRect(); return {t:t,x1:b.left,x2:b.right,y1:b.top,y2:b.bottom,sel:t.classList.contains('sel')}; });
   boxes.sort(function(a,b){ return (b.sel-a.sel) || (a.x1-b.x1); });
   var shown=[]; boxes.forEach(function(b){ var hit=shown.some(function(o){ return b.x1<o.x2 && b.x2>o.x1 && b.y1<o.y2 && b.y2>o.y1; }); if(hit && !b.sel) b.t.style.visibility='hidden'; else shown.push(b); });
 }); }
-var _fit=fitPlanText; fitPlanText=function(){ _fit(); declutterLabels(); };
+var _fit=fitPlanText; fitPlanText=function(){ _fit(); declutterLabels(); planMO.takeRecords(); };
 addEventListener('resize', fitPlanText); fitPlanText();
 </script>
 </body>

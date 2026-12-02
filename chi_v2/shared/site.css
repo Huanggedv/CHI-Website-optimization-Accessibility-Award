@@ -405,6 +405,8 @@ p, li, dd, small { text-wrap: pretty; }
 @media (max-width: 900px) {
   /* Bottom tab bar: Program, Map, People, Discover, My */
   .chi-shell-body { padding-bottom: calc(64px + env(safe-area-inset-bottom)); }
+  /* pages that set body{height:100%} would put the tab-bar padding inside the screen, so the end of the page could not be reached */
+  html body.chi-shell-body { height: auto !important; min-height: 100%; }
   .chi-tabbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 94; display: block; padding-bottom: env(safe-area-inset-bottom); border-top: 1px solid #e5e5e5; background: #fff; }
   .chi-tabbar ul { display: grid; grid-template-columns: repeat(5, 1fr); margin: 0; padding: 0; list-style: none; }
   .chi-tabbar a { position: relative; display: grid; justify-items: center; align-content: center; gap: 3px; height: 64px; padding: 0 2px; color: #6b6b6b; font: 500 11px/1.1 var(--sans); text-align: center; text-decoration: none; }
