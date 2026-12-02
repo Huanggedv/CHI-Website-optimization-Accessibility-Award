@@ -399,3 +399,33 @@ html[data-motion="reduced"] *, html[data-motion="reduced"] *::before, html[data-
 
 /* No one-word last lines in body text */
 p, li, dd, small { text-wrap: pretty; }
+
+/* ================= Phones ================= */
+.chi-tabbar { display: none; }
+@media (max-width: 900px) {
+  /* Bottom tab bar: Program, Map, People, Discover, My */
+  .chi-shell-body { padding-bottom: calc(64px + env(safe-area-inset-bottom)); }
+  .chi-tabbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 94; display: block; padding-bottom: env(safe-area-inset-bottom); border-top: 1px solid #e5e5e5; background: #fff; }
+  .chi-tabbar ul { display: grid; grid-template-columns: repeat(5, 1fr); margin: 0; padding: 0; list-style: none; }
+  .chi-tabbar a { position: relative; display: grid; justify-items: center; align-content: center; gap: 3px; height: 64px; padding: 0 2px; color: #6b6b6b; font: 500 11px/1.1 var(--sans); text-align: center; text-decoration: none; }
+  .chi-tabbar a svg { width: 22px; height: 22px; }
+  .chi-tabbar a span:not(.chi-badge) { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .chi-tabbar a[aria-current="page"] { color: #000; }
+  .chi-tabbar a[aria-current="page"]::before { content: ""; position: absolute; top: -1px; left: 22%; right: 22%; height: 2px; background: #000; }
+  .chi-tabbar .chi-badge { position: absolute; top: 8px; left: calc(50% + 8px); min-width: 18px; height: 18px; padding: 0 5px; color: #fff; background: #000; font: 600 10px/18px var(--sans); text-align: center; }
+  .chi-tabbar a:focus-visible { outline: 2px solid #000; outline-offset: -4px; }
+  /* Drawer: no shadow peeking in from the left while it is closed */
+  .chi-side { box-shadow: none; visibility: hidden; transition: transform .25s ease, visibility 0s linear .25s; bottom: 0; }
+  .chi-shell-body.chi-nav-open .chi-side { visibility: visible; transition: transform .25s ease; box-shadow: 20px 0 60px rgba(0,0,0,.2); }
+  .chi-scrim { z-index: 93; }
+  .chi-side { z-index: 96; }
+  /* Things that float sit above the tab bar */
+  .chat-launcher { bottom: calc(76px + env(safe-area-inset-bottom)) !important; right: 12px !important; }
+  .chi-toast { bottom: calc(80px + env(safe-area-inset-bottom)); }
+  .chi-disp-panel { bottom: calc(76px + env(safe-area-inset-bottom)); max-height: calc(100vh - 160px); }
+  /* Phone type scale: page title 40, detail title 30, section 24 */
+  body.chi-shell-body .detail-hero h1 { font-size: 30px !important; line-height: 1.1 !important; }
+  body.chi-shell-body .t-section, body.chi-shell-body #dc-root h2 { font-size: 24px !important; }
+  /* No zoom-on-focus on iOS */
+  .chi-shell-body input, .chi-shell-body select, .chi-shell-body textarea { font-size: 16px !important; }
+}

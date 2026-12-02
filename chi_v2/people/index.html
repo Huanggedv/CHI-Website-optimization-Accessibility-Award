@@ -9,8 +9,8 @@
     />
     <title>People · CHI 2027</title>
     <link rel="icon" href="../shared/favicon.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="../shared/site.css?v=mx5owgyw" />
-    <script src="../shared/data.js?v=mx5owgyw"></script>
+    <link rel="stylesheet" href="../shared/site.css?v=mx5vtzt8" />
+    <script src="../shared/data.js?v=mx5vtzt8"></script>
     <style>
 :root {
   /* aliases onto the shared site palette (shared/site.css) */
@@ -587,10 +587,55 @@ main { padding-bottom: 96px; }
 .session-open i.chev svg { width: 20px; height: 20px; transition: transform .15s; }
 .session-open[aria-expanded="true"] i.chev svg { transform: rotate(180deg); }
 @media (max-width: 900px) { .detail-hero-row { grid-template-columns: 1fr; align-items: start; } .detail-hero-row .detail-primary-actions { flex-wrap: wrap; } }
+
+/* ================= Phones ================= */
+@media (max-width: 760px) {
+  .hero, .directory, .recommendation-hero, .recommendation-controls, .recommendation-section, .recommendation-catalog-page, .content-detail-page, footer { width: calc(100% - 32px) !important; }
+  .hero { padding-top: 20px; }
+  .hero-grid, .recommendation-hero-grid { display: flex !important; align-items: center; justify-content: space-between; gap: 12px; }
+  .page-hero-title, .hero h1, .recommendation-hero h1 { font-size: 40px !important; }
+  .interest-bar { min-width: 0; min-height: 40px; padding: 0 12px; }
+  /* Directory: no box around the whole thing, filters scroll sideways in one line */
+  .directory { padding: 0 !important; border: 0 !important; }
+  .directory-tabs { margin-bottom: 12px; }
+  .search-panel { flex-direction: row !important; gap: 8px; }
+  .search-panel .secondary-button { flex: none; min-height: 48px; padding: 0 12px; font-size: 13px; }
+  .search-box { min-height: 48px; padding: 0 12px; }
+  .filter-section { gap: 6px !important; margin-top: 12px; }
+  #topicFilters, #relationFilters { display: flex !important; flex-wrap: nowrap; overflow-x: auto; gap: 6px; margin: 0 -16px; padding: 0 16px 4px; scrollbar-width: none; }
+  #topicFilters::-webkit-scrollbar, #relationFilters::-webkit-scrollbar { display: none; }
+  #topicFilters .filter-chip, #relationFilters .filter-chip { flex: none; width: auto !important; min-height: 36px; padding: 0 12px !important; white-space: nowrap; font-size: 12px; }
+  .alphabet-rail { top: 66px !important; }
+  .person-card { min-height: 0 !important; padding: 14px 52px 14px 14px !important; }
+  .compare-bar { bottom: calc(76px + env(safe-area-inset-bottom)) !important; }
+  /* Discover */
+  .recommendation-controls { padding: 0 !important; border: 0 !important; }
+  .recommendation-filter-bar { grid-template-columns: 1fr 1fr !important; gap: 8px; }
+  .recommendation-filter-bar label::after { bottom: 17px; }
+  .recommendation-filter-bar select { min-height: 42px; }
+  .recommendation-filter-bar > button { grid-column: 1 / -1; min-height: 40px; }
+  .recommendation-section-head { flex-direction: row !important; align-items: baseline !important; justify-content: space-between; }
+  .recommendation-section-head h2 { font-size: 24px !important; }
+  .content-recommendation-card, .recommendation-person-card { min-height: 0 !important; }
+  .interest-rows { gap: 22px; }
+  /* Detail */
+  .detail-hero, .research-materials, .detail-copy, .detail-sessions, .detail-related { padding: 20px 16px !important; }
+  .detail-hero h1 { font-size: 30px !important; }
+  .detail-hero-row .detail-primary-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .detail-hero-row .detail-primary-actions > * { min-height: 44px; }
+  .detail-session-card { grid-template-columns: 1fr !important; gap: 6px; padding: 14px 16px !important; }
+  .material-card { min-height: 0 !important; padding: 18px !important; }
+  .profile-drawer, .saved-panel { width: 100% !important; z-index: 300 !important; padding: 20px 16px 32px !important; }
+  .drawer-backdrop { z-index: 299 !important; }
+  .content-detail-page .detail-hero h1 { font-size: 30px !important; line-height: 1.1 !important; }
+  .save-dialog h2, .bulk-save-dialog h2 { font-size: 26px !important; padding-right: 48px; }
+  dialog { z-index: 310; }
+  .save-dialog, .bulk-save-dialog { width: calc(100% - 20px) !important; max-height: calc(100dvh - 20px); overflow-y: auto; padding: 20px 16px !important; }
+}
 </style>
   </head>
   <body data-page="people">
-    <script src="../shared/shell.js?v=mx5owgyw"></script>
+    <script src="../shared/shell.js?v=mx5vtzt8"></script>
     <div class="app-shell">
 
       <main class="main-content" id="main" tabindex="-1">

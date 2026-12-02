@@ -398,7 +398,18 @@
   top.className = 'chi-topbar';
   top.innerHTML = brand + '<button class="chi-menu" type="button" aria-controls="chiSide" aria-expanded="false">Menu</button>';
 
+  // Phones: the five main places sit in a bottom tab bar; Awards, Accessibility and settings stay in Menu.
+  var TABS = [['program', 'Program', 'program/'], ['map', 'Map', 'map/'], ['people', 'People', 'people/'], ['recommendations', 'Discover', 'people/#recommendations'], ['my', 'My', 'my/']];
+  var tabbar = document.createElement('nav');
+  tabbar.className = 'chi-tabbar';
+  tabbar.setAttribute('aria-label', 'Main');
+  tabbar.innerHTML = '<ul>' + TABS.map(function (t) {
+    return '<li><a href="' + ROOT + t[2] + '" data-nav="' + t[0] + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + I[t[0]] + '</svg><span>' + t[1] + '</span>' +
+      (t[0] === 'my' ? '<span class="chi-badge" id="chiMyCountTab" hidden>0</span>' : '') + '</a></li>';
+  }).join('') + '</ul>';
+
   body.classList.add('chi-shell-body');
+  body.appendChild(tabbar);
   body.insertBefore(side, body.firstChild);
   body.insertBefore(top, body.firstChild);
   body.insertBefore(skip, body.firstChild);
@@ -417,11 +428,12 @@
   side.addEventListener('click', function (e) { if (e.target.closest('a')) setMenu(false); });
 
   function setActive(id) {
-    side.querySelectorAll('[data-nav]').forEach(function (a) {
+    [].slice.call(side.querySelectorAll('[data-nav]')).concat([].slice.call(tabbar.querySelectorAll('[data-nav]'))).forEach(function (a) {
       if (a.getAttribute('data-nav') === id) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
     });
   }
   setActive(page === 'people' && location.hash === '#recommendations' ? 'recommendations' : page);
+  window.addEventListener('hashchange', function () { if (page === 'people') setActive(location.hash === '#recommendations' ? 'recommendations' : 'people'); });
 
   var dispPanel = null;
   function refreshMe() {
@@ -563,7 +575,11 @@
 
   window.addEventListener('pageshow', refreshMe);
 
-  function refreshCount() { var el = document.getElementById('chiMyCount'); if (el) el.textContent = String(myCount()); }
+  function refreshCount() {
+    var n = myCount(), el = document.getElementById('chiMyCount'), tb = document.getElementById('chiMyCountTab');
+    if (el) el.textContent = String(n);
+    if (tb) { tb.textContent = String(n); tb.hidden = !n; }
+  }
   refreshCount();
   window.addEventListener('chi-store', refreshCount);
   window.addEventListener('storage', refreshCount);
