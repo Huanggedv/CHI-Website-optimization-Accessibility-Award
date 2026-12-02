@@ -294,3 +294,5 @@ body.chi-shell-body .ui-card.is-link:hover, body.chi-shell-body .ui-card.is-link
 .chi-lang-menu li[aria-selected="true"] { color: #fff; background: #000; }
 .chi-lang-menu li[aria-selected="true"] small { color: rgba(255,255,255,.7); }
 .chi-lang[aria-expanded="true"]::after { display: none !important; }
+/* While a language dictionary loads (≤1.5 s), hide the English flash */
+html.chi-i18n-wait body { opacity: 0; }

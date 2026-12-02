@@ -103,6 +103,137 @@
   window.CHIStore = { KEYS: KEYS, read: read, write: write, toggle: toggle, interests: interests, myCount: myCount, root: ROOT,
     ROLES: ROLES, profile: profile, profileLabel: profileLabel, LANGS: LANGS, lang: lang, setLang: setLang, langInfo: langInfo };
 
+  /* ---------------- translation ----------------
+     Every page is written in English. When another language is chosen, this layer swaps interface text
+     (text nodes + placeholder / aria-label / title / data-tip / alt) for the dictionary in shared/i18n/<code>.js,
+     and keeps doing so as pages re-render. Dates use Intl. Paper and session titles, names and rooms stay as published. */
+  var I18N = (function () {
+    var VER = new URL(script.src).search || '';
+    var LOC = { 'zh-Hans': 'zh-CN', 'zh-Hant': 'zh-TW' };
+    var DICT = null, PATS = [], code = 'en', observer = null;
+    var orig = new WeakMap(), attrOrig = new WeakMap();
+    var ATTRS = ['placeholder', 'aria-label', 'title', 'data-tip', 'alt'];
+    var SKIP = { SCRIPT: 1, STYLE: 1, NOSCRIPT: 1, TEXTAREA: 1, CODE: 1 };
+    var WD = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
+    var MONTHS = { January: 0, February: 1, March: 2, April: 3, May: 4, June: 5, July: 6, August: 7, September: 8, October: 9, November: 10, December: 11 };
+    function esc(x) { return x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
+    function compile(p) {   // [english pattern, translation] → {re, names, out}
+      var names = [], src = esc(p[0]).replace(/\\\{(n|m|x)\\\}/g, function (_, k) { names.push(k); return k === 'x' ? '(.+?)' : '(\\d[\\d,]*)'; });
+      return { re: new RegExp('^' + src + '$'), names: names, out: p[1] };
+    }
+    function fmt(d, opts) { try { return new Intl.DateTimeFormat(LOC[code] || code, opts).format(d); } catch (e) { return null; } }
+    function date(s) {
+      var m;
+      if ((m = s.match(/^(Mon|Tue|Wed|Thu|Fri|Sat|Sun)$/))) return fmt(new Date(2027, 4, 9 + WD[m[1]]), { weekday: 'short' });
+      if ((m = s.match(/^May (\d{1,2})$/))) return fmt(new Date(2027, 4, +m[1]), { month: 'short', day: 'numeric' });
+      if ((m = s.match(/^(\d{1,2}) (January|February|March|April|May|June|July|August|September|October|November|December)$/))) return fmt(new Date(2027, MONTHS[m[2]], +m[1]), { month: 'long', day: 'numeric' });
+      if ((m = s.match(/^(Mon|Tue|Wed|Thu|Fri|Sat|Sun),? (?:May (\d{1,2})|(\d{1,2}) May)(?: (\d{1,2}:\d\d(?: [AP]M)?))?$/))) {
+        var d = fmt(new Date(2027, 4, +(m[2] || m[3])), { weekday: 'short', month: 'short', day: 'numeric' }); return d && (m[4] ? d + ' ' + m[4] : d);
+      }
+      if ((m = s.match(/^(Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday), May (\d{1,2})$/))) return fmt(new Date(2027, 4, +m[2]), { weekday: 'long', month: 'long', day: 'numeric' });
+      if ((m = s.match(/^(Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday), May (\d{1,2}), (\d{4})$/))) return fmt(new Date(+m[3], 4, +m[2]), { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+      return null;
+    }
+    function tr(s, depth) {
+      if (!s || depth > 3) return null;
+      if (Object.prototype.hasOwnProperty.call(DICT, s)) return DICT[s];
+      var d = date(s); if (d) return d;
+      for (var i = 0; i < PATS.length; i++) {
+        var m = s.match(PATS[i].re); if (!m) continue;
+        var out = PATS[i].out, P = PATS[i];
+        P.names.forEach(function (k, j) { var v = m[j + 1]; if (k === 'x') v = tr(v, depth + 1) || v; out = out.replace('{' + k + '}', v); });
+        return out;
+      }
+      if (s.indexOf(' · ') > 0) {   // "Best Papers · 62", "150 seats · Near Elevator A"
+        var parts = s.split(' · '), changed = false;
+        parts = parts.map(function (x) { var t = tr(x, depth + 1); if (t != null) { changed = true; return t; } return x; });
+        if (changed) return parts.join(' · ');
+      }
+      var m2 = s.match(/^([+←✓·•›]\s*)?([\s\S]+?)(\s*[→·›:])?$/);   // "+ Add to My plan", "Continue →"
+      if (m2 && (m2[1] || m2[3])) { var c = tr(m2[2], depth + 1); if (c != null) return (m2[1] || '') + c + (m2[3] || ''); }
+      return null;
+    }
+    function text(en) {   // keeps the original spacing around a phrase
+      if (code === 'en' || !DICT) return en;
+      var m = en.match(/^(\s*)([\s\S]*?)(\s*)$/); if (!m[2] || !/[A-Za-z]/.test(m[2])) return en;
+      var core = m[2].replace(/\s+/g, ' '), t = tr(core, 0);
+      return t == null ? en : m[1] + t + m[3];
+    }
+    function skip(el) { return !el || SKIP[el.tagName] || (el.closest && el.closest('[translate="no"], .notranslate, [contenteditable="true"]')); }
+    function doText(n) {
+      if (skip(n.parentElement)) return;
+      var st = orig.get(n), cur = n.nodeValue;
+      if (st && cur === st.out && st.code === code) return;          // our own value
+      var en = st && cur === st.out ? st.en : cur; var out = text(en);
+      orig.set(n, { en: en, out: out, code: code });
+      if (out !== cur) n.nodeValue = out;
+    }
+    function doAttrs(el) {
+      if (skip(el)) return;
+      var map = attrOrig.get(el);
+      for (var i = 0; i < ATTRS.length; i++) {
+        var a = ATTRS[i], cur = el.getAttribute(a); if (cur == null) continue;
+        var st = map && map[a]; if (st && cur === st.out && st.code === code) continue;
+        var en = st && cur === st.out ? st.en : cur;
+        var out = text(en); map = map || {}; map[a] = { en: en, out: out, code: code }; attrOrig.set(el, map);
+        if (out !== cur) el.setAttribute(a, out);
+      }
+    }
+    function walk(root) {
+      if (root.nodeType === 3) { doText(root); return; }
+      if (root.nodeType !== 1 && root.nodeType !== 9) return;
+      if (root.nodeType === 1) doAttrs(root);
+      var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT | NodeFilter.SHOW_ELEMENT), n;
+      while ((n = w.nextNode())) { if (n.nodeType === 3) doText(n); else doAttrs(n); }
+    }
+    function resetAll() {   // back to the English originals before switching dictionaries
+      var w = document.createTreeWalker(document.documentElement, NodeFilter.SHOW_TEXT | NodeFilter.SHOW_ELEMENT), n;
+      while ((n = w.nextNode())) {
+        if (n.nodeType === 3) { var st = orig.get(n); if (st && n.nodeValue === st.out) n.nodeValue = st.en; orig.delete(n); }
+        else { var map = attrOrig.get(n); if (map) { Object.keys(map).forEach(function (a) { if (n.getAttribute(a) === map[a].out) n.setAttribute(a, map[a].en); }); attrOrig.delete(n); } }
+      }
+      var t = document.querySelector('title'); if (t && t.firstChild) { var s0 = orig.get(t.firstChild); if (s0) t.firstChild.nodeValue = s0.en; }
+    }
+    function start() {
+      walk(document.documentElement);
+      if (observer) return;
+      observer = new MutationObserver(function (list) {
+        if (code === 'en' || !DICT) return;
+        for (var i = 0; i < list.length; i++) {
+          var r = list[i];
+          if (r.type === 'characterData') doText(r.target);
+          else if (r.type === 'attributes') doAttrs(r.target);
+          else for (var j = 0; j < r.addedNodes.length; j++) walk(r.addedNodes[j]);
+        }
+      });
+      observer.observe(document.documentElement, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ATTRS });
+    }
+    function reveal() { document.documentElement.classList.remove('chi-i18n-wait'); }
+    function use(next) {
+      next = langInfo(next)[0];
+      document.documentElement.lang = next;
+      if (code !== 'en') resetAll();
+      code = next; DICT = null; PATS = [];
+      if (next === 'en') { reveal(); return; }
+      document.documentElement.classList.add('chi-i18n-wait');
+      setTimeout(reveal, 1500);
+      var load = function () {
+        var D = window.CHI_I18N && window.CHI_I18N[next]; if (!D || code !== next) { reveal(); return; }
+        DICT = D.t; PATS = D.p.map(compile).sort(function (a, b) { return b.re.source.length - a.re.source.length; });
+        if (document.body) start(); else document.addEventListener('DOMContentLoaded', start);
+        reveal();
+      };
+      if (window.CHI_I18N && window.CHI_I18N[next]) { load(); return; }
+      var sc = document.createElement('script');
+      sc.src = ROOT + 'shared/i18n/' + next + '.js' + VER; sc.onload = load; sc.onerror = reveal;
+      document.head.appendChild(sc);
+    }
+    return { use: use, translate: function (s) { return text(s); }, get code() { return code; } };
+  })();
+  window.CHII18N = I18N;
+  I18N.use(lang());
+  window.addEventListener('chi-store', function (e) { if (e.detail && e.detail.key === 'chi-lang' && lang() !== I18N.code) I18N.use(lang()); });
+
   /* ---------------- first visit → welcome ---------------- */
   if (page === 'welcome') { window.CHIShell = { root: ROOT, page: page }; return; }
   if (!profile() && !read('welcome')) {
@@ -198,14 +329,7 @@
   /* ---------------- language ---------------- */
   var NAV_ORDER = ['program', 'map', 'people', 'recommendations', 'awards', 'accessibility', 'my'];
   var NAV_EN = ['Program', 'Map', 'People', 'Recommendations', 'Awards', 'Accessibility', 'My'];
-  function applyLang() {
-    var code = lang(), words = NAV_I18N[code] || NAV_EN;
-    document.documentElement.lang = code;
-    NAV_ORDER.forEach(function (id, i) {
-      var a = side.querySelector('[data-nav="' + id + '"] > span:not(.chi-badge)');
-      if (a) a.textContent = words[i];
-    });
-  }
+  function applyLang() { document.documentElement.lang = lang(); }   // the labels themselves are translated by CHII18N
   applyLang();
   window.addEventListener('chi-store', function (e) { if (!e.detail || e.detail.key === 'chi-lang') applyLang(); });
   function closeLang() {
