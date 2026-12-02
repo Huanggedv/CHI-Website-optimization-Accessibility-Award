@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>My · CHI 2027</title>
 <link rel="icon" href="../shared/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../shared/site.css?v=mx5dpfv5">
-<script src="../shared/data.js?v=mx5dpfv5"></script>
-<script src="../shared/awards-data.js?v=mx5dpfv5"></script>
+<link rel="stylesheet" href="../shared/site.css?v=mx5en6qx">
+<script src="../shared/data.js?v=mx5en6qx"></script>
+<script src="../shared/awards-data.js?v=mx5en6qx"></script>
 <style>
 * { box-sizing: border-box; }
 .my { width: min(960px, calc(100% - 64px)); margin: 0 auto; padding: 44px 0 96px; }
@@ -91,7 +91,7 @@
 </style>
 </head>
 <body data-page="my">
-<script src="../shared/shell.js?v=mx5dpfv5"></script>
+<script src="../shared/shell.js?v=mx5en6qx"></script>
 <main class="my" id="main" tabindex="-1">
   <h1>My</h1>
   <p class="my-lede" id="lede"><a href="../welcome/?next=my%2F">Create your profile</a></p>
@@ -201,7 +201,7 @@
       var days = [];
       plan.forEach(function (i) { if (days.indexOf(i.date) < 0) days.push(i.date); });
       days.forEach(function (d) {
-        html += '<h3 class="day">' + (d === '9999' ? 'Not scheduled yet' : esc(dayLong(d)) + (d === CHI.now.date ? ' · Today' : '')) + '</h3><ul class="rows">';
+        html += '<h2 class="day">' + (d === '9999' ? 'Not scheduled yet' : esc(dayLong(d)) + (d === CHI.now.date ? ' · Today' : '')) + '</h2><ul class="rows">';
         plan.filter(function (i) { return i.date === d; }).forEach(function (i) {
           var st = state(i, next);
           html += '<li class="row' + (i.clash && st !== 'past' ? ' is-clash' : '') + (st ? ' is-' + st : '') + '"><span class="t">' + esc(range(i)) + '</span><span class="mark dot" aria-hidden="true"></span>' +
@@ -221,7 +221,7 @@
       var pdays = [];
       pitems.forEach(function (i) { if (pdays.indexOf(i.date) < 0) pdays.push(i.date); });
       pdays.forEach(function (d) {
-        html += '<h3 class="day">' + esc(dayLong(d)) + (d === CHI.now.date ? ' · Today' : '') + '</h3><ul class="rows">' + pitems.filter(function (i) { return i.date === d; }).map(function (i) {
+        html += '<h2 class="day">' + esc(dayLong(d)) + (d === CHI.now.date ? ' · Today' : '') + '</h2><ul class="rows">' + pitems.filter(function (i) { return i.date === d; }).map(function (i) {
           var s2 = i.p.session, st = state(i, null);
           return '<li class="row' + (st ? ' is-' + st : '') + '"><span class="t">' + esc(clock(i.start)) + '</span><span class="mark dot" aria-hidden="true"></span>' +
             '<div><a class="title" href="../program/?session=' + encodeURIComponent(s2.id) + '">' + esc(i.p.paper.title) + '</a><div class="meta">' +

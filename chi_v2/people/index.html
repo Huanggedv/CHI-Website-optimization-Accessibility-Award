@@ -9,8 +9,8 @@
     />
     <title>People · CHI 2027</title>
     <link rel="icon" href="../shared/favicon.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="../shared/site.css?v=mx5dpfv5" />
-    <script src="../shared/data.js?v=mx5dpfv5"></script>
+    <link rel="stylesheet" href="../shared/site.css?v=mx5en6qx" />
+    <script src="../shared/data.js?v=mx5en6qx"></script>
     <style>
 :root {
   /* aliases onto the shared site palette (shared/site.css) */
@@ -528,7 +528,7 @@ main { padding-bottom: 96px; }
 </style>
   </head>
   <body data-page="people">
-    <script src="../shared/shell.js?v=mx5dpfv5"></script>
+    <script src="../shared/shell.js?v=mx5en6qx"></script>
     <div class="app-shell">
 
       <main class="main-content" id="main" tabindex="-1">
@@ -540,7 +540,7 @@ main { padding-bottom: 96px; }
         </header>
 
         <div id="peopleView">
-        <section class="hero" aria-labelledby="page-title">
+        <section class="hero">
           <button id="backToDiscoverFromPeople" class="detail-back people-context-back" type="button" hidden>← Back to Discover</button>
           <div class="hero-grid">
             <div>
@@ -567,7 +567,7 @@ main { padding-bottom: 96px; }
             <div class="search-autocomplete">
               <label class="search-box" for="searchInput">
                 <span aria-hidden="true">⌕</span>
-                <input id="searchInput" type="search" placeholder="Search a person, institution, topic or method" autocomplete="off" aria-autocomplete="list" aria-controls="peopleSuggestions" aria-expanded="false" />
+                <input id="searchInput" type="search" placeholder="Search a person, institution, topic or method" autocomplete="off" role="combobox" aria-autocomplete="list" aria-controls="peopleSuggestions" aria-expanded="false" />
                 <kbd>/</kbd>
               </label>
               <div id="peopleSuggestions" class="search-suggestions" role="listbox" aria-label="People search suggestions" hidden></div>
@@ -579,7 +579,7 @@ main { padding-bottom: 96px; }
             <div class="search-autocomplete">
               <label class="search-box" for="affiliationSearchInput">
                 <span aria-hidden="true">⌕</span>
-                <input id="affiliationSearchInput" type="search" placeholder="Search an institution or research community" autocomplete="off" aria-autocomplete="list" aria-controls="affiliationSuggestions" aria-expanded="false" />
+                <input id="affiliationSearchInput" type="search" placeholder="Search an institution or research community" autocomplete="off" role="combobox" aria-autocomplete="list" aria-controls="affiliationSuggestions" aria-expanded="false" />
                 <kbd>/</kbd>
               </label>
               <div id="affiliationSuggestions" class="search-suggestions" role="listbox" aria-label="Affiliation search suggestions" hidden></div>
@@ -699,12 +699,12 @@ main { padding-bottom: 96px; }
     </div>
 
     <div id="drawerBackdrop" class="drawer-backdrop" hidden></div>
-    <aside id="profileDrawer" class="profile-drawer" aria-labelledby="drawerName" aria-hidden="true">
+    <aside id="profileDrawer" class="profile-drawer" aria-labelledby="drawerName" aria-hidden="true" inert>
       <button id="closeDrawer" class="close-button" type="button" aria-label="Close details">×</button>
       <div id="drawerContent"></div>
     </aside>
 
-    <aside id="savedPanel" class="saved-panel" aria-labelledby="savedPanelTitle" aria-hidden="true">
+    <aside id="savedPanel" class="saved-panel" aria-labelledby="savedPanelTitle" aria-hidden="true" inert>
       <div class="panel-heading">
         <div><span>MY PEOPLE</span><h2 id="savedPanelTitle">Saved with intention</h2></div>
         <button id="closeSaved" class="close-button" type="button" aria-label="Close saved people">×</button>
@@ -1570,14 +1570,24 @@ function openDrawer(person) {
     <div class="drawer-section"><span>CONFERENCE ROLE</span><h3>${escapeHtml(person.role)}</h3><div class="role-row">${person.topics.map(t => `<span class="tag">${escapeHtml(t)}</span>`).join("")}</div></div>
     <div class="drawer-section"><span>AT CHI</span><h3>${escapeHtml(person.touchpoint)}</h3><p>${escapeHtml(person.work)}</p><p class="drawer-links"><a href="${programHref(person.sessionId)}">Open session in Program</a><a href="${mapHref(person.room)}">Show room on Map</a></p></div>
     <div class="drawer-actions"><button id="drawerSave" class="primary-button" type="button">${state.saved[person.id] ? "Update saved intention" : "Save with intention"}</button><a class="secondary-button" href="${programHref(person.sessionId)}">See their paper in Program</a></div>`;
-  drawer.classList.add("open"); drawer.setAttribute("aria-hidden", "false"); backdrop.hidden = false;
+  showPanel(drawer);
   $("#drawerSave").addEventListener("click", () => openSaveDialog(person));
 }
 
+// Side panels: closed = inert (no Tab, no screen reader); open = focus moves in, and returns to the opener on close.
+let panelOpener = null;
+function showPanel(panel) {
+  if (!panel.classList.contains("open")) panelOpener = document.activeElement;
+  panel.classList.add("open"); panel.removeAttribute("inert"); panel.setAttribute("aria-hidden", "false"); backdrop.hidden = false;
+  const first = panel.querySelector("button, a[href], input, select, textarea, [tabindex]:not([tabindex='-1'])");
+  if (first) setTimeout(() => first.focus(), 0);
+}
 function closeDrawers() {
-  drawer.classList.remove("open"); drawer.setAttribute("aria-hidden", "true");
-  savedPanel.classList.remove("open"); savedPanel.setAttribute("aria-hidden", "true");
+  const wasOpen = drawer.classList.contains("open") || savedPanel.classList.contains("open");
+  for (const panel of [drawer, savedPanel]) { panel.classList.remove("open"); panel.setAttribute("aria-hidden", "true"); panel.setAttribute("inert", ""); }
   backdrop.hidden = true;
+  if (wasOpen && panelOpener && document.contains(panelOpener)) panelOpener.focus();
+  panelOpener = null;
 }
 
 function openSaveDialog(person) {
@@ -1621,7 +1631,7 @@ function renderSaved() {
 }
 
 function openSavedPanel() {
-  closeDrawers(); renderSaved(); savedPanel.classList.add("open"); savedPanel.setAttribute("aria-hidden", "false"); backdrop.hidden = false;
+  const opener = document.activeElement; closeDrawers(); renderSaved(); panelOpener = null; showPanel(savedPanel); panelOpener = opener;
 }
 
 function renderAffiliations() {
@@ -2041,7 +2051,7 @@ function openAuthor(name) {
     <div class="drawer-section"><span>IN THE PROGRAM</span><h3>${papers.length} ${papers.length === 1 ? "paper" : "papers"}</h3>
       <ul class="author-papers">${papers.map(p => `<li><a href="${programHref(p.session.id)}"><b>${escapeHtml(p.title)}</b><small>${escapeHtml(sessionWhen(p.session))} · ${escapeHtml(p.session.title)} · ${escapeHtml(CHI.roomLabel(p.session.room))}</small></a></li>`).join("")}</ul></div>
     <div class="drawer-section"><span>ABOUT THIS PROFILE</span><p>Only a few example people have full profiles in this prototype. Everyone else is listed by their papers.</p></div>`;
-  drawer.classList.add("open"); drawer.setAttribute("aria-hidden", "false"); backdrop.hidden = false;
+  showPanel(drawer);
 }
 (function openFromURL() {
   const name = new URLSearchParams(location.search).get("person");
