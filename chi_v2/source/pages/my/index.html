@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My · CHI 2027</title>
+<link rel="icon" href="../shared/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../shared/site.css">
+<script src="../shared/data.js"></script>
+<script src="../shared/awards-data.js"></script>
+<style>
+* { box-sizing: border-box; }
+.my { width: min(var(--shell), calc(100% - 2 * var(--g))); margin: 0 auto; padding: 44px 0 96px; }
+.my h1 { margin: 0; font: 600 var(--fs-8)/1 var(--serif); letter-spacing: -.05em; }
+.my-lede { margin: 10px 0 24px; color: var(--muted); font-size: var(--fs-3); }
+.my-lede a { color: var(--accent); font-weight: 700; }
+
+.next { display: flex; align-items: center; gap: 16px; padding: 14px 14px 14px 22px; border-radius: 0; color: var(--cream); background: var(--deep); }
+.next .lbl { color: var(--lime); font: 400 11px/1.3 var(--mono); letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; }
+.next .what { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.next .what b { font: 700 var(--fs-4)/1.2 var(--serif); }
+.next .what a { color: inherit; text-decoration: none; }
+.next .what a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.next .what span { color: #9a9a9a; font-size: var(--fs-3); }
+.next .go { flex: none; display: inline-flex; align-items: center; min-height: 38px; padding: 0 16px; border-radius: 0; color: var(--deep); background: var(--lime); font: 700 var(--fs-2)/1 var(--serif); text-decoration: none; }
+.next.is-empty .lbl { color: #9a9a9a; }
+
+.box { margin-top: 28px; }
+.tabs { display: flex; gap: 8px; border-bottom: 1px solid var(--line); }
+.tabs button { position: relative; padding: 18px 8px 16px; border: 0; color: var(--muted); background: transparent; font: 700 var(--fs-3)/1 var(--serif); cursor: pointer; }
+.tabs button span { margin-left: 6px; padding: 2px 7px; border-radius: 0; background: var(--soft); color: var(--muted); font: 700 var(--fs-1)/1.4 var(--sans); }
+.tabs button:hover { color: var(--ink); }
+.tabs button[aria-selected="true"] { color: var(--accent); }
+.tabs button[aria-selected="true"]::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--accent); }
+.tabs button[aria-selected="true"] span { color: var(--accent); background: var(--accent-soft); }
+.panel { padding: 4px 0 0; }
+.panel-foot { margin-top: 14px; font-size: var(--fs-3); }
+.panel-foot a { color: var(--accent); font-weight: 700; }
+
+/* One row system for all three tabs:
+   [lead 136px: time or role] [mark 44px: timeline dot or avatar] [content: title + one meta line] [× 32px] */
+.day { margin: 22px 0 4px; color: #6b6b6b; font: 400 var(--fs-1)/1.3 var(--mono); letter-spacing: .06em; text-transform: uppercase; }
+/* A light line between days, same as the tab underline */
+.rows + .day { margin-top: 28px; padding-top: 24px; border-top: 1px solid var(--line); }
+.panel > .rows:first-child { margin-top: 8px; }
+.rows { margin: 0; padding: 0; list-style: none; }
+.row { display: grid; grid-template-columns: 136px 44px minmax(0, 1fr) 32px; column-gap: 16px; align-items: center; min-height: 76px; padding: 14px 4px; border-bottom: 1px solid var(--soft); }
+.row:last-child { border-bottom: 0; }
+.rows .row:has(.title) { cursor: pointer; }
+button.title { padding: 0; border: 0; background: none; color: inherit; text-align: left; cursor: pointer; }
+/* Person panel: opens on My, so you never leave the page */
+.mp-backdrop { position: fixed; inset: 0; z-index: 240; background: rgba(0,0,0,.2); }
+.mp-panel { position: fixed; top: 0; right: 0; bottom: 0; z-index: 250; width: min(420px, 100vw); overflow-y: auto; padding: 24px 28px 32px; border-left: 1px solid #000; background: #fff; }
+.mp-panel[hidden], .mp-backdrop[hidden] { display: none; }
+.mp-close { position: absolute; top: 16px; right: 16px; width: 40px; height: 40px; border: 1px solid var(--line); background: #fff; font-size: var(--fs-5); line-height: 1; cursor: pointer; }
+.mp-close:hover { border-color: #000; }
+.mp-head { display: flex; gap: 14px; align-items: center; margin: 24px 0 18px; padding-right: 48px; }
+.mp-head h2 { margin: 0; font: 400 var(--fs-6)/1.15 var(--sans); letter-spacing: -.02em; }
+.mp-head p { margin: 4px 0 0; color: #6b6b6b; font-size: var(--fs-3); }
+.mp-sec { padding: 14px 0; border-top: 1px solid var(--line); }
+.mp-sec h3 { margin: 0 0 6px; color: #6b6b6b; font: 400 var(--fs-1)/1.3 var(--mono); letter-spacing: .06em; text-transform: uppercase; }
+.mp-sec p { margin: 0; font-size: var(--fs-3); }
+.mp-sec textarea { display: block; width: 100%; min-height: 90px; padding: 10px 12px; border: 1px solid var(--line); font: inherit; font-size: 15px; resize: vertical; }
+.mp-sec textarea:focus { border-color: #000; outline: none; }
+.mp-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.mp-actions { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 18px; border-top: 1px solid var(--line); }
+.mp-actions a, .mp-actions button { display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px; border: 1px solid var(--line); background: #fff; color: #000; font: inherit; font-size: var(--fs-3); font-weight: 500; text-decoration: none; cursor: pointer; }
+.mp-actions a:hover, .mp-actions button:hover { border-color: #000; }
+.rows .move { display: grid; grid-template-columns: 136px 44px minmax(0, 1fr) 32px; column-gap: 16px; align-items: center; padding: 8px 4px; border-bottom: 1px solid var(--soft); color: #6b6b6b; font-size: var(--fs-2); }
+.rows .move .mark { display: grid; place-items: center; }
+.rows .move div { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.rows .move a { color: #000; text-underline-offset: 3px; }
+.rows .move.is-tight { color: #000; }
+@media (max-width: 640px) { .rows .move { grid-template-columns: 36px minmax(0, 1fr); } .rows .move .t, .rows .move > span:last-child { display: none; } }
+.row .t { font: 700 var(--fs-3)/1.2 var(--serif); font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.row a.title, .row button.title { font-family: var(--sans); color: var(--ink); font-weight: 500; font-size: var(--fs-4); line-height: 1.25; letter-spacing: -.02em; text-decoration: none; }
+.row a.title:hover, .row button.title:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+.row .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin-top: 5px; color: var(--muted); font-size: var(--fs-2); }
+.row .meta a { color: var(--accent); font-weight: 600; }
+.row .note { margin-top: 5px; color: var(--ink); font-size: var(--fs-2); }
+.row .aff { margin-left: 8px; color: var(--muted); font-size: var(--fs-2); }
+
+.mark { position: relative; align-self: stretch; display: grid; place-items: center; }
+.dot::before { content: ""; position: absolute; left: 50%; top: -14px; bottom: -14px; width: 2px; margin-left: -1px; background: var(--soft); }
+.rows .row:first-child .dot::before { top: 50%; }
+.rows .row:last-child .dot::before { bottom: 50%; }
+.rows .row:only-child .dot::before { display: none; }
+.dot::after { content: ""; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); box-sizing: border-box; width: 14px; height: 14px; border: 2px solid var(--accent); border-radius: 50%; background: var(--paper); }
+.row.is-past, .row.is-past a.title { color: var(--muted); }
+.row.is-past .dot::after { border-color: #b9b8b1; background: #b9b8b1; }
+.row.is-live .dot::after { border-color: var(--deep); background: var(--lime); }
+.row.is-next .dot::after { background: var(--accent); }
+.row.is-clash .t { color: var(--rust); }
+.avatar { width: 44px; height: 44px; overflow: hidden; border-radius: 50%; }
+.avatar svg { display: block; width: 100%; height: 100%; }
+
+.badge, .ptag { display: inline-block; padding: 2px 8px; border-radius: 0; font-size: var(--fs-1); font-weight: 700; line-height: 1.4; }
+.badge.state { color: var(--muted); background: var(--soft); }
+.badge.now { color: var(--deep); background: var(--lime); }
+.badge.next { color: #fff; background: var(--accent); }
+.badge.award { color: var(--rust); background: var(--rust-soft); }
+.badge.clash { color: #fff; background: var(--rust); }
+.ptag { color: var(--accent); background: var(--accent-soft); }
+.remove { width: 32px; height: 32px; border: 0; border-radius: 50%; color: var(--muted); background: transparent; font: 400 var(--fs-5)/1 var(--sans); cursor: pointer; }
+.remove:hover, .remove:focus-visible { color: var(--ink); background: var(--line); }
+.empty { margin: 18px 0 0; padding: 22px; border: 1px dashed #cccccc; color: var(--muted); line-height: 1.55; }
+.empty a { color: var(--accent); font-weight: 700; }
+@media (max-width: 760px) {
+  .my { padding-top: 28px; }
+  .next { flex-wrap: wrap; }
+  .next .what { flex-basis: 100%; white-space: normal; }
+  .row { grid-template-columns: 36px minmax(0, 1fr) 32px; column-gap: 12px; min-height: 0; }
+  .row .t { grid-column: 2; grid-row: 1; margin-bottom: 2px; }
+  .row .mark { grid-column: 1; grid-row: 1 / span 2; }
+  .row > div:not(.mark) { grid-column: 2; }
+  .row .remove { grid-column: 3; grid-row: 1 / span 2; }
+  .avatar { width: 36px; height: 36px; }
+}
+</style>
+</head>
+<body data-page="my">
+<script src="../shared/shell.js"></script>
+<main class="my" id="main" tabindex="-1">
+  <h1>My</h1>
+  <p class="my-lede" id="lede"><a href="../welcome/?next=my%2F">Create your profile</a></p>
+  <div id="app"></div>
+</main>
+<script>
+(function () {
+  'use strict';
+  var STORE = window.CHIStore;
+  var app = document.getElementById('app');
+  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+  var to24 = function (t) { if (/^\d{1,2}:\d{2}$/.test(t)) return t.padStart(5, '0'); var p = t.split(' '), hm = p[0].split(':').map(Number), h = hm[0]; if (p[1] === 'PM' && h !== 12) h += 12; if (p[1] === 'AM' && h === 12) h = 0; return String(h).padStart(2, '0') + ':' + String(hm[1]).padStart(2, '0'); };
+  var dayLong = function (d) { return new Date(d + 'T12:00:00').toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' }); };
+  var dayShort = function (d) { return new Date(d + 'T12:00:00').toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' }); };
+  var mapLink = function (room) { return room ? '../map/?room=' + encodeURIComponent(room) : '../map/'; };
+  var SESSIONS = {}; CHI.sessions.forEach(function (s) { SESSIONS[s.id] = s; });
+  var PAPERS = {}; CHI.sessions.forEach(function (s) { s.contents.forEach(function (c) { PAPERS[c.id] = { paper: c, session: s }; }); });
+  var AWARDS = {}; CHI_AWARDS.papers.forEach(function (p) { AWARDS[p.id] = p; });
+  var titleCase = function (id) { return id.split('-').map(function (w) { return w.charAt(0).toUpperCase() + w.slice(1); }).join(' '); };
+
+  function planItems() {
+    var items = [];
+    STORE.read('plan').forEach(function (id) {
+      var s = SESSIONS[id]; if (!s) return;
+      items.push({ kind: 'program', key: id, date: s.date, start: to24(s.startTime), end: to24(s.endTime), timeLabel: s.startTime, endLabel: s.endTime,
+        title: s.title, href: '../program/?session=' + encodeURIComponent(id), room: s.room, sub: s.category + ' · ' + s.contents.length + ' papers' });
+    });
+    STORE.read('awards').forEach(function (id) {
+      var p = AWARDS[id]; if (!p) return;
+      items.push({ kind: 'award', key: id, date: p.date || '9999', start: p.start || '99:99', end: p.end || '99:99', timeLabel: p.start || 'TBA', endLabel: p.end || '',
+        title: p.title, href: '../awards/?day=' + p.day + '#paper-' + encodeURIComponent(id), room: p.room, sub: 'Best Paper · ' + p.session });
+    });
+    items.sort(function (a, b) { return (a.date + a.start).localeCompare(b.date + b.start); });
+    items.forEach(function (a) {
+      a.clash = items.some(function (b) { return b !== a && b.date === a.date && a.date !== '9999' && b.start < a.end && a.start < b.end; });
+    });
+    return items;
+  }
+
+  var tab = /^#(plan|papers|people)$/.test(location.hash) ? location.hash.slice(1) : 'plan';
+  var clock = function (t) { if (!/^\d{1,2}:\d{2}$/.test(t)) return t; var hm = t.split(':').map(Number), h = hm[0] % 12 || 12; return h + ':' + String(hm[1]).padStart(2, '0') + (hm[0] < 12 ? ' AM' : ' PM'); };
+  // Moving between rooms: a row between two planned sessions when you change floor or building.
+  var NEEDS = (function () { var p = STORE.profile && STORE.profile(); return p && Array.isArray(p.needs) ? p.needs : []; })();
+  var mins = function (hhmm) { var m = /^(\d\d):(\d\d)$/.exec(hhmm || ''); return m ? +m[1] * 60 + +m[2] : null; };
+  function moveRow(a, b) {
+    var ra = CHI.venueRooms[a.room], rb = CHI.venueRooms[b.room];
+    if (!ra || !rb || a.room === b.room) return '';
+    var aud = ra.floor === 'AUD' || rb.floor === 'AUD';
+    if (!aud && ra.floor === rb.floor && NEEDS.indexOf('time') < 0) return '';
+    var walk = aud ? 10 : ra.floor === rb.floor ? 3 : 6;
+    if (NEEDS.indexOf('time') >= 0 || NEEDS.indexOf('stepfree') >= 0) walk = Math.round(walk * 1.5);
+    var gap = (mins(b.start) != null && mins(a.end) != null) ? mins(b.start) - mins(a.end) : null;
+    var tight = gap != null && gap < walk + (NEEDS.indexOf('time') >= 0 ? 15 : 5);
+    var text = aud ? (rb.floor === 'AUD' ? 'Walk to the Auditorium · about ' + walk + ' min' : 'Walk back to the main building · about ' + walk + ' min')
+      : ra.floor === rb.floor ? 'Same floor · about ' + walk + ' min'
+      : (NEEDS.indexOf('stepfree') >= 0 ? 'Change floors: ' + ra.floor + ' → ' + rb.floor + ' · about ' + walk + ' min by elevator' : 'Change floors: ' + ra.floor + ' → ' + rb.floor + ' · about ' + walk + ' min');
+    return '<li class="move' + (tight ? ' is-tight' : '') + '"><span class="t"></span><span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 4v16M7 15l5 5 5-5"/></svg></span>' +
+      '<div>' + (tight ? '<span class="badge clash">Tight</span>' : '') + '<span>' + esc(text) + '</span> <a href="../map/?room=' + encodeURIComponent(b.room) + '&amp;from=' + encodeURIComponent(a.room) + '">Directions</a></div><span></span></li>';
+  }
+  var range = function (i) { if (i.date === '9999') return 'TBA'; var a = clock(i.start), b = clock(i.end); return (a.slice(-2) === b.slice(-2) ? a.slice(0, -3) : a) + '–' + b; };
+  var roomLink = function (room) { return room ? '<a href="' + mapLink(room) + '">' + esc(CHI.roomLabel(room)) + '</a>' : '<span>Room TBA</span>'; };
+  var x = function (list, id, title) { return '<button class="remove" type="button" data-remove="' + list + '" data-id="' + esc(id) + '" aria-label="Remove ' + esc(title) + '" title="Remove">×</button>'; };
+
+  function avatarHash(value = "") {
+    return Array.from(value).reduce((hash, char) => ((hash << 5) - hash + char.charCodeAt(0)) | 0, 0) >>> 0;
+  }
+  
+  function personAvatar(person) {
+    var seed = avatarHash(person.id || person.name);
+    var backgrounds = ["#dfe8ff", "#e5f4eb", "#f7e6dd", "#eee4f8", "#e1eff4", "#f6edcf"];
+    var skins = ["#f2c7a5", "#dca27e", "#b97858", "#8b573e", "#f0b98f"];
+    var hairs = ["#241d1b", "#4d3025", "#7a4d32", "#17191f", "#a86f3e"];
+    var shirts = ["#5048d8", "#177a63", "#b65616", "#8d4bb5", "#2372a9", "#916d16"];
+    var background = backgrounds[seed % backgrounds.length];
+    var skin = skins[(seed >>> 3) % skins.length];
+    var hair = hairs[(seed >>> 6) % hairs.length];
+    var shirt = shirts[(seed >>> 9) % shirts.length];
+    var hairStyle = (seed >>> 12) % 4;
+    var hairShape = [
+      `<path d="M19 32c0-13 8-21 21-21s21 8 21 21c-6-7-13-10-21-10s-15 3-21 10Z" fill="${hair}"/>`,
+      `<path d="M18 34c-1-15 7-24 22-24 14 0 23 8 22 23-8-8-13-11-22-11-8 0-15 4-22 12Z" fill="${hair}"/><circle cx="22" cy="19" r="8" fill="${hair}"/>`,
+      `<path d="M20 31c1-14 8-21 20-21 13 0 20 7 21 21-7-5-14-8-21-8s-13 3-20 8Z" fill="${hair}"/><path d="M18 30h6v18h-6zM56 30h6v18h-6z" fill="${hair}"/>`,
+      `<path d="M18 33c0-14 8-23 22-23 15 0 23 9 22 23-5-5-10-8-15-9l-4 7-5-8c-7 1-13 4-20 10Z" fill="${hair}"/>`
+    ][hairStyle];
+    var glasses = (seed >>> 15) % 3 === 0 ? `<g fill="none" stroke="#35343d" stroke-width="1.6"><rect x="26" y="34" width="10" height="7" rx="3"/><rect x="44" y="34" width="10" height="7" rx="3"/><path d="M36 37h8"/></g>` : "";
+    return `<span class="avatar generated-avatar" aria-hidden="true"><svg viewBox="0 0 80 80" role="img"><circle cx="40" cy="40" r="40" fill="${background}"/><path d="M12 80c2-17 12-26 28-26s26 9 28 26H12Z" fill="${shirt}"/><circle cx="40" cy="36" r="21" fill="${skin}"/>${hairShape}<circle cx="32" cy="38" r="1.7" fill="#25242a"/><circle cx="48" cy="38" r="1.7" fill="#25242a"/>${glasses}<path d="M34 47c4 3 8 3 12 0" fill="none" stroke="#8f4f4e" stroke-width="1.8" stroke-linecap="round"/></svg></span>`;
+  }
+
+  function state(i, next) {
+    if (i.date === '9999') return '';
+    var now = CHI.now.date + CHI.now.time;
+    if (i.date + i.end <= now) return 'past';
+    if (i.date + i.start <= now) return 'live';
+    return i === next ? 'next' : '';
+  }
+
+  function render() {
+    var plan = planItems();
+    var papers = STORE.read('papers').filter(function (id) { return PAPERS[id]; });
+    var people = STORE.read('people') || {};
+    var peopleIds = Object.keys(people);
+    var now = CHI.now.date + CHI.now.time;
+    var next = plan.filter(function (i) { return i.date + i.start >= now && i.date !== '9999'; })[0];
+    var me = STORE.profile(), lede = document.getElementById('lede');
+    lede.innerHTML = me
+      ? '<a href="../welcome/?edit=1">Edit profile</a>'
+      : '<a href="../welcome/?next=my%2F">Create your profile</a>';
+    var html = '';
+
+    if (next) {
+      html += '<section class="next" aria-label="Next in your plan"><span class="lbl">Next · ' + esc(next.date === CHI.now.date ? 'Today' : dayShort(next.date)) + ' ' + esc(clock(next.start)) + '</span>' +
+        '<div class="what"><b><a href="' + next.href + '">' + esc(next.title) + '</a></b> <span>· ' + esc(next.room ? CHI.roomLabel(next.room) : 'Room TBA') + '</span></div>' +
+        '<a class="go" href="' + mapLink(next.room) + '">Show on Map →</a></section>';
+    } else {
+      html += '<section class="next is-empty"><span class="lbl">Next</span><div class="what"><span>Nothing coming up yet.</span></div></section>';
+    }
+
+    var tabs = [['plan', 'Plan', plan.length], ['papers', 'Papers', papers.length], ['people', 'People', peopleIds.length]];
+    html += '<div class="box"><div class="tabs" role="tablist" aria-label="My lists">' + tabs.map(function (t) {
+      return '<button role="tab" id="tab-' + t[0] + '" aria-controls="panel" aria-selected="' + (tab === t[0]) + '" tabindex="' + (tab === t[0] ? 0 : -1) + '" data-tab="' + t[0] + '">' + t[1] + '<span>' + t[2] + '</span></button>';
+    }).join('') + '</div><section class="panel" id="panel" role="tabpanel" aria-labelledby="tab-' + tab + '">';
+
+    if (tab === 'plan') {
+      if (!plan.length) html += '<p class="empty">Nothing planned yet. <a href="../program/">Open in Program</a></p>';
+      var days = [];
+      plan.forEach(function (i) { if (days.indexOf(i.date) < 0) days.push(i.date); });
+      days.forEach(function (d) {
+        html += '<h2 class="day">' + (d === '9999' ? 'Not scheduled yet' : esc(dayLong(d)) + (d === CHI.now.date ? ' · Today' : '')) + '</h2><ul class="rows">';
+        var prevItem = null;
+        plan.filter(function (i) { return i.date === d; }).forEach(function (i) {
+          var st = state(i, next);
+          if (prevItem && st !== 'past' && i.room && prevItem.room) html += moveRow(prevItem, i);
+          prevItem = i;
+          html += '<li class="row' + (i.clash && st !== 'past' ? ' is-clash' : '') + (st ? ' is-' + st : '') + '"><span class="t">' + esc(range(i)) + '</span><span class="mark dot" aria-hidden="true"></span>' +
+            '<div><a class="title" href="' + i.href + '">' + esc(i.title) + '</a><div class="meta">' +
+            (st === 'past' ? '<span class="badge state">Ended</span>' : st === 'live' ? '<span class="badge now">Happening now</span>' : st === 'next' ? '<span class="badge next">Up next</span>' : '') + roomLink(i.room) +
+            (i.kind === 'award' ? '<span class="badge award">Best Paper</span>' : '') +
+            (i.kind === 'program' && CHI.accessIconsHTML ? CHI.accessIconsHTML(i.key, i.room) : '') +
+            (i.clash && st !== 'past' ? '<span class="badge clash">Overlaps</span>' : '') + '</div></div>' +
+            x(i.kind === 'program' ? 'plan' : 'awards', i.key, i.title) + '</li>';
+        });
+        html += '</ul>';
+      });
+      html += '<p class="panel-foot"><a href="../program/">Browse Program →</a></p>';
+    } else if (tab === 'papers') {
+      if (!papers.length) html += '<p class="empty">No saved papers yet. <a href="../program/">Open in Program</a></p>';
+      var pitems = papers.map(function (id) { var p = PAPERS[id]; return { id: id, p: p, date: p.session.date, start: to24(p.paper.startTime), end: to24(p.paper.endTime) }; })
+        .sort(function (a, b) { return (a.date + a.start).localeCompare(b.date + b.start); });
+      var pdays = [];
+      pitems.forEach(function (i) { if (pdays.indexOf(i.date) < 0) pdays.push(i.date); });
+      pdays.forEach(function (d) {
+        html += '<h2 class="day">' + esc(dayLong(d)) + (d === CHI.now.date ? ' · Today' : '') + '</h2><ul class="rows">' + pitems.filter(function (i) { return i.date === d; }).map(function (i) {
+          var s2 = i.p.session, st = state(i, null);
+          return '<li class="row' + (st ? ' is-' + st : '') + '"><span class="t">' + esc(clock(i.start)) + '</span><span class="mark dot" aria-hidden="true"></span>' +
+            '<div><a class="title" href="../program/?session=' + encodeURIComponent(s2.id) + '">' + esc(i.p.paper.title) + '</a><div class="meta">' +
+            (st === 'past' ? '<span class="badge state">Ended</span>' : st === 'live' ? '<span class="badge now">Happening now</span>' : '') +
+            roomLink(s2.room) + '<span>in ' + esc(s2.title) + '</span></div></div>' + x('papers', i.id, i.p.paper.title) + '</li>';
+        }).join('') + '</ul>';
+      });
+      html += '<p class="panel-foot"><a href="../people/#recommendations">Find more in Recommendations →</a></p>';
+    } else {
+      if (!peopleIds.length) html += '<p class="empty">No saved people. On <a href="../people/">People</a>, use “Save with intention”.</p>';
+      else html += '<ul class="rows">' + peopleIds.map(function (id) {
+        var p = people[id] || {}, name = p.name || titleCase(id);
+        var aff = p.affiliation && !/not listed/i.test(p.affiliation) ? p.affiliation : '';
+        var tags = (p.topics || []).map(function (t) { return '<span class="ptag">' + esc(t) + '</span>'; }).join('');
+        return '<li class="row"><span class="t">' + esc(p.role || 'Saved') + '</span><span class="mark">' + personAvatar({ id: id, name: name }) + '</span>' +
+          '<div><button type="button" class="title" data-person="' + esc(id) + '">' + esc(name) + '</button>' + (aff ? '<span class="aff">' + esc(aff) + '</span>' : '') +
+          '<div class="meta">' + tags + (p.intention ? '<span>' + esc(p.intention) + '</span>' : '') + '</div>' +
+          (p.note ? '<div class="note">“' + esc(p.note) + '”</div>' : '') + '</div>' + x('people', id, name) + '</li>';
+      }).join('') + '</ul>';
+      html += '<p class="panel-foot"><a href="../people/">Explore People →</a></p>';
+    }
+    html += '</section></div>';
+
+    var focusTab = document.activeElement && document.activeElement.hasAttribute && document.activeElement.hasAttribute('data-tab');
+    app.innerHTML = html;
+    if (focusTab) document.getElementById('tab-' + tab).focus();
+  }
+
+  function setTab(t) { tab = t; history.replaceState(null, '', '#' + t); render(); }
+  app.addEventListener('keydown', function (e) {
+    var b = e.target.closest('[data-tab]'); if (!b || (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft')) return;
+    var order = ['plan', 'papers', 'people'], i = order.indexOf(tab);
+    setTab(order[(i + (e.key === 'ArrowRight' ? 1 : 2)) % 3]); e.preventDefault();
+  });
+  app.addEventListener('click', function (e) {
+    var t = e.target.closest('[data-tab]'); if (t) setTab(t.getAttribute('data-tab'));
+  });
+  app.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-remove]'); if (!b) return;
+    var list = b.getAttribute('data-remove'), id = b.getAttribute('data-id');
+    if (list === 'people') { var p = STORE.read('people') || {}; delete p[id]; STORE.write('people', p); }
+    else STORE.write(list, STORE.read(list).filter(function (x) { return x !== id; }));
+    window.CHIShell.toast('Removed.');
+  });
+  // ---- person panel (stays on My) ----
+  var mpOpener = null, mpBackdrop = document.createElement('div'), mpPanel = document.createElement('aside');
+  mpBackdrop.className = 'mp-backdrop'; mpBackdrop.hidden = true;
+  mpPanel.className = 'mp-panel'; mpPanel.hidden = true; mpPanel.setAttribute('role', 'dialog'); mpPanel.setAttribute('aria-labelledby', 'mpName');
+  document.body.appendChild(mpBackdrop); document.body.appendChild(mpPanel);
+  function closePerson() {
+    if (mpPanel.hidden) return;
+    mpPanel.hidden = true; mpBackdrop.hidden = true;
+    if (mpOpener && document.contains(mpOpener)) mpOpener.focus();
+    else { var again = mpOpener && document.querySelector('[data-person="' + mpOpener.getAttribute('data-person') + '"]'); if (again) again.focus(); }
+  }
+  function openPerson(id) {
+    var all = STORE.read('people') || {}, p = all[id]; if (!p) return;
+    var name = p.name || titleCase(id), aff = p.affiliation && !/not listed/i.test(p.affiliation) ? p.affiliation : '';
+    mpOpener = document.activeElement;
+    mpPanel.innerHTML = '<button type="button" class="mp-close" aria-label="Close">×</button>' +
+      '<div class="mp-head">' + personAvatar({ id: id, name: name }) + '<div><h2 id="mpName">' + esc(name) + '</h2>' + (aff ? '<p>' + esc(aff) + '</p>' : '') + (p.role ? '<p>' + esc(p.role) + '</p>' : '') + '</div></div>' +
+      ((p.topics || []).length ? '<div class="mp-sec"><div class="mp-tags">' + p.topics.map(function (t) { return '<span class="ptag">' + esc(t) + '</span>'; }).join('') + '</div></div>' : '') +
+      (p.intention ? '<div class="mp-sec"><h3>Why are you saving them?</h3><p>' + esc(p.intention === 'Other' && p.otherReason ? p.otherReason : p.intention) + '</p></div>' : '') +
+      (p.context ? '<div class="mp-sec"><h3>Where did you notice them?</h3><p>' + esc(p.context) + '</p></div>' : '') +
+      '<div class="mp-sec"><h3><label for="mpNote">Private note</label></h3><textarea id="mpNote" maxlength="400">' + esc(p.note || '') + '</textarea></div>' +
+      '<div class="mp-actions"><a href="../people/?person=' + encodeURIComponent(id) + '">Open in People</a><button type="button" class="mp-remove">Remove</button></div>';
+    mpPanel.hidden = false; mpBackdrop.hidden = false;
+    var note = mpPanel.querySelector('#mpNote'), t = 0;
+    note.addEventListener('input', function () { clearTimeout(t); t = setTimeout(function () { var cur = STORE.read('people') || {}; if (cur[id]) { cur[id].note = note.value.trim(); STORE.write('people', cur); } }, 300); });
+    mpPanel.querySelector('.mp-close').addEventListener('click', closePerson);
+    mpPanel.querySelector('.mp-remove').addEventListener('click', function () { var cur = STORE.read('people') || {}; delete cur[id]; STORE.write('people', cur); mpOpener = null; closePerson(); window.CHIShell.toast('Removed.'); });
+    mpPanel.querySelector('.mp-close').focus();
+  }
+  mpBackdrop.addEventListener('click', closePerson);
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closePerson(); });
+  app.addEventListener('click', function (e) { var b = e.target.closest('[data-person]'); if (b) openPerson(b.getAttribute('data-person')); });
+  window.addEventListener('hashchange', function () { var h = location.hash.slice(1); if (/^(plan|papers|people)$/.test(h) && h !== tab) { tab = h; render(); } });
+  window.addEventListener('chi-store', render);
+  window.addEventListener('storage', render);
+  window.addEventListener('pageshow', render);
+  render();
+})();
+
+// Whole row opens its item (the title link); buttons and other links inside the row keep their job.
+document.addEventListener('click', function (e) {
+  var row = e.target.closest && e.target.closest('.rows .row');
+  if (!row || e.target.closest('a, button, input, select, textarea, label')) return;
+  var link = row.querySelector('.title'); if (link) link.click();
+});
+</script>
+</body>
+</html>

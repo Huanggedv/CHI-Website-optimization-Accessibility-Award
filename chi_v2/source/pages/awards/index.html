@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Awards · CHI 2027</title>
+<link rel="icon" href="../shared/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../shared/site.css">
+<script src="../shared/awards-data.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+</head>
+<body data-page="awards">
+<script src="../shared/shell.js"></script>
+<template id="dc-template">
+<helmet>
+<style>
+body{margin:0;background:#FFFFFF}
+#dc-root h1{font-size:var(--fs-8)!important}
+@media (max-width:600px){#dc-root section:first-child{padding-top:32px!important}}
+/* Phones */
+@media (max-width:760px){
+#dc-root .aw-types{display:flex!important;width:100%;box-sizing:border-box}#dc-root .aw-types button{flex:1 1 0;min-width:0;white-space:normal!important;padding-left:8px!important;padding-right:8px!important;line-height:1.25}
+#dc-root section{padding-bottom:48px!important}
+#dc-root h2{font-size: var(--fs-6)!important;margin-bottom:16px!important}
+.aw-card,.aw-session{min-height:0!important}
+/* topic filters: one sideways-scrolling row */
+#dc-root .aw-topics{flex-direction:row!important;overflow-x:auto;margin:0 -16px;padding:0 16px 4px;scrollbar-width:none}
+#dc-root .aw-topics::-webkit-scrollbar{display:none}
+#dc-root .aw-topics>div{flex-wrap:nowrap!important;flex:none}
+#dc-root .aw-topics button{flex:none!important;min-height:40px!important;white-space:nowrap}
+#dc-root .aw-types{flex:1 1 100%}
+#dc-root .aw-types button,#dc-root .aw-view button{min-height:44px!important;padding:0 14px!important;font-size: var(--fs-3)!important}
+}
+a{color:#000000}a:hover{color:#000000}
+button,input{font-family:inherit}
+.aw-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.aw-card,.aw-row{position:relative;border:1px solid #E5E5E5;background:#FFFFFF;transition:background-color .18s ease,border-color .18s ease,box-shadow .18s ease}
+.aw-card{display:flex;flex-direction:column;gap:8px;min-height:200px;padding:16px 56px 16px 16px;box-sizing:border-box;scroll-margin-top:80px}
+.aw-card:hover,.aw-card:focus-within,.aw-row:hover,.aw-row:focus-within{border-color:#9A9A9A;background:#F2F2F2;box-shadow:0 8px 20px rgba(0,0,0,.08)}
+.aw-card[data-saved="true"],.aw-row[data-saved="true"]{border-color:#000000}
+.aw-session{min-height:150px}
+.aw-go{border:0;background:none;padding:0;cursor:pointer;font-family:inherit}
+.aw-count{display:inline-block;padding:2px 6px;background:#000000;color:#FFFFFF;font-size: var(--fs-2);font-weight:500}
+.aw-card.aw-flash{border-color:#000000;background:#F2F2F2;transition:none}
+.aw-title{margin:0;font-family:Geist,system-ui,sans-serif;font-size: var(--fs-4);line-height:1.25;letter-spacing:-.02em;font-weight:500;color:#000000}
+.aw-authors{margin:0;font-size: var(--fs-2);line-height:1.45;font-weight:500;color:#000000}
+.aw-meta{margin:0;font-size: var(--fs-2);line-height:1.45;color:#6b6b6b}
+.aw-meta a{color:inherit;text-decoration:none!important;white-space:nowrap}
+.aw-meta a:hover{color:#000000;text-decoration:underline!important;text-underline-offset:3px}
+.aw-add{position:absolute;top:16px;right:16px;width:32px;height:32px;display:grid;place-items:center;padding:0;border:1px solid #E5E5E5;background:#FFFFFF;color:#000000;font-size: var(--fs-4);line-height:1;cursor:pointer;transition:border-color .15s,background-color .15s}
+.aw-add:hover{border-color:#000000}
+.aw-add[aria-pressed="true"]{border-color:#000000;background:#000000;color:#FFFFFF}
+.aw-go{position:absolute;right:14px;bottom:12px;width:28px;height:44px;display:grid;place-items:center;color:#000000;font-size: var(--fs-6);line-height:1;text-decoration:none;transition:transform .15s}
+.aw-go:hover{color:#000000;transform:translateX(3px)}
+[data-tip]::after{content:attr(data-tip);position:absolute;bottom:calc(100% + 6px);right:0;padding:5px 8px;background:#000000;color:#FFFFFF;font:400 var(--fs-1)/1.2 'Geist Mono',ui-monospace,monospace;letter-spacing:.02em;white-space:nowrap;pointer-events:none;opacity:0;transform:translateY(2px);transition:opacity .12s,transform .12s;z-index:5}
+[data-tip]:hover::after,[data-tip]:focus-visible::after{opacity:1;transform:none}
+.aw-list{display:flex;flex-direction:column;gap:8px}
+.aw-row{display:flex;gap:24px;align-items:flex-start;padding:16px 96px 16px 16px}
+.aw-when{flex:0 0 120px;display:flex;flex-direction:column;gap:2px;font-size: var(--fs-2);color:#6b6b6b}
+.aw-when b{font-size: var(--fs-3);font-weight:500;color:#000000}
+.aw-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}
+.aw-row .aw-go{top:50%;bottom:auto;right:14px;margin-top:-22px}
+.aw-row .aw-add{top:50%;right:52px;margin-top:-16px}
+@media (max-width:600px){.aw-row{flex-direction:column;gap:6px;padding-right:56px}.aw-row .aw-add{top:16px;right:16px;margin-top:0}.aw-row .aw-go{top:auto;bottom:12px;margin-top:0}}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #000000;outline-offset:2px}
+/* Whole card is the link: .aw-go stretches over the card (no arrow); + and room links sit above it. */
+.aw-go,.aw-row .aw-go{inset:0;top:0;right:0;bottom:0;left:0;width:auto;height:auto;margin:0;font-size:0;z-index:1;cursor:pointer;transform:none!important}
+.aw-go>span{display:none}
+.aw-go:focus-visible{outline-offset:-3px}
+.aw-go[data-tip]::after{top:auto;bottom:12px;right:14px}
+.aw-add,.aw-meta a{z-index:2}
+.aw-meta a{position:relative}
+.aw-row{padding-right:64px}
+.aw-row .aw-add{right:16px}
+</style>
+</helmet>
+<div style="font-family: 'Geist', system-ui, sans-serif; color: #000000; background: #FFFFFF; min-height: 100vh">
+
+<div style="display: flex; flex-wrap: wrap; align-items: stretch">
+
+<div style="flex: 999 1 640px; min-width: 0">
+
+
+<section class="page-hero" aria-labelledby="awards-title" style="padding: 0 0 64px">
+<div class="awards-photo" style="position: relative; width: 100%; height: clamp(320px, 36vw, 480px); overflow: hidden; background: #000000">
+<img src="https://images.unsplash.com/photo-1773828755374-0ee802d9f44b?w=2400&amp;q=80&amp;auto=format&amp;fit=crop" alt="" style="position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 55%">
+<div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0.15) 0%, rgba(0,0,0,0.35) 45%, rgba(0,0,0,0.85) 100%)"></div>
+<div style="position: absolute; left: 0; right: 0; bottom: 0">
+<div style="max-width: calc(var(--shell) + 2 * var(--g)); margin: 0 auto; box-sizing: border-box; padding: 0 var(--g) 40px; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px 40px">
+<h1 id="awards-title" style="margin: 0; font-family: Geist, system-ui, sans-serif; font-size: var(--fs-8); line-height: 0.95; letter-spacing: -0.045em; font-weight: 600; color: #FFFFFF">CHI 2027 Awards</h1>
+<div style="display: flex; flex-wrap: wrap; gap: 6px 28px; padding-bottom: 6px; font-size: var(--fs-2); color: rgba(255,255,255,0.8)">
+<span><b style="color: #FFFFFF; font-weight: 600">62</b> Best Papers · top 1%</span>
+<span><b style="color: #FFFFFF; font-weight: 600">213</b> Honorable Mentions · top 5%</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section aria-labelledby="multi-h" style="max-width: calc(var(--shell) + 2 * var(--g)); margin: 0 auto; box-sizing: border-box; padding: 0 var(--g) 72px">
+<h2 id="multi-h" style="margin: 0 0 24px; font-family: Geist, system-ui, sans-serif; font-size: var(--fs-6); line-height: 1.1; letter-spacing: -0.03em; font-weight: 500">Sessions with Multiple Best Papers</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px">
+<sc-for list="{{multi}}" as="m" hint-placeholder-count="6">
+<article class="aw-card aw-session" data-saved="{{m.savedStr}}">
+<span style="font-size: var(--fs-1); font-weight: 400; letter-spacing: 0.06em; text-transform: uppercase; color: #6b6b6b">{{m.when}}</span>
+<h3 class="aw-title">{{m.session}}</h3>
+<p class="aw-meta"><span class="aw-count">{{m.count}} Best Papers</span> · <a href="{{m.mapHref}}">{{m.room}}</a></p>
+<button type="button" class="aw-add" aria-pressed="{{m.savedStr}}" aria-label="{{m.addTip}}: {{m.session}}" data-tip="{{m.addTip}}" onClick="{{m.toggle}}">{{m.addIcon}}</button>
+<button type="button" class="aw-go" aria-label="See the papers in {{m.session}}" data-tip="See papers" onClick="{{m.open}}"><span aria-hidden="true">›</span></button>
+</article>
+</sc-for>
+</div>
+</section>
+
+<section aria-labelledby="list-h" style="max-width: calc(var(--shell) + 2 * var(--g)); margin: 0 auto; box-sizing: border-box; padding: 0 var(--g) 72px">
+<h2 id="list-h" style="margin: 0 0 24px; font-family: Geist, system-ui, sans-serif; font-size: var(--fs-6); line-height: 1.1; letter-spacing: -0.03em; font-weight: 500">Award Papers</h2>
+<div style="display: flex; flex-direction: column; gap: 16px; margin-bottom: 32px">
+<div style="display: flex; flex-wrap: wrap; align-items: stretch; gap: 12px">
+<div role="tablist" class="aw-types" aria-label="Award type" style="display: flex; background: #F2F2F2">
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="2">
+<button type="button" role="tab" aria-selected="{{t.selected}}" onClick="{{t.pick}}" style="flex: 1 1 auto; white-space: nowrap; min-height: 52px; padding: 0 20px; border: none; background: {{t.bg}}; color: {{t.fg}}; font-size: var(--fs-3); font-weight: 500; cursor: pointer; box-shadow: {{t.shadow}}">{{t.label}}</button>
+</sc-for>
+</div>
+<label style="flex: 1 1 260px; display: flex; align-items: center; gap: 10px; min-height: 52px; box-sizing: border-box; padding: 0 14px; border: 1px solid #CCCCCC; background: #FFFFFF">
+<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6b6b6b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+<span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Search award papers</span>
+<input type="search" placeholder="Search titles, authors, sessions" value="{{query}}" onChange="{{onQuery}}" style="flex: 1; min-width: 0; border: none; outline: none; font-size: 15px; color: #000000; background: transparent">
+</label>
+<div role="group" class="aw-view" aria-label="View" style="display: flex; background: #F2F2F2">
+<sc-for list="{{views}}" as="v" hint-placeholder-count="2">
+<button type="button" aria-pressed="{{v.pressed}}" onClick="{{v.pick}}" style="flex: 1 1 auto; white-space: nowrap; min-height: 52px; padding: 0 20px; border: none; background: {{v.bg}}; color: {{v.fg}}; font-size: var(--fs-3); font-weight: 500; cursor: pointer; box-shadow: {{v.shadow}}">{{v.label}}</button>
+</sc-for>
+</div>
+</div>
+<div role="group" class="aw-topics" aria-label="Filter by topic" style="display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{topicsA}}" as="tp" hint-placeholder-count="6">
+<button type="button" aria-pressed="{{tp.pressed}}" onClick="{{tp.pick}}" style="flex: 1 1 auto; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 14px; border: 0; background: {{tp.bg}}; color: {{tp.fg}}; font-size: var(--fs-2); font-weight: 500; cursor: pointer">{{tp.label}} <span style="font-size: var(--fs-2); font-weight: 500; color: {{tp.countColor}}">{{tp.count}}</span></button>
+</sc-for>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{topicsB}}" as="tp" hint-placeholder-count="6">
+<button type="button" aria-pressed="{{tp.pressed}}" onClick="{{tp.pick}}" style="flex: 1 1 auto; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 14px; border: 0; background: {{tp.bg}}; color: {{tp.fg}}; font-size: var(--fs-2); font-weight: 500; cursor: pointer">{{tp.label}} <span style="font-size: var(--fs-2); font-weight: 500; color: {{tp.countColor}}">{{tp.count}}</span></button>
+</sc-for>
+</div>
+</div>
+</div>
+
+<sc-if value="{{isHM}}" hint-placeholder-val="{{false}}">
+<div style="background: #FFFFFF; border: 1px dashed #CCCCCC; padding: 40px 24px; text-align: center; color: #333333; font-size: var(--fs-3); line-height: 1.55">Honorable Mention papers will be listed here.</div>
+</sc-if>
+
+<sc-if value="{{showDays}}" hint-placeholder-val="{{true}}">
+<div role="tablist" aria-label="Conference day" style="display: flex; flex-wrap: wrap; gap: 0 16px; margin-bottom: 32px">
+<sc-for list="{{dayTabs}}" as="d" hint-placeholder-count="5">
+<button type="button" role="tab" aria-selected="{{d.selected}}" onClick="{{d.pick}}" style="flex: 1 1 150px; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: 12px 0 4px; border: 0; border-top: 2px solid {{d.border}}; background: transparent; color: {{d.fg}}; cursor: pointer; text-align: left">
+<span style="font-family: Geist, system-ui, sans-serif; font-size: var(--fs-4); line-height: 1.25; letter-spacing: -0.02em; font-weight: 500">{{d.label}}</span>
+<span style="font-size: var(--fs-2); color: {{d.countColor}}">{{d.count}}</span>
+</button>
+</sc-for>
+</div>
+<sc-if value="{{dayEmpty}}" hint-placeholder-val="{{false}}">
+<div style="background: #FFFFFF; border: 1px dashed #CCCCCC; padding: 40px 24px; text-align: center; color: #333333; font-size: var(--fs-3)">No award papers match on this day. Try another day or topic.</div>
+</sc-if>
+<div style="display: flex; flex-direction: column; gap: 32px">
+<sc-for list="{{slots}}" as="s" hint-placeholder-count="2">
+<div>
+<div style="display: flex; align-items: baseline; gap: 12px; margin-bottom: 12px">
+<h3 style="margin: 0; font-family: Geist, system-ui, sans-serif; font-size: var(--fs-4); line-height: 1.25; letter-spacing: -0.02em; font-weight: 500; color: #000000">{{s.label}}</h3>
+<span style="font-size: var(--fs-2); color: #9A9A9A">{{s.count}}</span>
+</div>
+<div class="aw-grid">
+<sc-for list="{{s.items}}" as="p" hint-placeholder-count="3">
+<article id="{{p.anchor}}" class="aw-card" data-saved="{{p.savedStr}}">
+<h4 class="aw-title">{{p.title}}</h4>
+<p class="aw-authors">{{p.authors}}</p>
+<p class="aw-meta">{{p.dayLabel}} · {{p.start}} · <a href="{{p.mapHref}}">{{p.room}}</a></p>
+<button type="button" class="aw-add" aria-pressed="{{p.savedStr}}" aria-label="{{p.addTip}}" data-tip="{{p.addTip}}" onClick="{{p.toggle}}">{{p.addIcon}}</button>
+<a class="aw-go" href="{{p.doi}}" target="_blank" rel="noopener" aria-label="Read on ACM: {{p.title}}" data-tip="Read on ACM"><span aria-hidden="true">›</span></a>
+</article>
+</sc-for>
+</div>
+</div>
+</sc-for>
+</div>
+</sc-if>
+
+<sc-if value="{{showList}}" hint-placeholder-val="{{false}}">
+<div class="aw-list">
+<sc-for list="{{papers}}" as="p" hint-placeholder-count="8">
+<article class="aw-row" data-saved="{{p.savedStr}}">
+<div class="aw-when"><b>{{p.dayLabel}}</b><span>{{p.timeLabel}}</span></div>
+<div class="aw-body">
+<h3 class="aw-title">{{p.title}}</h3>
+<p class="aw-authors">{{p.authors}}</p>
+<p class="aw-meta"><a href="{{p.mapHref}}">{{p.room}}</a></p>
+</div>
+<button type="button" class="aw-add" aria-pressed="{{p.savedStr}}" aria-label="{{p.addTip}}" data-tip="{{p.addTip}}" onClick="{{p.toggle}}">{{p.addIcon}}</button>
+<a class="aw-go" href="{{p.doi}}" target="_blank" rel="noopener" aria-label="Read on ACM: {{p.title}}" data-tip="Read on ACM"><span aria-hidden="true">›</span></a>
+</article>
+</sc-for>
+</div>
+</sc-if>
+</section>
+
+</div>
+</div>
+</div>
+</template>
+<main id="main" tabindex="-1"><div id="dc-root"></div></main>
+<script type="text/plain" data-dc-script data-props='{"$preview":{"width":1440,"height":3200}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    // ?day=Wed opens that day (links from Map and My); the #paper-… anchor is scrolled to after render.
+    var day = new URLSearchParams(location.search).get('day');
+    this.state = { tab: 'bp', topics: {}, view: 'days', day: /^(Mon|Tue|Wed|Thu|Fri|TBA)$/.test(day || '') ? day : 'Mon', query: '' };
+    var self = this;
+    window.addEventListener('chi-store', function () { self.forceUpdate(); });
+  }
+  renderVals() {
+    var self = this;
+    // Shared with Map and My (shared/awards-data.js)
+    var TOPICS = CHI_AWARDS.topics;
+    var TL = {}; TOPICS.forEach(function (t) { TL[t[0]] = t[1]; });
+    var DAYS = CHI_AWARDS.days;
+    var DI = { Mon: 0, Tue: 1, Wed: 2, Thu: 3, Fri: 4, TBA: 5 };
+    var planned = window.CHIStore.read('awards');
+    var st = this.state;
+    var all = CHI_AWARDS.papers.map(function (r) {
+      var saved = planned.indexOf(r.id) >= 0;
+      return {
+        id: r.id, anchor: 'paper-' + r.id, title: r.title, topic: r.topic, topicLabel: TL[r.topic], day: r.day,
+        dayLabel: r.day === 'TBA' ? 'TBA' : r.dayLabel,
+        start: r.start || 'TBA', timeLabel: r.start ? r.start + '–' + r.end : 'Time to be announced',
+        room: r.roomLabel, mapHref: r.room ? '../map/?room=' + encodeURIComponent(r.room) : '../map/', session: r.session, authors: r.authors, doi: r.doi,
+        sum: r.summary, hasSum: r.summary !== '',
+        sortKey: DI[r.day] * 10000 + (r.start ? parseInt(r.start.replace(':', ''), 10) : 9999),
+        saved: saved, savedStr: saved ? 'true' : 'false',
+        btnLabel: saved ? '✓ In My plan' : '+ Add to My plan',
+        addIcon: saved ? '✓' : '+', addTip: saved ? 'Remove from My plan' : 'Add to My plan',
+        btnBg: saved ? '#000000' : '#FFFFFF', btnFg: saved ? '#FFFFFF' : '#000000', btnBorder: '#000000',
+        toggle: function () { var on = window.CHIStore.toggle('awards', r.id); window.CHIShell.toast(on ? 'Added to My plan.' : 'Removed from My plan.'); self.forceUpdate(); }
+      };
+    });
+    var q = (st.query || '').toLowerCase();
+    var byQuery = all.filter(function (p) {
+      return !q || (p.title + ' ' + p.authors + ' ' + p.session).toLowerCase().indexOf(q) >= 0;
+    });
+    var tsel = st.topics || {};
+    var anyTopic = Object.keys(tsel).some(function (k) { return tsel[k]; });
+    var shown = byQuery.filter(function (p) { return !anyTopic || !!tsel[p.topic]; })
+      .sort(function (a, b) { return a.sortKey - b.sortKey; });
+
+    var topics = TOPICS.map(function (t) {
+      var on = t[0] === 'all' ? !anyTopic : !!tsel[t[0]];
+      var n = t[0] === 'all' ? byQuery.length : byQuery.filter(function (p) { return p.topic === t[0]; }).length;
+      return { label: t[1], count: n, pressed: on ? 'true' : 'false', bg: on ? '#000000' : '#F2F2F2', fg: on ? '#FFFFFF' : '#333333', border: 'transparent', countColor: on ? 'rgba(255,255,255,0.6)' : '#9A9A9A', pick: function () { if (t[0] === 'all') { self.setState({ topics: {} }); return; } var n = Object.assign({}, self.state.topics); n[t[0]] = !n[t[0]]; self.setState({ topics: n }); } };
+    });
+    function seg(id, cur, label, key) {
+      var on = id === cur;
+      return { label: label, selected: on ? 'true' : 'false', pressed: on ? 'true' : 'false', bg: on ? '#000000' : 'transparent', fg: on ? '#FFFFFF' : '#6b6b6b', shadow: 'none', pick: function () { var o = {}; o[key] = id; self.setState(o); } };
+    }
+    var tabs = [seg('bp', st.tab, 'Best Papers · 62', 'tab'), seg('hm', st.tab, 'Honorable Mentions · 213', 'tab')];
+    var views = [seg('days', st.view, 'By day', 'view'), seg('list', st.view, 'List', 'view')];
+
+    var dayTabs = DAYS.map(function (d) {
+      var n = shown.filter(function (p) { return p.day === d[0]; }).length;
+      var on = st.day === d[0];
+      return { id: d[0], label: d[1], n: n, count: n + (n === 1 ? ' paper' : ' papers'), selected: on ? 'true' : 'false',
+        bg: 'transparent', fg: on ? '#000000' : '#9A9A9A', border: on ? '#000000' : '#E5E5E5', countColor: '#9A9A9A',
+        pick: function () { self.setState({ day: d[0] }); } };
+    }).filter(function (d) { return d.id !== 'TBA' || d.n > 0 || st.day === 'TBA'; });
+
+    var dayPapers = shown.filter(function (p) { return p.day === st.day; });
+    var slotMap = {}, slotOrder = [];
+    dayPapers.forEach(function (p) {
+      if (!slotMap[p.timeLabel]) { slotMap[p.timeLabel] = []; slotOrder.push(p.timeLabel); }
+      slotMap[p.timeLabel].push(p);
+    });
+    var slots = slotOrder.map(function (k) {
+      var n = slotMap[k].length;
+      return { label: k, count: n + (n === 1 ? ' paper' : ' papers'), items: slotMap[k] };
+    });
+
+    var groups = {};
+    all.forEach(function (p) {
+      if (p.day === 'TBA') return;
+      var k = p.day + '|' + p.start + '|' + p.room;
+      groups[k] = groups[k] || { day: p.day, start: p.start, room: p.room, mapHref: p.mapHref, session: p.session, count: 0, key: p.sortKey, ids: [] };
+      groups[k].count++;
+      groups[k].ids.push(p.id);
+    });
+    var multi = Object.keys(groups).map(function (k) { return groups[k]; })
+      .filter(function (g) { return g.count > 1; })
+      .sort(function (a, b) { return b.count - a.count || a.key - b.key; })
+      .slice(0, 6)
+      .map(function (g) {
+        var plan = window.CHIStore.read('awards');
+        var allIn = g.ids.every(function (id) { return plan.indexOf(id) >= 0; });
+        return { when: DAYS[DI[g.day]][1] + ' · ' + g.start, room: g.room, mapHref: g.mapHref, session: g.session, count: g.count,
+          savedStr: allIn ? 'true' : 'false', addIcon: allIn ? '✓' : '+',
+          addTip: allIn ? 'Remove these papers from My plan' : 'Add these ' + g.count + ' papers to My plan',
+          toggle: function () {
+            var list = window.CHIStore.read('awards');
+            if (allIn) list = list.filter(function (id) { return g.ids.indexOf(id) < 0; });
+            else g.ids.forEach(function (id) { if (list.indexOf(id) < 0) list.push(id); });
+            window.CHIStore.write('awards', list);
+            window.CHIShell.toast(allIn ? 'Removed from My plan.' : g.count + ' papers added to My plan.');
+            self.forceUpdate();
+          },
+          open: function () {
+            self.setState({ tab: 'bp', view: 'days', day: g.day, topics: {}, query: '' });
+            var first = 'paper-' + g.ids[0], tries = 0;
+            var t = setInterval(function () {
+              var el = document.getElementById(first);
+              if (el || ++tries > 40) {
+                clearInterval(t);
+                if (el) {
+                  el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                  g.ids.forEach(function (id) { var c = document.getElementById('paper-' + id); if (c) { c.classList.add('aw-flash'); setTimeout(function () { c.classList.remove('aw-flash'); }, 1600); } });
+                }
+              }
+            }, 50);
+          } };
+      });
+
+    var isHM = st.tab === 'hm';
+    var savedCount = all.filter(function (p) { return p.saved; }).length;
+    return {
+      tabs: tabs, views: views, topicsA: topics.slice(0, Math.ceil(topics.length / 2)), topicsB: topics.slice(Math.ceil(topics.length / 2)), multi: multi,
+      papers: shown, dayTabs: dayTabs, slots: slots, dayEmpty: dayPapers.length === 0,
+      isHM: isHM, showList: !isHM && st.view === 'list', showDays: !isHM && st.view === 'days',
+      query: st.query,
+      onQuery: function (e) { self.setState({ query: e.target.value }); },
+      savedNum: savedCount,
+      savedCount: savedCount === 1 ? '1 paper' : savedCount + ' papers'
+    };
+  }
+}
+</script>
+<script src="../shared/dc-lite.js"></script>
+<script>
+// Scroll to a paper linked from Map or My (e.g. ?day=Tue#paper-3772318.3790804) once it is rendered.
+(function () {
+  if (!location.hash) return;
+  var tries = 0, t = setInterval(function () {
+    var el = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (el || ++tries > 40) { clearInterval(t); if (el) { el.scrollIntoView({ block: 'center' }); el.style.boxShadow = '0 0 0 3px #000000'; } }
+  }, 50);
+})();
+</script>
+</body>
+</html>

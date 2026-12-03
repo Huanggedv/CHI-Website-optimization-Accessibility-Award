@@ -1,0 +1,2253 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="A CHI 2027 people-discovery prototype focused on meaningful conference connections."
+    />
+    <title>People · CHI 2027</title>
+    <link rel="icon" href="../shared/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="../shared/site.css" />
+    <script src="../shared/data.js"></script>
+    <style>
+:root {
+  /* aliases onto the shared site palette (shared/site.css) */
+  --panel: #ffffff;
+  --canvas: var(--paper);
+  --purple: var(--accent);
+  --purple-strong: var(--accent-strong);
+  --purple-soft: var(--accent-soft);
+  --navy: var(--deep);
+  --green: #000000;
+  --green-soft: #f2f2f2;
+  --orange: #4d4d4d;
+  --orange-soft: #f2f2f2;
+  --shadow: 0 18px 50px rgba(0,0,0, 0.13);
+  font-family: var(--sans);
+  color: var(--ink);
+  background: var(--canvas);
+}
+h1, h2, h3 { font-family: var(--serif); }
+.drawer-links { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 10px; }
+.drawer-links a { color: var(--accent); font-weight: 500; font-size: var(--fs-3); }
+.author-papers { display: grid; gap: 8px; margin: 10px 0 0; padding: 0; list-style: none; }
+.author-papers a { display: grid; gap: 3px; padding: 12px 14px; border: 1px solid var(--line); background: #fff; text-decoration: none; }
+.author-papers a:hover { border-color: var(--accent); }
+.author-papers small { color: var(--muted); }
+.drawer-actions a.secondary-button { display: inline-flex; align-items: center; text-decoration: none; }
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+.sr-only { position: absolute !important; width: 1px !important; height: 1px !important; padding: 0 !important; margin: -1px !important; overflow: hidden !important; clip: rect(0, 0, 0, 0) !important; white-space: nowrap !important; border: 0 !important; }
+html { scroll-behavior: smooth; }
+body { margin: 0; min-width: 320px; background: var(--canvas); }
+button, input, select, textarea { font: inherit; }
+button, a { -webkit-tap-highlight-color: transparent; }
+a { color: inherit; }
+button { color: inherit; }
+:focus-visible { outline: 3px solid rgba(0,0,0, .45); outline-offset: 3px; }
+
+.app-shell { min-height: 100vh; }
+.main-content { min-height: 100vh; }
+.topbar { display: none; }
+.topbar p { margin: 0; color: var(--muted); font-size: var(--fs-2); }
+.topbar-actions { display: flex; align-items: center; gap: 14px; }
+.text-button { border: 0; background: transparent; color: var(--purple-strong); font-weight: 500; text-decoration: none; cursor: pointer; }
+.text-button span { display: inline-grid; place-items: center; min-width: 22px; height: 22px; margin-left: 4px; border-radius: 0; color: #fff; background: var(--purple); font-size: var(--fs-1); }
+
+.hero, .directory, .recommendation-hero, .recommendation-controls, .recommendation-section, .recommendation-catalog-page, footer { width: min(1180px, calc(100% - 64px)); margin-inline: auto; }
+.hero { padding: 36px 0 20px; }
+.people-context-back { margin-bottom: 24px; }
+.eyebrow, .section-kicker, .dialog-kicker, .panel-heading span { color: var(--purple-strong); font-size: var(--fs-1); font-weight: 500; letter-spacing: .13em; }
+.hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 60px; align-items: start; }
+h1 { max-width: 760px; margin: 0; font-size: var(--fs-8); line-height: .98; letter-spacing: -.055em; font-weight: 500; }
+body.chi-shell-body #page-title.page-hero-title,
+body.chi-shell-body #recommendations-title.page-hero-title,
+body.chi-shell-body #recommendation-catalog-title.page-hero-title {
+  font: 400 var(--t-page)/1.02 var(--serif) !important;
+  letter-spacing: -.04em !important;
+}
+.hero-copy { max-width: 760px; margin: 22px 0 0; color: #555555; font-size: var(--fs-4); line-height: 1.6; }
+.interest-bar { min-width: 137px; min-height: 47px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 0 15px; border: 1px solid var(--ink); border-radius: 0; color: var(--ink); background: transparent; cursor: pointer; }
+.interest-bar:hover { border-color: var(--purple); background: rgba(255,255,255,.45); }
+.interest-bar:focus-visible { outline-offset: 4px; }
+.interest-bar > span { font-size: var(--fs-2); line-height: 1; }
+.interest-bar > strong { font-size: var(--fs-2); font-weight: 500; }
+.interest-bar > em { min-width: 20px; height: 20px; display: inline-grid; place-items: center; border-radius: 0; color: var(--purple-strong); background: var(--purple-soft); font-size: var(--fs-1); font-style: normal; font-weight: 500; }
+
+.directory { padding: 30px; background: #fff; border: 1px solid var(--line); }
+.directory-tabs { display: flex; border-bottom: 1px solid var(--line); margin: -12px 0 30px; }
+.directory-tab { padding: 12px 18px; border: 0; border-bottom: 3px solid transparent; background: transparent; color: var(--muted); font-size: var(--fs-3); font-weight: 500; cursor: pointer; }
+.directory-tab.active { color: var(--purple-strong); border-bottom-color: var(--purple); }
+.directory-header { display: flex; justify-content: flex-end; gap: 20px; align-items: end; }
+.directory-header h2 { margin: 0; font-size: var(--fs-6); letter-spacing: -.035em; line-height: 1.1; }
+.directory-header a { color: var(--purple-strong); font-weight: 500; font-size: var(--fs-2); }
+.search-panel { display: flex; gap: 12px; margin-top: 28px; }
+.search-autocomplete { position: relative; flex: 1; min-width: 0; }
+.search-autocomplete .search-box { width: 100%; }
+.search-suggestions { position: absolute; z-index: 30; top: calc(100% + 6px); left: 0; right: 0; overflow: hidden; border: 1px solid var(--line); border-radius: 0; background: #fff; box-shadow: 0 16px 32px rgba(0,0,0, .16); }
+.search-suggestion { width: 100%; display: flex; justify-content: space-between; gap: 16px; padding: 11px 14px; border: 0; border-bottom: 1px solid #f2f2f2; color: var(--ink); background: #fff; text-align: left; cursor: pointer; }
+.search-suggestion:last-child { border-bottom: 0; }
+.search-suggestion:hover, .search-suggestion:focus { background: var(--purple-soft); outline: 0; }
+.search-suggestion b { font-size: var(--fs-2); }
+.search-suggestion span { color: var(--muted); font-size: var(--fs-1); }
+.search-box { flex: 1; min-height: 56px; display: flex; align-items: center; gap: 12px; padding: 0 16px; border: 2px solid var(--purple); background: #fff; }
+.search-box span { color: var(--purple); font-size: var(--fs-5); }
+.search-box input { flex: 1; min-width: 0; border: 0; outline: 0; color: var(--ink); background: transparent; }
+.search-box kbd { padding: 3px 8px; border: 1px solid var(--line); border-bottom-width: 2px; color: var(--muted); background: #fafafa; font-size: var(--fs-1); }
+.primary-button, .secondary-button { min-height: 42px; padding: 0 17px; border: 1px solid var(--navy); font-weight: 500; cursor: pointer; }
+.primary-button { color: #fff; background: var(--navy); }
+.primary-button:hover { background: var(--purple-strong); border-color: var(--purple-strong); }
+.secondary-button { color: var(--ink); background: #fff; border-color: var(--line); }
+.secondary-button:hover { border-color: var(--purple); color: var(--purple-strong); }
+.filter-section { display: grid; grid-template-columns: 126px 1fr; gap: 14px; align-items: center; margin-top: 22px; }
+.filter-section.compact { margin-top: 12px; }
+.filter-label { color: var(--muted); font-size: var(--fs-1); font-weight: 500; text-transform: uppercase; letter-spacing: .07em; }
+.filter-row { display: flex; flex-wrap: wrap; gap: 8px; }
+/* Fixed-width chips on a shared grid, so the topic and relationship rows line up column by column. */
+#topicFilters, #relationFilters { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
+#topicFilters .filter-chip, #relationFilters .filter-chip { padding: 6px 6px; line-height: 1.2; }
+@media (max-width: 900px) { #topicFilters, #relationFilters { grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); } }
+#topicFilters .filter-chip, #relationFilters .filter-chip { width: 100%; min-width: 0; justify-content: center; text-align: center; white-space: normal; }
+.filter-chip { min-height: 32px; padding: 0 12px; border: 1px solid var(--line); border-radius: 0; color: #333333; background: #fff; font-size: var(--fs-1); font-weight: 500; cursor: pointer; }
+.filter-chip:hover { border-color: #000000; }
+.filter-chip.active { color: var(--purple-strong); border-color: var(--purple); background: var(--purple-soft); }
+.results-toolbar { display: flex; align-items: center; justify-content: space-between; margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--line); }
+.results-toolbar p { margin: 0; color: var(--muted); font-size: var(--fs-2); }
+.results-toolbar p strong { color: var(--ink); }
+.affiliation-results-toolbar { justify-content: flex-start; }
+.results-toolbar label { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: var(--fs-2); }
+.results-toolbar select { min-height: 38px; padding: 0 32px 0 10px; border: 1px solid var(--line); color: var(--ink); background: #fff; }
+
+.directory-results { display: grid; grid-template-columns: minmax(0, 1fr) 32px; gap: 22px; align-items: start; }
+.directory-groups { min-width: 0; }
+.people-grid, .affiliation-grid { display: block; margin-top: 18px; }
+.alphabet-group { scroll-margin-top: 90px; }
+.alphabet-group + .alphabet-group { margin-top: 28px; }
+.alphabet-heading { margin: 0 0 12px; padding-bottom: 8px; border-bottom: 1px solid var(--line); color: var(--purple-strong); font-size: var(--fs-4); line-height: 1; }
+.people-grid-group, .affiliation-grid-group { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+@media (max-width: 1180px) { .people-grid-group, .affiliation-grid-group { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.alphabet-rail { position: sticky; top: 82px; display: grid; gap: 1px; padding: 5px 0; overflow: hidden; border: 1px solid var(--line); border-radius: 0; background: #fff; }
+.alphabet-rail button { width: 100%; height: 23px; padding: 0; border: 0; color: #8c8c8c; background: transparent; font-size: var(--fs-1); font-weight: 500; cursor: pointer; }
+.alphabet-rail button:hover:not(:disabled) { color: var(--purple-strong); background: var(--purple-soft); }
+.alphabet-rail button.active { color: #fff; background: var(--deep); font-weight: 500; }
+.alphabet-rail button:disabled { color: #d9d9d9; cursor: default; }
+.person-card { position: relative; display: flex; flex-direction: column; min-height: 0; padding: 16px; border: 1px solid var(--line); background: #fff; transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease; }
+.person-card:hover { transform: translateY(-2px); border-color: #000000; box-shadow: 0 12px 28px rgba(0,0,0, .08); }
+.person-card.selected { border: 2px solid var(--purple); padding: 15px; }
+.select-person { position: absolute; top: 16px; right: 16px; width: 32px; height: 32px; border: 1px solid var(--line); border-radius: 0; background: #fff; cursor: pointer; }
+.person-card.selected .select-person { color: #fff; border-color: var(--purple); background: var(--purple); }
+.person-head { display: flex; gap: 12px; align-items: center; padding-right: 34px; }
+.avatar { flex: 0 0 auto; width: 58px; height: 58px; display: grid; place-items: center; overflow: hidden; border-radius: 50%; background: #f2f2f2; }
+.avatar svg { width: 100%; height: 100%; display: block; }
+.drawer-profile-head .avatar { width: 72px; height: 72px; }
+.person-name { margin: 0; font-size: var(--fs-5); letter-spacing: -.02em; }
+.affiliation { margin: 5px 0 0; color: var(--muted); font-size: var(--fs-2); }
+.person-card .avatar { width: 48px; height: 48px; }
+.person-card .person-name { font-size: var(--fs-4); }
+.person-card-tags { display: flex; flex-wrap: wrap; gap: 6px; min-width: 0; margin: 12px 0 0; }
+.person-card-tag { display: inline-flex; max-width: 100%; padding: 5px 8px; border-radius: 0; color: var(--green); background: var(--green-soft); font-size: var(--fs-1); line-height: 1.25; font-weight: 500; overflow-wrap: anywhere; white-space: normal; }
+.person-card-tag.role { color: #fff; background: #000; }
+.person-touchpoint-line { overflow: hidden; margin: 12px 0 0; color: var(--muted); font-size: var(--fs-2); line-height: 1.4; text-overflow: ellipsis; white-space: nowrap; }
+.person-touchpoint-line { display: flex; gap: 7px; align-items: center; }
+.person-touchpoint-line span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.role-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 16px; }
+.tag { padding: 5px 8px; border-radius: 0; background: #f2f2f2; color: #555555; font-size: var(--fs-1); font-weight: 500; letter-spacing: .035em; text-transform: uppercase; }
+.tag.role { color: var(--green); background: var(--green-soft); }
+.touchpoint { display: flex; gap: 8px; align-items: start; margin: 16px 0 0; color: var(--muted); font-size: var(--fs-2); line-height: 1.45; }
+.touchpoint b { color: var(--ink); }
+.person-actions { display: flex; gap: 8px; margin-top: auto; padding-top: 12px; }
+.person-actions button { flex: 1; font-weight: 400; }
+
+.affiliation-card { padding: 22px; border: 1px solid var(--line); background: #fff; }
+.affiliation-card h3 { margin: 0; font-size: var(--fs-5); }
+.affiliation-card p { color: var(--muted); font-size: var(--fs-2); line-height: 1.55; }
+.affiliation-card button { padding: 0; border: 0; color: var(--purple-strong); background: transparent; font-weight: 500; cursor: pointer; }
+.empty-state { padding: 54px; margin-top: 18px; text-align: center; border: 1px dashed #cccccc; background: #fafafa; }
+.empty-state h3 { margin: 0; }
+.empty-state p { color: var(--muted); }
+
+.recommendation-hero { padding: 36px 0 24px; }
+.recommendation-hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 60px; align-items: start; }
+.recommendation-hero h1 { max-width: 690px; }
+
+.recommendation-controls { padding: 30px; border: 1px solid var(--line); background: #fff; }
+.recommendation-controls h2, .recommendation-section h2 { margin: 7px 0 0; font-size: var(--fs-6); line-height: 1.1; letter-spacing: -.035em; }
+.recommendation-lenses { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 24px; }
+.recommendation-lens { min-height: 124px; display: grid; grid-template-columns: auto 1fr; grid-template-rows: auto 1fr; gap: 5px 12px; padding: 17px; border: 1px solid var(--line); background: #fff; text-align: left; cursor: pointer; }
+.recommendation-lens:hover { border-color: #bdbdbd; }
+.recommendation-lens.active { border: 2px solid var(--purple); padding: 16px; background: var(--purple-soft); }
+.recommendation-lens span { grid-row: 1 / 3; color: var(--purple); font-size: var(--fs-1); font-weight: 500; }
+.recommendation-lens b { align-self: end; font-size: var(--fs-3); }
+.recommendation-lens small { color: var(--muted); line-height: 1.45; }
+.recommendation-status { margin: 18px 0 0; color: var(--muted); font-size: var(--fs-2); }
+.recommendation-filter-bar { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) auto; gap: 12px; align-items: end; }
+.recommendation-filter-bar label { position: relative; display: grid; gap: 7px; color: var(--muted); font-size: var(--fs-1); font-weight: 500; text-transform: uppercase; letter-spacing: .06em; }
+.recommendation-filter-bar label::after { content: ""; position: absolute; right: 14px; bottom: 19px; width: 7px; height: 7px; border-right: 1.5px solid var(--ink); border-bottom: 1.5px solid var(--ink); transform: rotate(45deg); pointer-events: none; }
+.recommendation-filter-bar select { width: 100%; min-height: 44px; padding: 0 24px 0 12px; appearance: none; -webkit-appearance: none; border: 1px solid var(--line); color: var(--ink); background: #fff; text-transform: none; letter-spacing: 0; }
+.recommendation-filter-bar button { min-height: 44px; }
+
+.recommendation-section { padding: 62px 0 0; }
+.recommendation-section + .recommendation-section { padding-top: 70px; }
+.recommendation-section-head { display: flex; justify-content: space-between; gap: 20px; align-items: end; }
+.recommendation-section-head h2 { max-width: 700px; }
+.recommendation-section-head > a { color: var(--purple-strong); font-size: var(--fs-2); font-weight: 500; }
+.section-more { display: inline-flex; align-items: center; gap: 9px; padding: 7px 0; border: 0; color: var(--green); background: transparent; font: inherit; font-size: var(--fs-2); font-weight: 500; cursor: pointer; }
+.section-more span { font-size: var(--fs-4); line-height: 1; transition: transform .2s ease; }
+.section-more:hover span { transform: translateX(3px); }
+.section-more[hidden] { display: none; }
+.recommendation-catalog-page { padding: 36px 0 80px; }
+.catalog-back { margin-bottom: 24px; }
+.catalog-header { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 60px; align-items: start; }
+.catalog-header h1 { max-width: 760px; }
+.catalog-count { margin: 0 0 7px; color: var(--muted); font-size: var(--fs-2); }
+.catalog-filter-bar { margin-top: 34px; padding: 24px; border: 1px solid var(--line); background: #fff; }
+.catalog-content-grid { margin-top: 30px; }
+.recommended-people-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 26px; }
+.recommendation-person-card { min-height: 210px; padding: 16px 48px 40px 16px; }
+.recommendation-person-card.selected { padding: 15px 47px 39px 15px; }
+.recommendation-person-card .person-head { margin-top: 0; padding-right: 34px; }
+.recommendation-person-card .avatar { width: 48px; height: 48px; }
+.recommendation-person-card .person-name { font-size: var(--fs-4); }
+.recommendation-person-card .person-card-tags { gap: 4px; margin-top: 10px; }
+.recommendation-person-card .person-card-tag { padding: 4px 6px; font-size: var(--fs-1); }
+.recommendation-person-card .person-actions { position: absolute; right: 14px; bottom: 12px; display: block; margin: 0; padding: 0; }
+.recommendation-person-card .rec-details { display: inline-grid; place-items: center; width: 28px; min-width: 28px; height: 44px; min-height: 44px; padding: 0; border: 0; color: var(--green); background: transparent; font-size: var(--fs-6); font-weight: 400; line-height: 1; cursor: pointer; }
+.recommendation-person-card .rec-details:hover { color: var(--ink); background: transparent; transform: translateX(3px); }
+.catalog-people-grid .recommendation-person-card { transition: transform .18s ease, background-color .18s ease, border-color .18s ease, box-shadow .18s ease; }
+.catalog-people-grid .recommendation-person-card:not(.selected) { border-color: #e5e5e5; }
+.catalog-people-grid .recommendation-person-card:hover,
+.catalog-people-grid .recommendation-person-card:focus-within { border-color: #9a9a9a; background: var(--green-soft); box-shadow: 0 8px 20px rgba(0,0,0, .08); }
+.recommendation-person-card .person-touchpoint-line { overflow: visible; align-items: flex-start; text-overflow: clip; white-space: normal; }
+.recommendation-person-card .person-touchpoint-line span:last-child { overflow: visible; text-overflow: clip; white-space: normal; }
+.recommendation-reason { margin-top: 18px; padding: 14px; border-left: 3px solid var(--purple); background: #f5f5f5; }
+.recommendation-reason > span { color: var(--purple-strong); font-size: var(--fs-1); font-weight: 500; letter-spacing: .1em; }
+.recommendation-reason p { margin: 7px 0 0; color: #333333; font-size: var(--fs-2); line-height: 1.52; }
+.recommendation-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: auto; padding-top: 16px; }
+.recommendation-actions button { min-height: 40px; border: 1px solid var(--line); background: #fff; font-size: var(--fs-1); font-weight: 500; cursor: pointer; }
+.recommendation-actions button:hover { border-color: var(--purple); color: var(--purple-strong); }
+.recommendation-actions .primary-button { color: #fff; border-color: var(--navy); background: var(--navy); }
+.recommendation-actions .primary-button:hover { color: #fff; background: var(--purple-strong); }
+.recommendation-actions .saved-action, .recommendation-actions .liked-action { color: var(--purple-strong); border-color: var(--purple); background: var(--purple-soft); }
+.content-recommendation-card.liked { border-color: #9a9a9a; box-shadow: inset 0 3px 0 var(--purple); }
+.recommendation-empty { grid-column: 1 / -1; padding: 32px; border: 1px dashed #cccccc; background: #fafafa; color: var(--muted); text-align: center; }
+
+.recommended-content-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-top: 26px; }
+.interest-rows { display: grid; gap: 28px; margin-top: 26px; }
+/* Whole person card opens the profile; the name is the keyboard target. */
+.person-card { cursor: pointer; }
+.person-open { all: unset; cursor: pointer; }
+.person-open:focus-visible { outline: 3px solid #000; outline-offset: 2px; }
+.interest-row { display: grid; gap: 12px; }
+.interest-row-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.interest-row-cards .person-card { margin: 0; }
+.interest-chip { display: block; color: #000; font-size: var(--fs-2); font-weight: 500; line-height: 1.3; }
+.content-recommendation-card { cursor: pointer; }
+@media (max-width: 900px) { .interest-row-cards { grid-template-columns: 1fr; } }
+.content-recommendation-card { position: relative; display: flex; flex-direction: column; min-height: 230px; padding: 16px 48px 16px 16px; border: 1px solid var(--line); background: #fff; transition: background-color .18s ease, border-color .18s ease, box-shadow .18s ease; }
+.content-recommendation-card:hover, .content-recommendation-card:focus-within { border-color: #9a9a9a; background: var(--green-soft); box-shadow: 0 8px 20px rgba(0,0,0, .08); }
+.content-recommendation-card.selected { border: 2px solid var(--green); padding: 15px 47px 15px 15px; }
+.select-content { position: absolute; top: 16px; right: 16px; width: 32px; height: 32px; border: 1px solid var(--line); border-radius: 0; background: #fff; cursor: pointer; }
+.content-recommendation-card.selected .select-content { color: #fff; border-color: var(--green); background: var(--green); }
+.content-recommendation-card .content-type-row { padding-right: 42px; }
+.content-type-row { display: flex; justify-content: space-between; gap: 12px; align-items: center; }
+.content-type { width: 72px; box-sizing: border-box; padding: 6px 8px; color: #fff; background: var(--purple); font-size: var(--fs-1); font-weight: 500; letter-spacing: .08em; text-align: center; }
+.content-type.session { background: var(--green); }
+.content-type.talk { background: var(--orange); }
+.content-lens { color: var(--muted); font-size: var(--fs-1); font-weight: 500; }
+.content-recommendation-card h3 { margin: 16px 0 7px; font-size: var(--fs-4); line-height: 1.25; letter-spacing: -.02em; }
+.content-title-button { padding: 0; border: 0; color: inherit; background: transparent; font-size: inherit; font-weight: 500; line-height: inherit; letter-spacing: inherit; text-align: left; cursor: pointer; }
+.content-title-button:hover { color: var(--purple-strong); text-decoration: underline; text-underline-offset: 4px; }
+.content-authors { margin: 0; color: var(--ink); font-size: var(--fs-2); font-weight: 500; }
+.content-recommendation-card .content-meta { margin: 0; color: var(--muted); font-size: var(--fs-2); }
+.content-recommendation-card .content-why { margin: 18px 0; padding: 12px; background: #f5f5f5; color: #474856; font-size: var(--fs-2); line-height: 1.5; }
+.content-recommendation-card .recommendation-reason { margin: 14px 0 12px; padding: 10px; }
+.content-recommendation-card .recommendation-reason p { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; margin-top: 5px; font-size: var(--fs-1); line-height: 1.4; }
+.content-recommendation-card .recommendation-actions { position: absolute; right: 14px; bottom: 12px; display: block; margin: 0; padding: 0; }
+.content-recommendation-card .recommendation-actions .content-details { display: inline-grid; place-items: center; width: 28px; min-width: 28px; height: 44px; min-height: 44px; padding: 0; border: 0; color: var(--green); background: transparent; font-size: var(--fs-6); font-weight: 400; line-height: 1; }
+.content-recommendation-card .recommendation-actions .content-details:hover { color: var(--ink); background: transparent; transform: translateX(3px); }
+.content-drawer-head { align-items: flex-start; }
+.content-drawer-head .content-type { flex: 0 0 auto; margin-top: 5px; }
+.content-resources { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 15px; padding-top: 14px; border-top: 1px solid var(--line); }
+.content-resources span { padding: 6px 8px; font-size: var(--fs-1); font-weight: 500; }
+.content-resources .available { color: var(--green); background: var(--green-soft); }
+.content-resources .unavailable { color: #757783; background: #f2f2f2; }
+
+.content-detail-page { width: min(1180px, calc(100% - 64px)); margin: 0 auto; padding: 34px 0 74px; }
+.detail-back { padding: 0; border: 0; color: var(--purple-strong); background: transparent; font-weight: 500; cursor: pointer; }
+.detail-hero { margin-top: 30px; padding: 42px; border: 1px solid var(--line); background: #fff; }
+.detail-hero h1 { max-width: 940px; margin-top: 22px; font-size: var(--fs-7); }
+.detail-authors { margin: 25px 0 0; font-size: var(--fs-4); font-weight: 500; }
+.detail-meta { margin: 8px 0 0; color: var(--muted); font-size: var(--fs-2); }
+.detail-reason { max-width: 760px; margin-top: 24px; padding: 17px; border-left: 4px solid var(--purple); background: var(--purple-soft); }
+.detail-reason span { color: var(--purple-strong); font-size: var(--fs-1); font-weight: 500; letter-spacing: .1em; }
+.detail-reason p { margin: 8px 0 0; color: #333333; font-size: var(--fs-3); line-height: 1.6; }
+.detail-primary-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
+.saved-action { color: var(--purple-strong) !important; border-color: var(--purple) !important; background: var(--purple-soft) !important; }
+.research-materials { margin-top: 24px; padding: 34px; border: 1px solid var(--line); color: var(--ink); background: #f5f5f5; }
+.detail-section-heading h2, .detail-body-grid h2, .detail-related h2 { margin: 7px 0 0; font-size: var(--fs-6); letter-spacing: -.035em; line-height: 1.1; }
+.research-materials .section-kicker { color: var(--green); }
+.research-materials h2 { color: var(--ink); }
+.material-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 26px; }
+.material-card { display: grid; grid-template-columns: auto 1fr; gap: 14px; align-items: start; min-height: 220px; padding: 24px; border: 1px solid #e5e5e5; color: var(--ink); background: #fff; }
+.material-icon { width: 48px; height: 48px; display: grid; place-items: center; color: #fff; background: var(--purple); font-size: var(--fs-5); }
+.material-card span { color: var(--purple-strong); font-size: var(--fs-1); font-weight: 500; letter-spacing: .1em; }
+.material-card h3 { margin: 7px 0 8px; font-size: var(--fs-5); }
+.material-card p { margin: 0; color: var(--muted); font-size: var(--fs-2); line-height: 1.55; }
+.material-card button { grid-column: 1 / -1; align-self: end; width: 100%; }
+.material-card.unavailable-card { color: #777986; background: #e5e5e5; }
+.material-card.unavailable-card .material-icon { background: #8c8e9a; }
+.material-card button:disabled { border-color: #bcbec7; color: #747682; background: #e5e5e5; cursor: not-allowed; }
+.detail-body-grid { display: grid; grid-template-columns: 1.35fr .65fr; gap: 18px; margin-top: 24px; }
+.detail-copy, .session-summary { padding: 30px; border: 1px solid var(--line); background: #fff; }
+.detail-copy > p:not(.section-kicker), .session-summary > p:not(.section-kicker) { color: var(--muted); font-size: var(--fs-3); line-height: 1.7; }
+.session-summary { border-top: 4px solid var(--green); background: var(--green-soft); }
+.detail-sessions { margin-top: 24px; padding: 34px; border: 1px solid var(--line); background: #fff; }
+.detail-session-list { display: grid; gap: 12px; margin-top: 24px; }
+.detail-session-card { border: 1px solid var(--line); background: #fff; }
+.detail-session-card.open { border-color: var(--purple); box-shadow: inset 4px 0 0 var(--purple); }
+.session-open { width: 100%; display: grid; grid-template-columns: 118px 1fr auto; gap: 16px; align-items: center; padding: 18px 20px; border: 0; background: transparent; text-align: left; cursor: pointer; }
+.session-day { color: var(--green); font-size: var(--fs-1); font-weight: 500; letter-spacing: .04em; }
+.session-open b, .session-open small { display: block; }
+.session-open b { font-size: var(--fs-4); }
+.session-open small { margin-top: 5px; color: var(--muted); font-size: var(--fs-2); }
+.session-open i { color: var(--purple-strong); font-size: var(--fs-2); font-style: normal; font-weight: 500; }
+.session-expanded { padding: 0 20px 20px 154px; }
+.session-expanded dl { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 0 0 18px; }
+.session-expanded dl div { padding: 13px; background: #f5f5f5; }
+.session-expanded dt { color: var(--purple-strong); font-size: var(--fs-1); font-weight: 500; letter-spacing: .1em; }
+.session-expanded dd { margin: 5px 0 0; color: #494b5a; font-size: var(--fs-2); line-height: 1.45; }
+.detail-copy, .session-card { padding: 34px; border: 1px solid var(--line); background: #fff; }
+.detail-copy > p:not(.section-kicker), .session-card > p:not(.section-kicker) { color: #555555; font-size: var(--fs-3); line-height: 1.75; }
+.session-card { border-top: 4px solid var(--green); }
+.session-card button { width: 100%; margin-top: 18px; }
+.detail-related { margin-top: 24px; padding: 34px; border: 1px solid var(--line); background: #fff; }
+.detail-related-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 24px; }
+.related-person { display: grid; grid-template-columns: auto 1fr; gap: 12px; align-items: center; padding: 16px; border: 1px solid var(--line); background: #fff; text-align: left; cursor: pointer; }
+.related-person:hover { border-color: var(--purple); }
+.related-person .avatar { width: 46px; height: 46px; font-size: var(--fs-2); }
+.related-person b, .related-person small { display: block; }
+.related-person small { margin-top: 3px; color: var(--muted); }
+.related-person i { grid-column: 2; color: var(--purple-strong); font-size: var(--fs-1); font-style: normal; font-weight: 500; }
+
+
+footer { display: flex; justify-content: space-between; gap: 20px; padding: 24px 0 42px; border-top: 1px solid var(--line); color: var(--muted); font-size: var(--fs-2); }
+footer p { margin: 0; }
+footer div { display: flex; flex-wrap: wrap; gap: 16px; }
+footer a { color: var(--purple-strong); font-weight: 500; }
+
+.drawer-backdrop { position: fixed; inset: 0; z-index: 60; background: rgba(0,0,0,.35); backdrop-filter: blur(2px); }
+.profile-drawer, .saved-panel { position: fixed; inset: 0 0 0 auto; z-index: 70; width: min(520px, 100%); padding: 32px; overflow-y: auto; background: #fff; box-shadow: var(--shadow); transform: translateX(105%); transition: transform .25s ease; }
+.profile-drawer.open, .saved-panel.open { transform: translateX(0); }
+.close-button { width: 38px; height: 38px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 0; background: #fff; font-size: var(--fs-5); cursor: pointer; }
+.profile-drawer > .close-button { margin-left: auto; }
+.drawer-profile-head { display: flex; gap: 16px; align-items: center; margin-top: 24px; }
+.drawer-profile-head .avatar { width: 72px; height: 72px; font-size: var(--fs-5); }
+.drawer-profile-head h2 { margin: 0; font-size: var(--fs-6); letter-spacing: -.035em; }
+.drawer-section { padding: 22px 0; border-top: 1px solid var(--line); }
+.drawer-section:first-of-type { margin-top: 24px; }
+.drawer-section > span { color: var(--purple-strong); font-size: var(--fs-1); font-weight: 500; letter-spacing: .11em; }
+.drawer-section h3 { margin: 7px 0 12px; font-size: var(--fs-4); }
+.drawer-section p, .drawer-section li { color: #555555; font-size: var(--fs-2); line-height: 1.6; }
+.drawer-section ul { padding-left: 18px; }
+.drawer-network { display: grid; grid-template-columns: 1fr auto 1fr; gap: 8px; align-items: center; margin-top: 14px; }
+.network-node { padding: 12px 8px; border: 1px solid var(--line); background: #fafafa; text-align: center; font-size: var(--fs-1); font-weight: 500; }
+.drawer-actions { display: grid; grid-template-columns: 1fr; gap: 10px; padding-bottom: 28px; }
+.drawer-actions a, .drawer-actions button { width: 100%; min-height: 52px; display: grid; place-items: center; justify-content: center; text-align: center; text-decoration: none; }
+
+.saved-panel { z-index: 80; background: #ffffff; }
+.panel-heading { display: flex; justify-content: space-between; align-items: start; }
+.panel-heading h2 { margin: 6px 0 0; font-size: var(--fs-6); letter-spacing: -.035em; }
+.panel-intro { color: var(--muted); font-size: var(--fs-2); line-height: 1.55; }
+.saved-item { padding: 18px; margin-top: 12px; border: 1px solid var(--line); background: #fff; }
+.saved-item-head { display: flex; justify-content: space-between; gap: 12px; }
+.saved-item h3 { margin: 0; font-size: var(--fs-4); }
+.saved-item button { border: 0; color: #000; text-decoration: underline; background: transparent; cursor: pointer; }
+.saved-meta { display: grid; gap: 7px; margin-top: 12px; color: var(--muted); font-size: var(--fs-2); }
+.saved-meta b { color: var(--ink); }
+.saved-note { padding: 10px; margin-top: 10px; background: #f5f5f5; color: #454653; font-size: var(--fs-2); line-height: 1.5; }
+.saved-empty { padding: 32px 20px; margin-top: 24px; border: 1px dashed #bdbeca; text-align: center; color: var(--muted); }
+
+.save-dialog { width: min(640px, calc(100% - 28px)); max-height: calc(100vh - 28px); padding: 0; border: 0; color: var(--ink); box-shadow: var(--shadow); }
+.save-dialog::backdrop { background: rgba(0,0,0,.55); backdrop-filter: blur(3px); }
+.save-dialog form { position: relative; padding: 34px; }
+.save-dialog .close-button { position: absolute; top: 24px; right: 24px; }
+.save-dialog h2 { margin: 8px 0 6px; font-size: var(--fs-6); }
+.save-dialog > form > p { margin: 0; color: var(--muted); }
+.save-dialog fieldset { padding: 0; margin: 24px 0 0; border: 0; }
+.save-dialog legend, .note-field { display: block; margin-bottom: 10px; font-size: var(--fs-2); font-weight: 500; }
+.choice-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.choice-option input { position: absolute; opacity: 0; pointer-events: none; }
+.choice-option span { min-height: 44px; display: flex; align-items: center; padding: 10px 12px; border: 1px solid var(--line); color: #4d4f5b; font-size: var(--fs-2); cursor: pointer; }
+.choice-option input:checked + span { color: var(--purple-strong); border-color: var(--purple); background: var(--purple-soft); }
+.save-dialog select, .save-dialog textarea { width: 100%; border: 1px solid var(--line); background: #fff; }
+.save-dialog select { min-height: 46px; padding: 0 12px; }
+.bulk-save-dialog { width: min(620px, calc(100% - 28px)); }
+.bulk-selected-list { max-height: 320px; overflow: auto; display: grid; gap: 8px; padding: 0; margin: 22px 0 0; list-style: none; }
+.bulk-selected-list li { display: flex; justify-content: space-between; gap: 18px; padding: 12px 14px; border: 1px solid var(--line); background: #fafafa; }
+.bulk-selected-list b { font-size: var(--fs-2); }
+.bulk-selected-list small { color: var(--muted); font-size: var(--fs-2); text-align: right; }
+.bulk-save-dialog:has(.bulk-people) { width: min(760px, calc(100% - 28px)); }
+.bulk-people { max-height: 52vh; }
+.bulk-people .bulk-person { display: block; padding: 0; background: #fff; }
+.bp-row { display: grid; grid-template-columns: minmax(120px, 200px) minmax(0, 1fr) 40px; gap: 10px; align-items: center; padding: 10px 10px 10px 14px; }
+.bp-name { display: grid; gap: 2px; min-width: 0; }
+.bp-name b { font-size: var(--fs-3); }
+.bp-name small { text-align: left !important; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bp-note { width: 100%; min-height: 40px; padding: 0 12px; border: 1px solid var(--line); background: #fff; font: inherit; font-size: var(--fs-3); }
+.bp-note:focus { border-color: #000; outline: none; }
+.bp-more { position: relative; display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 1px solid var(--line); background: #fff; color: #000; cursor: pointer; }
+.bp-more svg { width: 18px; height: 18px; transition: transform .15s; }
+.bp-more:hover { border-color: #000; }
+.bp-more[aria-expanded="true"] { border-color: #000; }
+.bp-more[aria-expanded="true"] svg { transform: rotate(180deg); }
+.bp-detail { padding: 4px 14px 16px; border-top: 1px solid var(--line); }
+.bp-detail fieldset { margin-top: 14px !important; }
+.bp-detail .other-reason-field textarea { display: block; width: 100%; margin-top: 8px; padding: 10px; }
+@media (max-width: 640px) { .bp-row { grid-template-columns: minmax(0, 1fr) 40px; } .bp-note { grid-column: 1 / -1; grid-row: 2; } }
+.note-field { margin-top: 22px; }
+.note-field textarea { display: block; margin-top: 10px; padding: 12px; resize: vertical; }
+.other-reason-field { display: block; margin-top: 12px; font-weight: 500; }
+.other-reason-field[hidden] { display: none; }
+.other-reason-field textarea { display: block; margin-top: 10px; padding: 12px; resize: vertical; }
+#otherReason::placeholder, #privateNote::placeholder { color: rgba(0,0,0, .42); font-weight: 400; opacity: 1; }
+#saveDialog form, #saveDialog form * { font-size: var(--fs-3); }
+.dialog-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 24px; }
+
+.interest-dialog { width: min(650px, calc(100% - 28px)); max-height: calc(100vh - 40px); overflow-y: auto; }
+.interest-dialog form { padding: 30px; }
+.interest-dialog h2 { margin: 0 58px 20px 0; font-size: var(--fs-6); line-height: 1.15; letter-spacing: -.04em; }
+.interest-search { position: relative; margin: 0 0 14px; }
+.interest-search span { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--muted); font-size: var(--fs-4); pointer-events: none; }
+.interest-search input { width: 100%; min-height: 48px; padding: 0 14px 0 40px; border: 1px solid var(--line); border-radius: 0; color: var(--ink); background: #fff; font-size: 15px; }
+.interest-search input:focus { outline: 2px solid var(--accent); outline-offset: 1px; border-color: var(--accent); }
+.interest-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin: 0; padding: 0; border: 0; }
+.interest-grid label { display: flex; align-items: center; gap: 10px; min-height: 54px; padding: 12px; border: 1px solid var(--line); border-radius: 0; background: #fff; cursor: pointer; }
+.interest-grid label:hover { border-color: #9b9c96; }
+.interest-grid label.is-selected { border-color: var(--accent); background: var(--accent-soft); }
+.interest-grid input { flex: 0 0 auto; width: 18px; height: 18px; accent-color: var(--accent); }
+.interest-grid label > span { display: grid; gap: 2px; min-width: 0; font-size: var(--fs-2); font-weight: 500; }
+.interest-primary { display: inline; color: var(--accent); font-weight: 500; }
+.interest-via { max-width: 240px; overflow: hidden; color: var(--muted); font-size: var(--fs-2); font-weight: 400; text-overflow: ellipsis; white-space: nowrap; }
+.interest-add { min-height: 54px; padding: 12px; border: 1px dashed #9b9c96; border-radius: 0; color: var(--accent); background: transparent; font-size: var(--fs-2); font-weight: 500; text-align: left; cursor: pointer; }
+.interest-add:hover { border-color: var(--accent); background: var(--accent-soft); }
+.interest-note { margin: 14px 0 0; color: var(--muted); font-size: var(--fs-2); line-height: 1.45; }
+.interest-dialog .dialog-actions { margin-top: 26px; padding-top: 20px; border-top: 1px solid var(--line); }
+
+.compare-bar { position: fixed; left: calc(274px + 50%); bottom: 22px; z-index: 50; transform: translateX(-50%); min-width: 520px; display: flex; align-items: center; gap: 14px; padding: 12px 14px; color: #fff; background: var(--navy); box-shadow: var(--shadow); }
+.compare-bar p { margin: 0 auto 0 0; font-size: var(--fs-2); }
+.compare-bar > button:not(.primary-button) { border: 0; color: #cccccc; background: transparent; cursor: pointer; }
+.compare-bar .primary-button { border-color: #fff; }
+.toast { position: fixed; right: 24px; bottom: 24px; z-index: 110; max-width: 360px; padding: 14px 18px; color: #fff; background: var(--navy); box-shadow: var(--shadow); opacity: 0; pointer-events: none; transform: translateY(12px); transition: .2s ease; font-size: var(--fs-2); }
+.toast.show { opacity: 1; transform: translateY(0); }
+
+@media (max-width: 1050px) {
+  .sidebar { position: static; width: 100%; min-height: auto; padding-bottom: 10px; }
+  .brand-block { border-bottom: 0; }
+  .primary-nav, .secondary-nav { display: flex; overflow-x: auto; padding: 6px 0; }
+  .primary-nav a, .secondary-nav a, .nav-item { flex: 0 0 auto; width: auto; min-height: 40px; border-left: 0; border-bottom: 3px solid transparent; }
+  .nav-item.active { border-bottom-color: var(--purple); }
+  .nav-separator, .sidebar-note { display: none; }
+  .main-content { margin-left: 0; }
+  .compare-bar { left: 50%; }
+  .recommended-content-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 760px) {
+  .topbar { padding: 0 18px; }
+  .topbar p { display: none; }
+  .topbar-actions { margin-left: auto; }
+  .hero, .directory, .recommendation-hero, .recommendation-controls, .recommendation-section, .recommendation-catalog-page, footer { width: min(100% - 28px, 1180px); }
+  .hero { padding-top: 24px; }
+  .hero-grid { grid-template-columns: 1fr; gap: 24px; }
+  .recommendation-hero-grid { grid-template-columns: 1fr; gap: 26px; }
+  .interest-bar { justify-self: start; }
+  .recommendation-hero-grid > *, .recommendation-section-head > * { min-width: 0; }
+  .recommendation-lenses, .recommended-people-grid, .recommended-content-grid, .recommendation-filter-bar, .material-grid, .detail-body-grid, .detail-related-grid { grid-template-columns: 1fr; }
+  .recommendation-section-head { align-items: start; flex-direction: column; }
+  .catalog-header { grid-template-columns: 1fr; gap: 24px; }
+  .catalog-filter-bar { padding: 18px; }
+  .content-recommendation-card .recommendation-actions { grid-template-columns: 1fr; }
+  .content-detail-page { width: min(100% - 28px, 1180px); }
+  .detail-hero, .research-materials, .detail-copy, .session-summary, .detail-sessions, .detail-related { padding: 24px 18px; }
+  .session-open { grid-template-columns: 1fr; }
+  .session-open i { margin-top: 6px; }
+  .session-expanded { padding: 0 16px 18px; }
+  .session-expanded dl { grid-template-columns: 1fr; }
+  h1 { font-size: var(--fs-8); overflow-wrap: anywhere; }
+  .directory { padding: 22px 16px; }
+  .directory-header, .results-toolbar, footer { align-items: start; flex-direction: column; }
+  .search-panel { flex-direction: column; }
+  .filter-section { grid-template-columns: 1fr; gap: 8px; }
+  .directory-results { grid-template-columns: 1fr; }
+  .alphabet-rail { top: 8px; z-index: 25; grid-template-columns: repeat(13, 1fr); order: -1; padding: 4px; }
+  .alphabet-rail button { height: 28px; }
+  .people-grid-group, .affiliation-grid-group { grid-template-columns: 1fr; }
+  .choice-grid { grid-template-columns: 1fr 1fr; }
+  .interest-grid { grid-template-columns: 1fr 1fr; gap: 8px !important; }
+  .interest-grid label { min-height: 44px; padding: 8px 10px; gap: 8px; }
+  .interest-grid input { width: 16px; height: 16px; }
+  .compare-bar { width: calc(100% - 24px); min-width: 0; bottom: 12px; }
+  .compare-bar .primary-button { padding-inline: 10px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; }
+}
+
+
+/* ---- Config layer (black & white, mono labels) ---- */
+body.chi-shell-body h1, body.chi-shell-body h2 { font-weight: 400 !important; }
+body.chi-shell-body h3, body.chi-shell-body h4 { font-weight: 500 !important; }
+.eyebrow, .section-kicker, .dialog-kicker, .panel-heading span, .filter-label, .tag, .content-type, .content-lens,
+.recommendation-filter-bar label, .recommendation-reason > span, .detail-reason span, .material-card span,
+.session-day, .session-expanded dt, .drawer-section > span, .recommendation-lens span, .alphabet-rail button {
+  font-family: var(--mono) !important; font-weight: 400 !important; letter-spacing: .04em !important;
+}
+.person-card-tag, .tag.role { color: #000; background: #f2f2f2; font-weight: 400; }
+.filter-chip { color: #333; border-color: #e5e5e5; font-weight: 400; }
+.filter-chip.active { color: #fff; background: #000; border-color: #000; }
+.content-type { background: #000; color: #fff; }
+.content-type.session { background: #4d4d4d; color: #fff; }
+.content-type.talk { background: transparent; color: #000; box-shadow: inset 0 0 0 1px #000; }
+.search-box { border-width: 1px; }
+.search-suggestions, .interest-bar, .select-person, .select-content, .close-button { box-shadow: none; }
+
+/* ---- Unified cards (same as Awards): +/› actions, tooltips, hover highlight ---- */
+.person-card, .content-recommendation-card { transition: background-color .18s ease, border-color .18s ease, box-shadow .18s ease; }
+.person-card { padding: 16px 56px 16px 16px; min-height: 150px; }
+.person-card:hover, .person-card:focus-within,
+.recommendation-person-card:hover, .recommendation-person-card:focus-within,
+.content-recommendation-card:hover, .content-recommendation-card:focus-within { transform: none; border-color: #9a9a9a; background: #f2f2f2; box-shadow: 0 8px 20px rgba(0,0,0,.08); }
+.person-card.selected, .content-recommendation-card.selected { border: 1px solid #000; padding: 16px 56px 16px 16px; }
+.recommendation-person-card.selected { padding: 16px 48px 40px 16px; }
+.person-card.selected .select-person, .content-recommendation-card.selected .select-content { color: #fff; border-color: #000; background: #000; }
+.select-person:hover, .select-content:hover { border-color: #000; }
+.person-card .person-head { padding-right: 0; }
+.person-card .person-touchpoint-line { margin-top: 12px; padding-right: 8px; white-space: normal; overflow: visible; }
+.person-card .person-touchpoint-line span:last-child { white-space: normal; overflow: visible; }
+.person-card .person-actions { position: absolute; right: 14px; bottom: 12px; display: block; margin: 0; padding: 0; }
+.go-arrow { display: inline-grid; place-items: center; width: 28px; min-width: 28px; height: 44px; min-height: 44px; padding: 0; border: 0; color: #000 !important; background: transparent !important; font-size: var(--fs-6); font-weight: 400; line-height: 1; cursor: pointer; transition: transform .15s; }
+.go-arrow:hover { transform: translateX(3px); }
+.select-person, .select-content, .go-arrow { position: absolute; }
+.person-actions .go-arrow, .recommendation-actions .go-arrow { position: relative; }
+[data-tip]::after { content: attr(data-tip); position: absolute; bottom: calc(100% + 6px); right: 0; padding: 5px 8px; background: #000; color: #fff; font: 400 var(--fs-1)/1.2 var(--mono); letter-spacing: .02em; white-space: nowrap; pointer-events: none; opacity: 0; transform: translateY(2px); transition: opacity .12s, transform .12s; z-index: 5; }
+[data-tip]:hover::after, [data-tip]:focus-visible::after { opacity: 1; transform: none; }
+.recommendation-filter-bar select, .recommendation-filter-bar input { font-family: var(--sans) !important; letter-spacing: 0 !important; text-transform: none !important; }
+.person-card { padding-bottom: 40px; }
+
+/* Interests dialog: one even 12px rhythm between every block */
+.interest-dialog form { display: flex; flex-direction: column; gap: 12px; padding: 32px; }
+.interest-dialog h2 { margin: 0 52px 0 0; font-size: var(--fs-6); line-height: 40px; }
+.interest-dialog .close-button { top: 32px; right: 32px; width: 40px; height: 40px; border-color: #e5e5e5; font-size: var(--fs-5); }
+.interest-dialog .close-button:hover { border-color: #000; }
+.interest-dialog .interest-search { margin: 0; }
+.interest-dialog .interest-search input:focus { outline: none; border-color: #000; box-shadow: none; }
+.interest-dialog .interest-grid { gap: 12px; margin: 0; }
+.interest-dialog .interest-note { margin: 0; }
+.interest-dialog .dialog-actions { margin-top: 0; padding-top: 12px; }
+
+/* Shared type scale (see site.css): section 28/400, card title 18/500, meta 13, label 11 mono */
+.recommendation-section-head .t-section { margin: 0; }
+.recommendation-section-head > a { color: #000; font-size: var(--fs-2); font-weight: 500; }
+.person-name, .person-card .person-name, .recommendation-person-card .person-name, .content-recommendation-card h3 { font-size: var(--fs-4) !important; line-height: 1.25; font-weight: 500 !important; letter-spacing: -.02em; }
+.affiliation, .person-touchpoint-line, .content-recommendation-card p, .content-meta { font-size: var(--fs-2) !important; line-height: 1.45; }
+.affiliation { color: #6b6b6b; }
+.person-touchpoint-line { color: #6b6b6b; }
+.detail-section-heading h2, .detail-body-grid h2, .detail-related h2 { font: 400 var(--fs-6)/1.15 var(--serif) !important; letter-spacing: -.03em !important; }
+.eyebrow, .section-kicker, .dialog-kicker, .panel-heading span { color: #6b6b6b !important; font-size: var(--fs-1) !important; letter-spacing: .06em !important; }
+.content-authors { color: #000; font-size: var(--fs-2) !important; font-weight: 500; line-height: 1.45; }
+/* Section titles: same as Awards ("Award Papers"), self-contained so no cached or older rule can turn them mono */
+body.chi-shell-body .recommendation-section-head h2.t-section { margin: 0; color: #000; font: 400 var(--fs-6)/1.15 'Geist', system-ui, sans-serif !important; letter-spacing: -.03em !important; text-transform: none !important; }
+/* No page footer (the sidebar already links every page); keep room at the bottom for Ask CHI */
+main { padding-bottom: 96px; }
+
+.session-expanded .secondary-button { display: inline-flex; align-items: center; min-height: 42px; padding: 0 16px; vertical-align: top; text-decoration: none; }
+.saved-action { color: #000 !important; border-color: #000 !important; background: #fff !important; }
+.detail-session-card { display: grid; grid-template-columns: 118px 1fr; gap: 16px; align-items: center; padding: 18px 20px; color: inherit; text-decoration: none; }
+.detail-session-card:hover { border-color: #9a9a9a; background: #fff; }
+.detail-session-card b, .detail-session-card small { display: block; }
+.detail-session-card b { font-size: var(--fs-4); }
+.detail-session-card small { margin-top: 5px; color: var(--muted); font-size: var(--fs-2); }
+.detail-session-card .room-link { color: #000; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+/* Detail page: flat outlines only, no grey fills or thick side bars */
+.detail-hero-row { display: grid; grid-template-columns: minmax(0, 760px) auto; gap: 24px; align-items: end; justify-content: space-between; margin-top: 24px; }
+.detail-hero-row .detail-reason { margin: 0; padding: 0; border: 0; background: none; }
+.detail-hero-row .detail-reason span { color: #6b6b6b; }
+.detail-hero-row .detail-primary-actions { margin: 0; flex-wrap: nowrap; }
+.detail-body-grid { grid-template-columns: 1fr !important; }
+.research-materials { background: #fff !important; }
+.material-icon { color: #000 !important; background: #fff !important; border: 1px solid #000; }
+.material-card.unavailable-card { color: #6b6b6b; background: #fff !important; }
+.material-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 18px; }
+.material-row button { width: 100%; min-width: 0; min-height: 48px; padding: 0 8px !important; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.material-row button:disabled { background: #fff !important; border: 1px solid #e5e5e5 !important; color: #6b6b6b !important; cursor: not-allowed; }
+/* icon top lines up with the small label next to it */
+.material-card > div:nth-child(2) > span { display: block; line-height: 14px; }
+.material-card h3 { margin-top: 8px; }
+.material-card.unavailable-card .material-icon { color: #6b6b6b !important; border-color: #e5e5e5; }
+.material-card button:disabled { background: #fff !important; border-color: #e5e5e5 !important; color: #6b6b6b !important; }
+.detail-session-card.open { border-color: #000; box-shadow: none !important; }
+.session-expanded dl div { padding: 0; background: none; }
+.session-open i.chev { position: relative; display: grid; place-items: center; width: 32px; height: 32px; color: #000; }
+.session-open i.chev svg { width: 20px; height: 20px; transition: transform .15s; }
+.session-open[aria-expanded="true"] i.chev svg { transform: rotate(180deg); }
+@media (max-width: 900px) { .detail-hero-row { grid-template-columns: 1fr; align-items: start; } .detail-hero-row .detail-primary-actions { flex-wrap: wrap; } }
+
+/* ================= Phones ================= */
+@media (max-width: 760px) {
+  .hero, .directory, .recommendation-hero, .recommendation-controls, .recommendation-section, .recommendation-catalog-page, .content-detail-page, footer { width: calc(100% - 32px) !important; }
+  .hero { padding-top: 20px; }
+  .hero-grid, .recommendation-hero-grid { display: flex !important; align-items: center; justify-content: space-between; gap: 12px; }
+  .page-hero-title, .hero h1, .recommendation-hero h1 { font-size: var(--fs-8) !important; overflow-wrap: normal !important; word-break: normal !important; hyphens: none; }
+  /* a long title (e.g. "Recommendations") keeps whole words and pushes the Interests button to its own line */
+  .hero-grid, .recommendation-hero-grid { flex-wrap: wrap; row-gap: 14px !important; }
+  .interest-bar { min-width: 0; min-height: 40px; padding: 0 12px; }
+  /* Directory: no box around the whole thing, filters scroll sideways in one line */
+  .directory { padding: 0 !important; border: 0 !important; }
+  .directory-tabs { margin-bottom: 12px; }
+  .search-panel { flex-direction: row !important; gap: 8px; }
+  .search-panel .secondary-button { flex: none; min-height: 48px; padding: 0 12px; font-size: var(--fs-2); }
+  .search-box { min-height: 48px; padding: 0 12px; }
+  .filter-section { gap: 6px !important; margin-top: 12px; }
+  #topicFilters, #relationFilters { display: flex !important; flex-wrap: nowrap; overflow-x: auto; gap: 6px; margin: 0 -16px; padding: 0 16px 4px; scrollbar-width: none; }
+  #topicFilters::-webkit-scrollbar, #relationFilters::-webkit-scrollbar { display: none; }
+  #topicFilters .filter-chip, #relationFilters .filter-chip { flex: none; width: auto !important; min-height: 36px; padding: 0 12px !important; white-space: nowrap; font-size: var(--fs-2); }
+  .alphabet-rail { top: 66px !important; }
+  .person-card { min-height: 0 !important; padding: 14px 52px 14px 14px !important; }
+  .compare-bar { bottom: calc(76px + env(safe-area-inset-bottom)) !important; }
+  /* Discover */
+  .recommendation-controls { padding: 0 !important; border: 0 !important; }
+  /* one row: three selects, plus a small clear button only while a filter is set */
+  .recommendation-filter-bar, .catalog-filter-bar { grid-template-columns: minmax(0,1.1fr) minmax(0,1fr) minmax(0,1fr) 40px !important; gap: 6px !important; padding: 0 !important; border: 0 !important; }
+  .recommendation-filter-bar.is-idle { grid-template-columns: minmax(0,1.1fr) minmax(0,1fr) minmax(0,1fr) !important; }
+  .recommendation-filter-bar.is-idle > button { display: none !important; }
+  .recommendation-filter-bar label::after { right: 9px; bottom: 16px; width: 6px; height: 6px; }
+  .recommendation-filter-bar select { min-height: 40px; padding: 0 20px 0 9px; text-overflow: ellipsis; white-space: nowrap; }
+  .recommendation-filter-bar > button { grid-column: auto !important; width: 40px; min-width: 0 !important; min-height: 40px; padding: 0 !important; font-size: 0 !important; position: relative; }
+  .recommendation-filter-bar > button::before, .recommendation-filter-bar > button::after { content: ""; position: absolute; left: 50%; top: 50%; width: 14px; height: 1.5px; background: currentColor; transform: translate(-50%,-50%) rotate(45deg); }
+  .recommendation-filter-bar > button::after { transform: translate(-50%,-50%) rotate(-45deg); }
+  .catalog-filter-bar { margin-top: 20px !important; }
+  .recommendation-section { padding-top: 36px !important; }
+  .recommendation-section + .recommendation-section { padding-top: 48px !important; }
+  .recommendation-section-head { flex-direction: row !important; align-items: baseline !important; justify-content: space-between; }
+  .recommendation-section-head h2 { font-size: var(--fs-6) !important; }
+  .content-recommendation-card, .recommendation-person-card { min-height: 0 !important; }
+  .interest-rows { gap: 22px; }
+  /* Detail */
+  .detail-hero, .research-materials, .detail-copy, .detail-sessions, .detail-related { padding: 20px 16px !important; }
+  .detail-hero h1 { font-size: var(--fs-7) !important; }
+  .detail-hero-row .detail-primary-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .detail-hero-row .detail-primary-actions > * { min-height: 44px; }
+  .detail-session-card { grid-template-columns: 1fr !important; gap: 6px; padding: 14px 16px !important; }
+  .material-card { min-height: 0 !important; padding: 18px !important; }
+  .profile-drawer, .saved-panel { width: 100% !important; z-index: 300 !important; padding: 20px 16px 32px !important; }
+  .drawer-backdrop { z-index: 299 !important; }
+  .content-detail-page .detail-hero h1 { font-size: var(--fs-7) !important; line-height: 1.1 !important; }
+  .save-dialog h2, .bulk-save-dialog h2 { font-size: var(--fs-6) !important; padding-right: 48px; }
+  dialog { z-index: 310; }
+  .save-dialog, .bulk-save-dialog { width: calc(100% - 20px) !important; max-height: calc(100dvh - 20px); overflow-y: auto; padding: 20px 16px !important; }
+}
+</style>
+  </head>
+  <body data-page="people">
+    <script src="../shared/shell.js"></script>
+    <div class="app-shell">
+
+      <main class="main-content" id="main" tabindex="-1">
+        <header class="topbar">
+          <p>Conference time zone · Pittsburgh (UTC −04:00)</p>
+          <div class="topbar-actions">
+            <button id="showSavedTop" class="text-button" type="button">Saved people <span id="savedCountTop">0</span></button>
+          </div>
+        </header>
+
+        <div id="peopleView">
+        <section class="hero">
+          <button id="backToDiscoverFromPeople" class="detail-back people-context-back" type="button" hidden>← Back to Recommendations</button>
+          <div class="hero-grid">
+            <div>
+              <h1 id="page-title" class="page-hero-title">People</h1>
+            </div>
+            <button id="editInterests" class="interest-bar" type="button" aria-haspopup="dialog" aria-label="Edit interests, 4 selected">
+              <span aria-hidden="true">◎</span><strong>Interests</strong><em id="peopleInterestCount">4</em>
+            </button>
+          </div>
+        </section>
+
+        <section class="directory" aria-labelledby="directory-title">
+          <div class="directory-tabs" role="tablist" aria-label="Directory type">
+            <button id="peopleTab" class="directory-tab active" role="tab" aria-selected="true" type="button">People</button>
+            <button id="affiliationsTab" class="directory-tab" role="tab" aria-selected="false" type="button">Affiliations</button>
+          </div>
+
+          <h2 id="directory-title" class="sr-only">People</h2>
+
+          <div id="peopleSearchPanel" class="search-panel">
+            <div class="search-autocomplete">
+              <label class="search-box" for="searchInput">
+                <span aria-hidden="true">⌕</span>
+                <input id="searchInput" type="search" placeholder="Search a person, institution, topic or method" autocomplete="off" role="combobox" aria-autocomplete="list" aria-controls="peopleSuggestions" aria-expanded="false" />
+              </label>
+              <div id="peopleSuggestions" class="search-suggestions" role="listbox" aria-label="People search suggestions" hidden></div>
+            </div>
+            <button id="clearFilters" class="secondary-button" type="button">Clear filters</button>
+          </div>
+
+          <div id="affiliationSearchPanel" class="search-panel" hidden>
+            <div class="search-autocomplete">
+              <label class="search-box" for="affiliationSearchInput">
+                <span aria-hidden="true">⌕</span>
+                <input id="affiliationSearchInput" type="search" placeholder="Search an institution or research community" autocomplete="off" role="combobox" aria-autocomplete="list" aria-controls="affiliationSuggestions" aria-expanded="false" />
+              </label>
+              <div id="affiliationSuggestions" class="search-suggestions" role="listbox" aria-label="Affiliation search suggestions" hidden></div>
+            </div>
+            <button id="clearAffiliationSearch" class="secondary-button" type="button">Clear search</button>
+          </div>
+
+          <div class="filter-section">
+            <span class="filter-label">Explore across</span>
+            <div id="topicFilters" class="filter-row" aria-label="Topic filters"></div>
+          </div>
+          <div class="filter-section compact">
+            <span class="filter-label">Relationship</span>
+            <div id="relationFilters" class="filter-row" aria-label="Relationship filters"></div>
+          </div>
+
+          <div class="results-toolbar">
+            <p id="resultSummary" aria-live="polite"></p>
+          </div>
+
+          <div id="affiliationResultsToolbar" class="results-toolbar affiliation-results-toolbar" hidden>
+            <p id="affiliationSummary" aria-live="polite"></p>
+          </div>
+
+          <div class="directory-results">
+            <div class="directory-groups">
+              <div id="peopleGrid" class="people-grid" aria-live="polite"></div>
+              <div id="affiliationGrid" class="affiliation-grid" aria-live="polite" hidden></div>
+              <div id="affiliationEmptyState" class="empty-state" hidden>
+                <h3>No matching affiliations</h3>
+                <p>Try another institution or research topic.</p>
+              </div>
+              <div id="emptyState" class="empty-state" hidden>
+                <h3>No matching people</h3>
+                <p>Try another name, institution, topic or method.</p>
+              </div>
+            </div>
+            <nav id="alphabetRail" class="alphabet-rail" aria-label="A to Z directory index"></nav>
+          </div>
+        </section>
+
+        </div>
+
+        <div id="recommendationsView" hidden>
+          <section class="recommendation-hero" aria-labelledby="recommendations-title">
+            <div class="recommendation-hero-grid">
+              <div>
+                <h1 id="recommendations-title" class="page-hero-title">Recommendations</h1>
+              </div>
+              <button id="editRecommendationInterests" class="interest-bar" type="button" aria-haspopup="dialog" aria-label="Edit interests, 4 selected">
+                <span aria-hidden="true">◎</span><strong>Interests</strong><em id="recommendationInterestCount">4</em>
+              </button>
+            </div>
+          </section>
+
+          <section class="recommendation-controls" aria-label="Recommendation filters">
+            <div class="recommendation-filter-bar" aria-label="Recommendation filters">
+              <label><span class="sr-only">Research topic</span><select id="recommendationTopic"><option>All topics</option><option>Human-AI Interaction</option><option>Accessibility</option><option>Critical Design</option><option>Learning Technologies</option><option>Social Computing</option></select></label>
+              <label><span class="sr-only">Content type</span><select id="recommendationType"><option>All types</option><option>Paper</option><option>Session</option><option>Talk</option></select></label>
+              <label><span class="sr-only">Date</span><select id="recommendationDate"><option>All dates</option><option>Mon 10 May</option><option>Tue 11 May</option><option>Wed 12 May</option></select></label>
+              <button id="clearRecommendationFilters" class="secondary-button" type="button">Clear filters</button>
+            </div>
+          </section>
+
+          <section class="recommendation-section recommendation-content-section" aria-labelledby="papers-sessions-title">
+            <div class="recommendation-section-head">
+              <div><h2 id="papers-sessions-title" class="t-section">Papers, talks &amp; sessions</h2></div>
+              <button id="moreRecommendationContent" class="section-more" type="button" aria-label="View more papers, talks and sessions">More <span aria-hidden="true">→</span></button>
+            </div>
+            <div id="recommendedContentGrid" class="recommended-content-grid"></div>
+          </section>
+
+          <section class="recommendation-section" aria-labelledby="people-to-meet-title">
+            <div class="recommendation-section-head">
+              <div><h2 id="people-to-meet-title" class="t-section">Related people</h2></div>
+              <button id="moreRecommendationPeople" class="section-more" type="button">More <span aria-hidden="true">→</span></button>
+            </div>
+            <div id="recommendedPeopleGrid" class="recommended-people-grid"></div>
+          </section>
+
+        </div>
+
+        <div id="recommendationCatalogView" hidden>
+          <section class="recommendation-catalog-page" aria-labelledby="recommendation-catalog-title">
+            <button id="backToRecommendationHome" class="detail-back catalog-back" type="button">← Back to Recommendations</button>
+            <header class="catalog-header">
+              <h1 id="recommendation-catalog-title" class="page-hero-title">Papers, talks &amp; sessions</h1>
+              <button id="editCatalogInterests" class="interest-bar" type="button" aria-haspopup="dialog" aria-label="Edit interests, 4 selected">
+                <span aria-hidden="true">◎</span><strong>Interests</strong><em id="catalogInterestCount">4</em>
+              </button>
+            </header>
+            <p id="recommendationCatalogCount" class="sr-only" aria-live="polite"></p>
+            <div class="recommendation-filter-bar catalog-filter-bar" aria-label="All content filters">
+              <label><span class="sr-only">Research topic</span><select id="catalogTopic"><option>All topics</option><option>Human-AI Interaction</option><option>Accessibility</option><option>Critical Design</option><option>Learning Technologies</option><option>Social Computing</option></select></label>
+              <label><span class="sr-only">Content type</span><select id="catalogType"><option>All types</option><option>Paper</option><option>Session</option><option>Talk</option></select></label>
+              <label><span class="sr-only">Date</span><select id="catalogDate"><option>All dates</option><option>Mon 10 May</option><option>Tue 11 May</option><option>Wed 12 May</option></select></label>
+              <button id="clearCatalogFilters" class="secondary-button" type="button">Clear filters</button>
+            </div>
+            <div id="recommendationCatalogGrid" class="recommended-content-grid catalog-content-grid"></div>
+          </section>
+        </div>
+
+        <div id="recommendationPeopleCatalogView" hidden>
+          <section class="recommendation-catalog-page" aria-labelledby="recommendation-people-catalog-title">
+            <button id="backToRecommendationPeopleHome" class="detail-back catalog-back" type="button">← Back to Recommendations</button>
+            <header class="catalog-header">
+              <h1 id="recommendation-people-catalog-title" class="page-hero-title">Related people</h1>
+            </header>
+            <div id="recommendationPeopleCatalogGrid" class="recommended-people-grid catalog-people-grid"></div>
+          </section>
+        </div>
+
+        <div id="contentDetailView" hidden>
+          <section id="contentDetail" class="content-detail-page" aria-live="polite"></section>
+        </div>
+      </main>
+    </div>
+
+    <div id="drawerBackdrop" class="drawer-backdrop" hidden></div>
+    <aside id="profileDrawer" class="profile-drawer" aria-labelledby="drawerName" aria-hidden="true" inert>
+      <button id="closeDrawer" class="close-button" type="button" aria-label="Close details">×</button>
+      <div id="drawerContent"></div>
+    </aside>
+
+    <aside id="savedPanel" class="saved-panel" aria-labelledby="savedPanelTitle" aria-hidden="true" inert>
+      <div class="panel-heading">
+        <div><span>MY PEOPLE</span><h2 id="savedPanelTitle">Saved with intention</h2></div>
+        <button id="closeSaved" class="close-button" type="button" aria-label="Close saved people">×</button>
+      </div>
+      <div id="savedList"></div>
+    </aside>
+
+    <dialog id="interestDialog" class="save-dialog interest-dialog">
+      <form id="interestForm" method="dialog">
+        <button id="closeInterestDialog" class="close-button" type="button" aria-label="Close interests dialog">×</button>
+        <h2 id="interestDialogTitle">Interests</h2>
+        <div class="interest-search">
+          <span aria-hidden="true">⌕</span>
+          <input id="interestSearchInput" type="search" maxlength="60" placeholder="Describe it loosely: robots, elderly care, kids…" aria-label="Search interests" aria-controls="interestOptionsGrid" />
+        </div>
+        <fieldset id="interestOptionsGrid" class="interest-grid">
+          <legend class="sr-only">Research interests</legend>
+        </fieldset>
+        <p id="interestSearchStatus" class="interest-note" role="status" hidden>Nothing close yet. Add it as your own, or try a broader word.</p>
+        <div class="dialog-actions">
+          <button class="primary-button" type="submit">Done</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="saveDialog" class="save-dialog">
+      <form id="saveForm" method="dialog">
+        <button id="closeSaveDialog" class="close-button" type="button" aria-label="Close save dialog">×</button>
+        <h2 id="saveDialogTitle">Save this person</h2>
+
+        <fieldset>
+          <legend>Why are you saving them?</legend>
+          <div id="intentionOptions" class="choice-grid"></div>
+          <label id="otherReasonField" class="other-reason-field" for="otherReason" hidden>Other reason
+            <textarea id="otherReason" rows="2" maxlength="240" placeholder="Write your own reason for saving this person."></textarea>
+          </label>
+        </fieldset>
+        <fieldset>
+          <legend>Where did you notice them? <small>(optional)</small></legend>
+          <select id="contextSelect">
+            <option value="">Not sure yet</option>
+            <option>Paper presentation</option>
+            <option>Poster session</option>
+            <option>Workshop</option>
+            <option>Recommendation</option>
+            <option>Shared research topic</option>
+          </select>
+        </fieldset>
+        <label class="note-field">Private note
+          <textarea id="privateNote" rows="3" placeholder="Example: Ask how their accessibility framework might change my HAI study."></textarea>
+        </label>
+        <div class="dialog-actions">
+          <button id="cancelSave" class="secondary-button" type="button">Cancel</button>
+          <button class="primary-button" type="submit">Save person</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="bulkSaveDialog" class="save-dialog bulk-save-dialog">
+      <form id="bulkSaveForm" method="dialog">
+        <button id="closeBulkSaveDialog" class="close-button" type="button" aria-label="Close confirmation dialog">×</button>
+        <h2>Confirm selected people</h2>
+        <ul id="bulkSelectedList" class="bulk-selected-list bulk-people"></ul>
+        <div class="dialog-actions">
+          <button id="cancelBulkSave" class="secondary-button" type="button">Cancel</button>
+          <button id="confirmBulkSave" class="primary-button" type="submit">Add to My People</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="bulkPlanDialog" class="save-dialog bulk-save-dialog">
+      <form id="bulkPlanForm" method="dialog">
+        <button id="closeBulkPlanDialog" class="close-button" type="button" aria-label="Close plan confirmation dialog">×</button>
+        <h2>Confirm selected content</h2>
+        <p>Add the associated sessions to My Plan? Selected papers will also appear under Saved papers in My.</p>
+        <ul id="bulkPlanList" class="bulk-selected-list" aria-live="polite"></ul>
+        <div class="dialog-actions">
+          <button id="cancelBulkPlan" class="secondary-button" type="button">Cancel</button>
+          <button id="confirmBulkPlan" class="primary-button" type="submit">Add to My Plan</button>
+        </div>
+      </form>
+    </dialog>
+
+    <div id="compareBar" class="compare-bar" hidden>
+      <p><b id="selectedCount">0</b> people selected</p>
+      <button id="clearSelection" type="button">Clear</button>
+      <button id="viewSelected" class="primary-button" type="button">Add to My People</button>
+    </div>
+    <div id="contentPlanBar" class="compare-bar" hidden>
+      <p><b id="selectedContentCount">0</b> items selected</p>
+      <button id="clearContentSelection" type="button">Clear</button>
+      <button id="addSelectedToPlan" class="primary-button" type="button">Add to My Plan</button>
+    </div>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <script>
+// Storage can be unavailable (private modes, embedded previews); the page still works without it.
+function lsGet(key) { try { return localStorage.getItem(key); } catch (e) { return null; } }
+function lsSet(key, value) { try { localStorage.setItem(key, value); } catch (e) { /* ignore */ } }
+// ---------- People and recommendations are tied to real Program papers (shared/data.js) ----------
+const STORE = window.CHIStore;
+const SESSIONS = Object.fromEntries(CHI.sessions.map(s => [s.id, s]));
+const PAPERS = Object.fromEntries(CHI.sessions.flatMap(s => s.contents.map(c => [c.id, {...c, session: s}])));
+const dayShort = d => new Date(d + "T12:00:00").toLocaleDateString("en-GB", {weekday: "short", day: "numeric", month: "short"}).replace(",", "");
+const sessionWhen = s => `${dayShort(s.date)} ${s.startTime}`;
+const programHref = id => `../program/?session=${encodeURIComponent(id)}`;
+const mapHref = room => `../map/?room=${encodeURIComponent(room)}`;
+
+const peopleBase = [
+  {
+    id: "maya-chen", author: "Maya Chen", initials: "MC", name: "Dr. Maya Chen", affiliation: "Carnegie Mellon University",
+    color: "#000000", topics: ["Human-AI Interaction", "Accessibility"], relations: ["Adjacent field", "Shared method"],
+    role: "Paper author", roleDetail: "Presenting a paper on contrastive explanations for AI decisions.",
+    why: "Maya studies shared control through an accessibility lens—useful for questioning who can understand and override an AI system.",
+    bridge: "Your HAI focus ↔ Maya’s accessibility framework", community: "Mixed-Initiative Systems · Accessible Computing",
+    paper: "ai-shared-control-paper-3", contact: "Author profile and session Q&A", fit: 96
+  },
+  {
+    id: "samira-okafor", author: "Samira Okafor", initials: "SO", name: "Samira Okafor", affiliation: "University of Edinburgh",
+    color: "#000000", topics: ["Human-AI Interaction", "Critical Design"], relations: ["Adjacent field", "Same session"],
+    role: "Paper author", roleDetail: "Co-presenting work on why people refuse robotic help, and how refusal can be designed.",
+    why: "Samira uses speculative artifacts to expose assumptions in AI interfaces. Her work can help you frame HAI questions beyond efficiency and usability.",
+    bridge: "Your interaction design ↔ Samira’s critical design practice", community: "Critical Computing · Speculative Design",
+    paper: "robots-in-public-paper-4", contact: "Author profile and conference messaging", fit: 93
+  },
+  {
+    id: "elena-ruiz", author: "Elena Ruiz", initials: "ER", name: "Prof. Elena Ruiz", affiliation: "Universitat Pompeu Fabra",
+    color: "#6b5a16", topics: ["Learning Technologies", "Human-AI Interaction"], relations: ["Adjacent field", "Shared method"],
+    role: "Paper author", roleDetail: "Presenting a study of how students show partial reasoning to an automated tutor.",
+    why: "Elena studies how learners build mental models of AI. This offers a different way to evaluate whether people understand an interactive AI system.",
+    bridge: "Your HAI evaluation ↔ Elena’s learning-science methods", community: "Learning Sciences · AI Literacy",
+    paper: "learning-together-paper-3", contact: "Author profile and session Q&A", fit: 91
+  },
+  {
+    id: "noah-williams", author: "Noah Williams", initials: "NW", name: "Noah Williams", affiliation: "Georgia Institute of Technology",
+    color: "#2b6f86", topics: ["Accessibility", "Learning Technologies"], relations: ["Shared method"],
+    role: "Paper author", roleDetail: "Presenting “access friction” as a lens for documenting repeated breakdowns across services.",
+    why: "Noah combines participatory design with accessible services. The method may transfer to your work even though the application domain is different.",
+    bridge: "Your co-design method ↔ Noah’s accessible service setting", community: "Participatory Design · Accessible Services",
+    paper: "access-beyond-compliance-paper-4", contact: "Author profile and public project page", fit: 88
+  },
+  {
+    id: "aisha-rahman", author: "Aisha Rahman", initials: "AR", name: "Dr. Aisha Rahman", affiliation: "University of Toronto",
+    color: "#6d4a8a", topics: ["Social Computing", "Human-AI Interaction"], relations: ["Adjacent field"],
+    role: "Paper author", roleDetail: "Co-presenting lightweight mechanisms that let large communities revise their own rules.",
+    why: "Aisha shifts the unit of analysis from an individual user to a community. Her work can broaden how you think about human–AI interaction outcomes.",
+    bridge: "Your individual interaction ↔ Aisha’s community-level analysis", community: "Social Computing · Online Communities",
+    paper: "community-moderation-paper-3", contact: "Author profile and session Q&A", fit: 86
+  },
+  {
+    id: "joon-park", author: "Joon Park", initials: "JP", name: "Joon Park", affiliation: "KAIST",
+    color: "#000000", topics: ["Critical Design", "Learning Technologies"], relations: ["Shared method"],
+    role: "Paper author", roleDetail: "Presenting a tool that links design critique to later iterations.",
+    why: "Joon turns critical reflection into a tangible design activity. This is relevant if you want your HAI prototype to reveal its own assumptions.",
+    bridge: "Your AI prototype ↔ Joon’s reflective critique toolkit", community: "Design Education · Critical AI",
+    paper: "creative-tools-paper-4", contact: "Author profile and public researcher page", fit: 83
+  }
+];
+
+const additionalPeople = [
+  {id:"lina-alvarez", initials:"LA", name:"Lina Alvarez", affiliation:"University of California, Berkeley", topics:["Participatory Design","Human-AI Interaction"], relations:["Shared method","Adjacent field"], role:"Paper author", focus:"participatory AI design"},
+  {id:"marcus-brown", initials:"MB", name:"Marcus Brown", affiliation:"Massachusetts Institute of Technology", topics:["Human-AI Interaction","Social Computing"], relations:["Same session","Adjacent field"], role:"Panelist", focus:"collective AI systems"},
+  {id:"priya-desai", initials:"PD", name:"Priya Desai", affiliation:"UCL Interaction Centre", topics:["Accessibility","Human-AI Interaction"], relations:["Shared method"], role:"Poster presenter", focus:"multimodal accessibility"},
+  {id:"omar-el-sayed", initials:"OE", name:"Omar El-Sayed", affiliation:"University of Amsterdam", topics:["Critical Design","Social Computing"], relations:["Adjacent field","Same session"], role:"Session chair", focus:"critical platform studies"},
+  {id:"camille-foster", initials:"CF", name:"Camille Foster", affiliation:"University of Washington", topics:["Learning Technologies","Participatory Design"], relations:["Shared method","Adjacent field"], role:"Workshop organizer", focus:"co-design in learning"},
+  {id:"noah-green", initials:"NG", name:"Noah Green", affiliation:"University of Calgary", topics:["Accessibility","Social Computing"], relations:["Shared method","Same session"], role:"Paper author", focus:"accessible online communities"},
+  {id:"leila-hassan", initials:"LH", name:"Leila Hassan", affiliation:"University of Edinburgh", topics:["Critical Design","Human-AI Interaction"], relations:["Adjacent field"], role:"Doctoral consortium", focus:"critical AI interfaces"},
+  {id:"kenji-ito", initials:"KI", name:"Kenji Ito", affiliation:"The University of Tokyo", topics:["Human-AI Interaction","Learning Technologies"], relations:["Shared method","Adjacent field"], role:"Paper author", focus:"interactive AI literacy"},
+  {id:"amara-johnson", initials:"AJ", name:"Amara Johnson", affiliation:"Cornell University", topics:["Social Computing","Human-AI Interaction"], relations:["Same session","Shared method"], role:"Panelist", focus:"community-centered AI"},
+  {id:"minseo-kim", initials:"MK", name:"Minseo Kim", affiliation:"KAIST", topics:["Learning Technologies","Critical Design"], relations:["Shared method"], role:"Poster presenter", focus:"critical design education"},
+  {id:"sofia-laurent", initials:"SL", name:"Sofia Laurent", affiliation:"Universite Paris-Saclay", topics:["Human-AI Interaction","Accessibility"], relations:["Adjacent field","Same session"], role:"Paper author", focus:"adaptive interaction"},
+  {id:"diego-morales", initials:"DM", name:"Diego Morales", affiliation:"Universitat Pompeu Fabra", topics:["Learning Technologies","Human-AI Interaction"], relations:["Shared method","Adjacent field"], role:"Workshop organizer", focus:"AI-supported learning"},
+  {id:"ada-nwosu", initials:"AN", name:"Ada Nwosu", affiliation:"University of Toronto", topics:["Social Computing","Participatory Design"], relations:["Shared method","Same session"], role:"Paper author", focus:"participatory platform governance"},
+  {id:"wen-qi", initials:"WQ", name:"Wen Qi", affiliation:"Tsinghua University", topics:["Human-AI Interaction","Critical Design"], relations:["Adjacent field"], role:"Poster presenter", focus:"reflective AI tools"},
+  {id:"mateo-silva", initials:"MS", name:"Mateo Silva", affiliation:"University of Sao Paulo", topics:["Participatory Design","Accessibility"], relations:["Shared method","Adjacent field"], role:"Paper author", focus:"inclusive co-design"},
+  {id:"ingrid-thomsen", initials:"IT", name:"Ingrid Thomsen", affiliation:"Aarhus University", topics:["Critical Design","Learning Technologies"], relations:["Adjacent field","Same session"], role:"Session chair", focus:"speculative learning tools"},
+  {id:"ravi-uppal", initials:"RU", name:"Ravi Uppal", affiliation:"Indian Institute of Technology Bombay", topics:["Accessibility","Learning Technologies"], relations:["Shared method"], role:"Workshop organizer", focus:"accessible learning systems"},
+  {id:"eva-van-dijk", initials:"EV", name:"Eva van Dijk", sortName:"Van Dijk", affiliation:"Delft University of Technology", topics:["Participatory Design","Human-AI Interaction"], relations:["Shared method","Adjacent field"], role:"Paper author", focus:"co-designing agentic systems"},
+  {id:"mei-xu", initials:"MX", name:"Mei Xu", affiliation:"The Hong Kong University of Science and Technology", topics:["Social Computing","Human-AI Interaction"], relations:["Same session","Adjacent field"], role:"Panelist", focus:"AI-mediated collaboration"},
+  {id:"hana-yamamoto", initials:"HY", name:"Hana Yamamoto", affiliation:"Keio University", topics:["Learning Technologies","Critical Design"], relations:["Shared method"], role:"Doctoral consortium", focus:"critical AI literacy"},
+  {id:"luca-zhang", initials:"LZ", name:"Luca Zhang", affiliation:"National University of Singapore", topics:["Human-AI Interaction","Accessibility"], relations:["Adjacent field","Same session"], role:"Paper author", focus:"explainable accessible agents"},
+  {id:"ava-brown", initials:"AB", name:"Ava Brown", affiliation:"Affiliation not listed in Program", topics:["Design Tools","Participatory Design"], relations:["Shared method","Same session"], role:"Paper author", focus:"linking critique to design iterations", paper:"creative-tools-paper-4"},
+  {id:"sophie-chen", initials:"SC", name:"Sophie Chen", affiliation:"Affiliation not listed in Program", topics:["Social Computing","Human-AI Interaction"], relations:["Adjacent field","Same session"], role:"Paper author", focus:"platform labor and worker agency", paper:"platform-labor-paper-1"},
+  {id:"ines-duarte", initials:"ID", name:"Ines Duarte", affiliation:"Affiliation not listed in Program", topics:["Social Computing","Participatory Design"], relations:["Adjacent field"], role:"Paper author", focus:"shared privacy practices", paper:"privacy-practice-paper-3"},
+  {id:"fatima-el-sayed", initials:"FE", name:"Fatima El-Sayed", affiliation:"Affiliation not listed in Program", topics:["Accessibility","Participatory Design"], relations:["Shared method","Same session"], role:"Paper author", focus:"disability advocacy in product teams", paper:"access-beyond-compliance-paper-5"},
+  {id:"imani-foster", initials:"IF", name:"Imani Foster", affiliation:"Affiliation not listed in Program", topics:["Accessibility","Human-AI Interaction"], relations:["Shared method"], role:"Paper author", focus:"audio navigation and rhythmic cues", paper:"voice-and-sound-paper-2"},
+  {id:"rosa-grant", initials:"RG", name:"Rosa Grant", affiliation:"Affiliation not listed in Program", topics:["Social Computing","Participatory Design"], relations:["Same session","Adjacent field"], role:"Paper author", focus:"moderation and community repair", paper:"community-moderation-paper-1"},
+  {id:"dalia-hassan", initials:"DH", name:"Dalia Hassan", affiliation:"Affiliation not listed in Program", topics:["Accessibility","Human-AI Interaction"], relations:["Shared method"], role:"Paper author", focus:"low-vision web configuration", paper:"access-beyond-compliance-paper-2"},
+  {id:"nora-ibrahim", initials:"NI", name:"Nora Ibrahim", affiliation:"Affiliation not listed in Program", topics:["Design Tools","Human-AI Interaction"], relations:["Shared method","Adjacent field"], role:"Paper author", focus:"haptic constraints for interface sketching", paper:"creative-tools-paper-3"},
+  {id:"theo-james", initials:"TJ", name:"Theo James", affiliation:"Affiliation not listed in Program", topics:["Social Computing","Participatory Design"], relations:["Same session","Shared method"], role:"Paper author", focus:"participatory community governance", paper:"community-moderation-paper-3"},
+  {id:"sora-kim", initials:"SK", name:"Sora Kim", affiliation:"Affiliation not listed in Program", topics:["Human-AI Interaction","Critical Design"], relations:["Adjacent field","Shared method"], role:"Paper author", focus:"contrastive explanations for AI decisions", paper:"ai-shared-control-paper-3"},
+  {id:"grace-kim", initials:"GK", name:"Grace Kim", affiliation:"Affiliation not listed in Program", topics:["Participatory Design","Social Computing"], relations:["Shared method","Adjacent field"], role:"Paper author", focus:"community knowledge in climate maps", paper:"climate-adaptation-paper-1"},
+  {id:"anne-le", initials:"AL", name:"Anne Le", affiliation:"Affiliation not listed in Program", topics:["Human-AI Interaction","Social Computing"], relations:["Adjacent field","Same session"], role:"Paper author", focus:"caregiver information work", paper:"healthcare-handoffs-paper-3"},
+  {id:"zara-malik", initials:"ZM", name:"Zara Malik", affiliation:"Affiliation not listed in Program", topics:["Human-AI Interaction","Critical Design"], relations:["Adjacent field"], role:"Paper author", focus:"communicating uncertainty in patient portals", paper:"healthcare-handoffs-paper-2"},
+  {id:"marisol-vega", initials:"MV", name:"Marisol Vega", affiliation:"Affiliation not listed in Program", topics:["Social Computing","Participatory Design"], relations:["Same session","Shared method"], role:"Paper author", focus:"participatory governance at scale", paper:"community-moderation-paper-3"},
+  {id:"qian-wu", initials:"QW", name:"Qian Wu", affiliation:"Affiliation not listed in Program", topics:["Social Computing","Human-AI Interaction"], relations:["Same session","Adjacent field"], role:"Paper author", focus:"community rule-making systems", paper:"community-moderation-paper-3"}
+];
+
+const profileColors = ["#3b5ccc", "#177a63", "#b65616", "#8d4bb5", "#2372a9", "#916d16"];
+const prototypePapers = [
+  "ai-shared-control-paper-3", "robots-in-public-paper-4", "learning-together-paper-3",
+  "access-beyond-compliance-paper-4", "community-moderation-paper-3", "creative-tools-paper-4"
+];
+peopleBase.push(...additionalPeople.map((person, index) => ({
+  ...person,
+  author: person.name,
+  color: profileColors[index % profileColors.length],
+  roleDetail: `Prototype ${person.role.toLowerCase()} profile focused on ${person.focus}.`,
+  why: `${person.name} connects ${person.topics[0]} with ${person.topics[1]}, offering a nearby perspective on your research direction.`,
+  bridge: `Your ${person.topics[1]} interest ↔ ${person.name.split(" ")[0]}'s ${person.topics[0]} focus`,
+  community: person.topics.join(" · "),
+  paper: person.paper || prototypePapers[index % prototypePapers.length],
+  contact: "Use the official CHI directory to verify the public profile and contact route.",
+  fit: 82 - (index % 12)
+})));
+
+// Expand the directory from Program authors first. Tags are inferred from each author's
+// linked paper and session rather than assigned independently of their conference work.
+const interestRules = [
+  ["Accessibility", /accessib|disab|blind|deaf|caption|low.?vision|inclusive/],
+  ["Human-Robot Interaction", /human.robot|robot|embodied agent/],
+  ["Learning Technologies", /learning|education|classroom|literacy|student|teaching|tutor/],
+  ["Health & Wellbeing", /health|wellbeing|care|clinical|burnout|rest|patient/],
+  ["Tangible Interaction", /tangible|haptic|fabrication|physical computing|material|wearable|embodied/],
+  ["Design Tools", /design tool|prototyp|creativ|sketch|iteration/],
+  ["Social Computing", /social computing|online communit|moderation|platform|social|community|labor/],
+  ["Participatory Design", /participat|co.design|community.led|workshop|collective/],
+  ["Critical Design", /critical|speculative|power|refusal|uncertainty/],
+  ["Explainable AI", /explain|transparen|decision alternative/],
+  ["Human-AI Interaction", /human.ai|artificial intelligence|\bai\b|interface|agency|trust|decision/]
+];
+
+function deriveTopicsFromWork(paper, session) {
+  const source = [paper.title, paper.abstract, ...(paper.keywords || []), session.title, session.description, ...(session.keywords || [])].join(" ").toLowerCase();
+  const direct = CHI.availableInterests.filter(topic => source.includes(topic.toLowerCase()));
+  const inferred = interestRules.filter(([, pattern]) => pattern.test(source)).map(([topic]) => topic);
+  const topics = [...new Set([...direct, ...inferred])];
+  if (!topics.length) topics.push("Human-AI Interaction");
+  if (topics.length === 1) topics.push(topics[0] === "Human-AI Interaction" ? "Design Tools" : "Human-AI Interaction");
+  return topics.slice(0, 3);
+}
+
+// Keep every card's domain tags grounded in its linked Program work, including the earlier prototype cards.
+peopleBase.forEach(person => {
+  const paper = PAPERS[person.paper];
+  if (!paper) return;
+  person.topics = deriveTopicsFromWork(paper, paper.session);
+  person.community = person.topics.join(" · ");
+});
+
+const normalizedPersonName = name => name.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+const personIdFromName = (prefix, name) => `${prefix}-${normalizedPersonName(name).replace(/\s+/g, "-")}`;
+const initialsForName = name => name.split(/\s+/).filter(Boolean).slice(0, 2).map(part => part[0]).join("").toUpperCase();
+const programPaperEntries = CHI.sessions.flatMap(session => session.contents.map(paper => ({paper, session})));
+const existingPersonNames = new Set(peopleBase.map(person => normalizedPersonName(person.author || person.name)));
+let generatedProfileIndex = 0;
+
+programPaperEntries.forEach(({paper, session}) => {
+  paper.authors.forEach(author => {
+    const key = normalizedPersonName(author);
+    if (!key || existingPersonNames.has(key)) return;
+    const topics = deriveTopicsFromWork(paper, session);
+    peopleBase.push({
+      id: personIdFromName("program", author), author, initials: initialsForName(author), name: author,
+      affiliation: "Affiliation not listed in Program", color: profileColors[generatedProfileIndex++ % profileColors.length],
+      topics, relations: ["Same session", topics.includes("Participatory Design") ? "Shared method" : "Adjacent field"],
+      role: "Paper author", roleDetail: `Author of “${paper.title}”.`,
+      why: `${author}'s CHI paper connects ${topics.join(" and ")}.`,
+      bridge: `Program work ↔ ${topics[0]}`, community: topics.join(" · "), paper: paper.id,
+      contact: "Use the official CHI directory to verify the public profile and contact route.",
+      fit: 80 - (generatedProfileIndex % 10)
+    });
+    existingPersonNames.add(key);
+  });
+});
+
+// The Program contains fewer than 200 distinct authors. Clearly labelled sample profiles
+// fill the requested prototype scale; their tags still come from the linked Program work.
+const sampleFirstNames = ["Alex", "Bailey", "Casey", "Devon", "Emery", "Finley", "Harper", "Jordan", "Kai", "Logan", "Morgan", "Nico", "Parker", "Quinn", "Reese", "Sasha", "Taylor", "Uma", "Val", "Wren", "Xia", "Yael", "Zuri"];
+const sampleLastNames = ["Anders", "Bennett", "Chen", "Davis", "Evans", "Farah", "Garcia", "Hughes", "Ito", "Jones", "Khan", "Lopez", "Mori", "Nguyen", "Owens", "Patel", "Reed", "Singh", "Turner", "Usman", "Vega", "Wang", "Young"];
+const TARGET_PEOPLE_COUNT = 200;
+let sampleIndex = 0;
+while (peopleBase.length < TARGET_PEOPLE_COUNT) {
+  const first = sampleFirstNames[sampleIndex % sampleFirstNames.length];
+  const last = sampleLastNames[(sampleIndex * 7 + Math.floor(sampleIndex / sampleFirstNames.length)) % sampleLastNames.length];
+  const name = `${first} ${last}`;
+  const key = normalizedPersonName(name);
+  const {paper, session} = programPaperEntries[sampleIndex % programPaperEntries.length];
+  sampleIndex += 1;
+  if (existingPersonNames.has(key)) continue;
+  const topics = deriveTopicsFromWork(paper, session);
+  peopleBase.push({
+    id: personIdFromName("sample", name), author: name, initials: initialsForName(name), name,
+    affiliation: "Affiliation not listed in Program", color: profileColors[sampleIndex % profileColors.length],
+    topics, relations: ["Adjacent field"], role: "Author",
+    roleDetail: "Author in the CHI 2027 Program",
+    why: "Author in the CHI 2027 Program",
+    bridge: `Author ↔ ${topics[0]}`, community: topics.join(" · "), paper: paper.id,
+    contact: "Use the official CHI directory to verify the public profile and contact route.", fit: 70
+  });
+  existingPersonNames.add(key);
+}
+
+// Touchpoints, work titles and "Your schedule" come from Program data and the visitor's plan.
+function hydratePerson(p) {
+  const paper = PAPERS[p.paper], s = paper.session, plan = STORE.read("plan");
+  const relations = p.relations.filter(r => r !== "Your schedule").concat(plan.includes(s.id) ? ["Your schedule"] : []);
+  return {...p, relations, work: paper.title, sessionId: s.id, room: s.room,
+    touchpoint: `${sessionWhen(s)} · ${s.title} · ${CHI.roomLabel(s.room)}`,
+    touchpointOrder: new Date(`${s.date}T12:00:00`).getTime() / 1e5 + parseInt(s.startTime, 10) + (/PM/.test(s.startTime) && !/^12/.test(s.startTime) ? 12 : 0)};
+}
+let people = peopleBase.map(hydratePerson);
+
+const recBase = [
+  { id: "rec-access-friction", type: "Paper", paper: "access-beyond-compliance-paper-4", topic: "Accessibility",
+    categories: ["Trending", "Explore by Topic", "Related to My Interests"], bridge: "Human–AI control ↔ Accessibility",
+    why: "Related to your selected topic through accessibility: it documents the repeated breakdowns disabled people meet across services.",
+    paperAvailable: true, videoAvailable: true, videoDuration: "14 min" },
+  { id: "rec-refusing-machine", type: "Paper", paper: "robots-in-public-paper-4", topic: "Critical Design",
+    categories: ["Trending", "Explore by Topic", "Related to My Interests"], bridge: "AI assistance ↔ Critical Design",
+    why: "Related to Human-AI Interaction through a different disciplinary lens: when should an assistant step back?",
+    paperAvailable: true, videoAvailable: false, videoDuration: "" },
+  { id: "rec-learning-together", type: "Session", session: "learning-together", topic: "Learning Technologies",
+    categories: ["Trending", "Explore by Topic", "Related to My Interests"], bridge: "Mental models ↔ Learning Technologies",
+    why: "Related to your interest in explainability through the question of how people learn with automated systems.",
+    paperAvailable: true, videoAvailable: true, videoDuration: "22 min" },
+  { id: "rec-fork-in-road", type: "Paper", paper: "ai-shared-control-paper-3", topic: "Human-AI Interaction",
+    categories: ["Explore by Topic", "Related to My Interests"], bridge: "Explanations ↔ Decision making",
+    why: "Directly on your starting point: contrastive explanations that show alternatives before people accept a recommendation.",
+    paperAvailable: true, videoAvailable: false, videoDuration: "" },
+  { id: "rec-rules-revise", type: "Paper", paper: "community-moderation-paper-3", topic: "Social Computing",
+    categories: ["Trending", "Explore by Topic"], bridge: "Individual interaction ↔ Community outcomes",
+    why: "Trending across the community because it shifts evaluation from individual users to collective agency.",
+    paperAvailable: true, videoAvailable: true, videoDuration: "18 min" }
+];
+const expandedRecBase = [...recBase];
+const usedRecommendationPapers = new Set(recBase.map(item => item.paper).filter(Boolean));
+for (const {paper, session} of programPaperEntries) {
+  if (expandedRecBase.length >= 14) break;
+  if (usedRecommendationPapers.has(paper.id)) continue;
+  const topic = deriveTopicsFromWork(paper, session)[0];
+  expandedRecBase.push({
+    id: `rec-${paper.id}`, type: "Paper", paper: paper.id, topic,
+    categories: ["Trending", "Explore by Topic", "Related to My Interests"],
+    bridge: `Program work ↔ ${topic}`,
+    why: `Included from the Program because its topic connects to ${topic}.`,
+    paperAvailable: true, videoAvailable: false, videoDuration: ""
+  });
+  usedRecommendationPapers.add(paper.id);
+}
+const usedRecommendationSessions = new Set(expandedRecBase.map(item => item.session).filter(Boolean));
+for (const session of CHI.sessions) {
+  if (expandedRecBase.length >= 18) break;
+  if (usedRecommendationSessions.has(session.id)) continue;
+  const topic = session.keywords.find(keyword => CHI.availableInterests.includes(keyword)) || deriveTopicsFromWork(session.contents[0], session)[0];
+  expandedRecBase.push({
+    id: `rec-session-${session.id}`, type: /talk|keynote/i.test(session.category) ? "Talk" : "Session", session: session.id, topic,
+    categories: ["Trending", "Explore by Topic", "Related to My Interests"],
+    bridge: `Program session ↔ ${topic}`,
+    why: `Included from the Program as a session connected to ${topic}.`,
+    paperAvailable: session.contents.length > 0, videoAvailable: false, videoDuration: ""
+  });
+  usedRecommendationSessions.add(session.id);
+}
+const contentRecommendations = expandedRecBase.map(r => {
+  const paper = r.paper ? PAPERS[r.paper] : null, s = paper ? paper.session : SESSIONS[r.session];
+  return {...r, contentId: paper ? paper.id : null, sessionId: s.id, room: s.room,
+    title: paper ? paper.title : s.title,
+    authors: paper ? paper.authors.join(" · ") : `${s.contents.length} papers · ${s.category}`,
+    date: dayShort(s.date),
+    meta: `${r.type} · ${sessionWhen(s)} · ${CHI.roomLabel(s.room)}`,
+    description: paper ? paper.abstract.split(". ")[0] + "." : s.description,
+    abstract: paper ? paper.abstract : s.description };
+});
+// Every item gets the interests it belongs to, so Discover can group it under the user's own interests.
+contentRecommendations.forEach(item => {
+  const paper = item.contentId ? PAPERS[item.contentId] : { title: item.title, abstract: item.abstract };
+  item.topics = [...new Set([item.topic, ...deriveTopicsFromWork(paper, SESSIONS[item.sessionId])])];
+});
+const sessionDetails = Object.fromEntries(contentRecommendations.map(r => {
+  const s = SESSIONS[r.sessionId];
+  return [r.id, [{id: s.id, title: s.title, time: `${sessionWhen(s)}–${s.endTime}`, location: CHI.roomLabel(s.room), room: s.room, format: s.category,
+    host: [...new Set(s.contents.flatMap(c => c.authors))].slice(0, 4).join(" · ") + " …"}]];
+}));
+
+// Saves go to the same lists as Program and My: papers → "chi-saved-papers", sessions → "chi-plan".
+function storeSet(name, keyOf) {
+  return {
+    has: id => { const k = keyOf(id); return !!k && STORE.read(name).includes(k); },
+    add: id => { const k = keyOf(id); if (!k) return; const l = STORE.read(name); if (!l.includes(k)) { l.push(k); STORE.write(name, l); } },
+    delete: id => { const k = keyOf(id); if (k) STORE.write(name, STORE.read(name).filter(x => x !== k)); }
+  };
+}
+const recById = id => contentRecommendations.find(r => r.id === id);
+const paperKey = id => (recById(id) || {}).contentId || null;
+const sessionKey = id => String(id).startsWith("session:") ? String(id).split(":").pop() : (recById(id) || {}).sessionId || null;
+
+const topicOptions = ["All topics", "Human-AI Interaction", "Accessibility", "Critical Design", "Learning Technologies", "Social Computing", "Participatory Design"];
+const relationOptions = ["All relationships", "Adjacent field", "Shared method", "Same session", "Your schedule"];
+const intentions = ["Follow their research", "Meet at a session", "Discuss a method", "Potential collaboration", "Reference for my project", "Introduce to a teammate", "Other"];
+const interestOptions = CHI.availableInterests;
+const defaultInterests = CHI.defaults.interests;
+
+function readStoredInterests() {
+  try {
+    const stored = JSON.parse(lsGet("chi-user-interests") || "null");
+    if (!stored || typeof stored.primary !== "string" || !stored.primary.trim()) return {...defaultInterests, explore: [...defaultInterests.explore]};
+    const explore = Array.isArray(stored.explore)
+      ? [...new Set(stored.explore.filter(item => typeof item === "string").map(item => item.trim()).filter(Boolean))]
+      : [...defaultInterests.explore];
+    const norm = v => v.replace(/–/g, "-").replace(/^Education$/, "Learning Technologies");
+    const primary = norm(stored.primary.trim());
+    return { primary, explore: [...new Set(explore.map(norm))].filter(item => item.toLowerCase() !== primary.toLowerCase()) };
+  } catch {
+    return {...defaultInterests, explore: [...defaultInterests.explore]};
+  }
+}
+
+const state = {
+  topic: "All topics", relation: "All relationships", query: "", affiliationQuery: "", selected: new Set(), selectedContent: new Set(), activePerson: null,
+  saved: STORE.read("people") || {}, tab: "people",
+  interests: readStoredInterests(),
+  view: location.hash === "#recommendations-content" ? "recommendations-content" : (location.hash === "#recommendations-people" ? "recommendations-people" : (location.hash === "#people-related" ? "people-related" : (location.hash.startsWith("#recommendations") ? "recommendations" : "people"))),
+  recommendationCategory: "Trending", recommendationTopic: "All topics", recommendationType: "All types", recommendationDate: "All dates", activeContent: null, activeSession: null,
+  dismissedRecommendations: new Set(JSON.parse(lsGet("chi-dismissed-recommendations") || "[]")),
+  likedRecommendations: new Set(JSON.parse(lsGet("chi-liked-recommendations") || "[]")),
+  contentSaves: storeSet("papers", paperKey),
+  scheduleSaves: storeSet("plan", sessionKey)
+};
+
+const $ = (selector, root = document) => root.querySelector(selector);
+const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
+const peopleGrid = $("#peopleGrid");
+const affiliationGrid = $("#affiliationGrid");
+const affiliationEmptyState = $("#affiliationEmptyState");
+const emptyState = $("#emptyState");
+const drawer = $("#profileDrawer");
+const backdrop = $("#drawerBackdrop");
+const savedPanel = $("#savedPanel");
+const saveDialog = $("#saveDialog");
+const bulkSaveDialog = $("#bulkSaveDialog");
+const bulkPlanDialog = $("#bulkPlanDialog");
+const interestDialog = $("#interestDialog");
+let interestDraft = { primary: "", explore: [] };
+
+if (state.view === "people-related") state.topic = state.interests.primary;
+
+function escapeHtml(value = "") {
+  return value.replace(/[&<>'"]/g, char => ({"&":"&amp;","<":"&lt;",">":"&gt;","'":"&#039;",'"':"&quot;"}[char]));
+}
+
+function avatarHash(value = "") {
+  return [...value].reduce((hash, char) => ((hash << 5) - hash + char.charCodeAt(0)) | 0, 0) >>> 0;
+}
+
+function personAvatar(person) {
+  const seed = avatarHash(person.id || person.name);
+  const backgrounds = ["#dfe8ff", "#e5f4eb", "#f7e6dd", "#eee4f8", "#e1eff4", "#f6edcf"];
+  const skins = ["#f2c7a5", "#dca27e", "#b97858", "#8b573e", "#f0b98f"];
+  const hairs = ["#241d1b", "#4d3025", "#7a4d32", "#17191f", "#a86f3e"];
+  const shirts = ["#5048d8", "#177a63", "#b65616", "#8d4bb5", "#2372a9", "#916d16"];
+  const background = backgrounds[seed % backgrounds.length];
+  const skin = skins[(seed >>> 3) % skins.length];
+  const hair = hairs[(seed >>> 6) % hairs.length];
+  const shirt = shirts[(seed >>> 9) % shirts.length];
+  const hairStyle = (seed >>> 12) % 4;
+  const hairShape = [
+    `<path d="M19 32c0-13 8-21 21-21s21 8 21 21c-6-7-13-10-21-10s-15 3-21 10Z" fill="${hair}"/>`,
+    `<path d="M18 34c-1-15 7-24 22-24 14 0 23 8 22 23-8-8-13-11-22-11-8 0-15 4-22 12Z" fill="${hair}"/><circle cx="22" cy="19" r="8" fill="${hair}"/>`,
+    `<path d="M20 31c1-14 8-21 20-21 13 0 20 7 21 21-7-5-14-8-21-8s-13 3-20 8Z" fill="${hair}"/><path d="M18 30h6v18h-6zM56 30h6v18h-6z" fill="${hair}"/>`,
+    `<path d="M18 33c0-14 8-23 22-23 15 0 23 9 22 23-5-5-10-8-15-9l-4 7-5-8c-7 1-13 4-20 10Z" fill="${hair}"/>`
+  ][hairStyle];
+  const glasses = (seed >>> 15) % 3 === 0 ? `<g fill="none" stroke="#35343d" stroke-width="1.6"><rect x="26" y="34" width="10" height="7" rx="3"/><rect x="44" y="34" width="10" height="7" rx="3"/><path d="M36 37h8"/></g>` : "";
+  return `<span class="avatar generated-avatar" aria-hidden="true"><svg viewBox="0 0 80 80" role="img"><circle cx="40" cy="40" r="40" fill="${background}"/><path d="M12 80c2-17 12-26 28-26s26 9 28 26H12Z" fill="${shirt}"/><circle cx="40" cy="36" r="21" fill="${skin}"/>${hairShape}<circle cx="32" cy="38" r="1.7" fill="#25242a"/><circle cx="48" cy="38" r="1.7" fill="#25242a"/>${glasses}<path d="M34 47c4 3 8 3 12 0" fill="none" stroke="#8f4f4e" stroke-width="1.8" stroke-linecap="round"/></svg></span>`;
+}
+
+function personalizedReason(text) {
+  return text.replaceAll("Human–AI Interaction", state.interests.primary).replaceAll("Human-AI Interaction", state.interests.primary);
+}
+
+function renderInterestSummary() {
+  const count = 1 + state.interests.explore.length;
+  $("#peopleInterestCount").textContent = count;
+  $("#recommendationInterestCount").textContent = count;
+  $("#catalogInterestCount").textContent = count;
+  $("#editInterests").setAttribute("aria-label", `Edit interests, ${count} selected`);
+  $("#editRecommendationInterests").setAttribute("aria-label", `Edit interests, ${count} selected`);
+  $("#editCatalogInterests").setAttribute("aria-label", `Edit interests, ${count} selected`);
+}
+
+const interestLooseWords = {
+  "Human-AI Interaction": ["llm", "chatbot", "machine learning", "generative", "copilot", "agent", "automation", "artificial intelligence", "人工智能", "智能"],
+  "Accessibility": ["disability", "wheelchair", "screen reader", "sign language", "inclusion", "elderly", "older adults", "aging", "无障碍", "残障", "老年"],
+  "Tangible Interaction": ["physical", "craft", "material", "clay", "touch", "wearable", "maker", "实体", "材料"],
+  "Design Tools": ["sketch", "figma", "creative", "art", "drawing", "tools for designers", "设计工具", "创作"],
+  "Social Computing": ["community", "online", "platform", "gig work", "labor", "misinformation", "privacy", "社交", "社区", "平台"],
+  "Health & Wellbeing": ["elderly care", "aging", "older adults", "nursing", "hospital", "stress", "sleep", "therapy", "healthcare", "医养", "养老", "健康", "医疗", "护理"],
+  "Human-Robot Interaction": ["robots", "robot", "drone", "autonomous", "delivery robot", "social robot", "机器人"],
+  "Learning Technologies": ["school", "students", "kids", "children", "teacher", "study", "教育", "学习", "孩子", "儿童", "学生"],
+  "Critical Design": ["ethics", "justice", "feminist", "decolonial", "futures", "climate", "批判", "思辨"],
+  "Participatory Design": ["workshop", "stakeholders", "community partners", "citizens", "participatory", "参与式", "共创"],
+  "Explainable AI": ["interpretability", "why did the ai", "black box", "xai", "accountability", "可解释"]
+};
+
+function selectedInterestDraft() {
+  return [interestDraft.primary, ...interestDraft.explore].map(item => item.trim()).filter((item, index, list) => item && list.findIndex(other => other.toLowerCase() === item.toLowerCase()) === index);
+}
+
+function normalizeInterestQuery(value = "") {
+  return value.toLowerCase().replace(/[和与及、，,]|还有|以及/g, " ").replace(/[–-]/g, " ").replace(/&/g, " ").replace(/\s+/g, " ").trim();
+}
+
+function interestDistance(a, b) {
+  if (Math.abs(a.length - b.length) > 2) return 3;
+  const rows = [Array.from({length: b.length + 1}, (_, index) => index)];
+  for (let i = 1; i <= a.length; i += 1) {
+    const row = [i];
+    for (let j = 1; j <= b.length; j += 1) {
+      row[j] = Math.min(rows[i - 1][j] + 1, row[j - 1] + 1, rows[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+      if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) row[j] = Math.min(row[j], rows[i - 2][j - 2] + 1);
+    }
+    rows.push(row);
+  }
+  return rows[a.length][b.length];
+}
+
+function interestPhraseScore(query, phrase) {
+  const words = normalizeInterestQuery(query).split(" ").filter(Boolean);
+  const candidate = normalizeInterestQuery(phrase);
+  if (!candidate || !words.length) return 0;
+  if (candidate.includes(normalizeInterestQuery(query)) || normalizeInterestQuery(query).includes(candidate)) return 8;
+  return words.reduce((score, word) => {
+    const candidates = candidate.split(" ");
+    if (candidates.includes(word) || candidates.some(item => item.startsWith(word))) return score + 4;
+    if (word.length >= 4 && candidates.some(item => interestDistance(word, item) <= (word.length >= 7 ? 2 : 1))) return score + 2;
+    return score;
+  }, 0);
+}
+
+function searchInterestOptions(query) {
+  const selected = selectedInterestDraft();
+  const pool = [...interestOptions, ...selected.filter(item => !interestOptions.includes(item))];
+  if (!query.trim()) return pool.map(interest => ({interest, via: ""}));
+  return pool.map(interest => {
+    const nameScore = interestPhraseScore(query, interest) * 2;
+    const related = interestLooseWords[interest] || [];
+    let best = {score: 0, via: ""};
+    related.forEach(phrase => {
+      const score = interestPhraseScore(query, phrase);
+      if (score > best.score) best = {score, via: phrase};
+    });
+    return nameScore >= best.score ? {interest, score: nameScore, via: ""} : {interest, score: best.score, via: best.via};
+  }).filter(hit => hit.score > 0).sort((a, b) => b.score - a.score);
+}
+
+function addOwnInterest() {
+  const input = $("#interestSearchInput");
+  const value = input.value.replace(/–/g, "-").trim();
+  if (value.length < 2) return;
+  const selected = selectedInterestDraft();
+  if (!selected.some(item => item.toLowerCase() === value.toLowerCase())) selected.push(value);
+  interestDraft = {primary: selected[0], explore: selected.slice(1)};
+  input.value = "";
+  renderInterestOptions();
+  input.focus();
+}
+
+function renderInterestOptions() {
+  const input = $("#interestSearchInput");
+  const query = input.value.trim();
+  const selected = selectedInterestDraft();
+  const hits = searchInterestOptions(query);
+  const own = query.replace(/–/g, "-").trim();
+  const all = [...interestOptions, ...selected.filter(item => !interestOptions.includes(item))];
+  const canAdd = own.length > 1 && !all.some(item => item.toLowerCase() === own.toLowerCase());
+  $("#interestOptionsGrid").innerHTML = hits.map(({interest, via}) => `
+    <label class="${selected.includes(interest) ? "is-selected" : ""}">
+      <input type="checkbox" value="${escapeHtml(interest)}" ${selected.includes(interest) ? "checked" : ""} />
+      <span>${escapeHtml(interest)}${selected[0] === interest ? `<small class="interest-primary"> · Starting point</small>` : ""}${via ? `<small class="interest-via">via “${escapeHtml(via)}”</small>` : ""}</span>
+    </label>`).join("") + (canAdd ? `<button id="addOwnInterest" class="interest-add" type="button">+ Add “${escapeHtml(own)}”</button>` : "");
+  $$('#interestOptionsGrid input[type="checkbox"]').forEach(option => option.addEventListener("change", () => {
+    let next = selectedInterestDraft();
+    next = option.checked ? [...next, option.value] : next.filter(item => item !== option.value);
+    interestDraft = {primary: next[0] || "", explore: next.slice(1)};
+    renderInterestOptions();
+  }));
+  $("#addOwnInterest")?.addEventListener("click", addOwnInterest);
+  $("#interestSearchStatus").hidden = !(query && !hits.length);
+}
+
+function openInterestDialog() {
+  interestDraft = {primary: state.interests.primary, explore: [...state.interests.explore]};
+  $("#interestSearchInput").value = "";
+  renderInterestOptions();
+  interestDialog.showModal();
+  $("#interestSearchInput").focus();
+}
+
+function createFilters(container, options, key) {
+  container.innerHTML = options.map(option => `<button class="filter-chip ${state[key] === option ? "active" : ""}" type="button" data-value="${escapeHtml(option)}">${escapeHtml(option)}</button>`).join("");
+  $$("button", container).forEach(button => button.addEventListener("click", () => {
+    state[key] = button.dataset.value;
+    createFilters(container, options, key);
+    renderPeople();
+  }));
+}
+
+const ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
+let activeAlphabetLetter = "";
+let alphabetScrollTicking = false;
+
+function normalizeSearch(value = "") {
+  return String(value).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+}
+
+function personDirectoryKey(person) {
+  return person.sortName || person.name.replace(/^(Dr|Prof)\.\s+/i, "").trim().split(/\s+/).at(-1) || person.name;
+}
+
+function firstDirectoryLetter(value) {
+  const first = normalizeSearch(value).charAt(0).toUpperCase();
+  return /[A-Z]/.test(first) ? first : "#";
+}
+
+function editDistance(a, b) {
+  const left = normalizeSearch(a), right = normalizeSearch(b);
+  const row = Array.from({length: right.length + 1}, (_, index) => index);
+  for (let i = 1; i <= left.length; i += 1) {
+    let previous = row[0]; row[0] = i;
+    for (let j = 1; j <= right.length; j += 1) {
+      const saved = row[j];
+      row[j] = Math.min(row[j] + 1, row[j - 1] + 1, previous + (left[i - 1] === right[j - 1] ? 0 : 1));
+      previous = saved;
+    }
+  }
+  return row[right.length];
+}
+
+function fuzzyScore(value, query) {
+  const text = normalizeSearch(value), needle = normalizeSearch(query);
+  if (!needle) return 0;
+  if (text === needle) return 0;
+  if (text.startsWith(needle)) return 1;
+  if (text.includes(needle)) return 2;
+  const words = text.split(" ");
+  const bestDistance = Math.min(...words.map(word => editDistance(word, needle)));
+  const threshold = needle.length <= 4 ? 1 : needle.length <= 8 ? 2 : 3;
+  return bestDistance <= threshold ? 3 + bestDistance / Math.max(needle.length, 1) : Infinity;
+}
+
+function fuzzyTextMatch(value, query) {
+  const needle = normalizeSearch(query);
+  if (!needle) return true;
+  return needle.split(" ").every(token => fuzzyScore(value, token) < Infinity);
+}
+
+function uniqueSuggestions(items) {
+  const seen = new Set();
+  return items.filter(item => {
+    const key = normalizeSearch(item.label);
+    if (!key || seen.has(key)) return false;
+    seen.add(key); return true;
+  });
+}
+
+function suggestionCandidates(kind) {
+  const affiliations = [...new Set(people.map(person => person.affiliation))].map(label => ({label, type:"Institution"}));
+  const topics = [...new Set(people.flatMap(person => person.topics))].map(label => ({label, type:"Topic"}));
+  const communities = [...new Set(people.flatMap(person => person.community.split(" · ")))].map(label => ({label, type:"Community"}));
+  if (kind === "affiliations") return uniqueSuggestions([...affiliations, ...topics, ...communities]);
+  return uniqueSuggestions([...people.map(person => ({label:person.name, type:"Person"})), ...affiliations, ...topics, ...communities]);
+}
+
+function closeSearchSuggestions(kind) {
+  const input = $(kind === "people" ? "#searchInput" : "#affiliationSearchInput");
+  const panel = $(kind === "people" ? "#peopleSuggestions" : "#affiliationSuggestions");
+  panel.hidden = true; panel.innerHTML = ""; input.setAttribute("aria-expanded", "false");
+}
+
+function applySearchSuggestion(kind, value) {
+  if (kind === "people") {
+    state.query = value; $("#searchInput").value = value; renderPeople();
+  } else {
+    state.affiliationQuery = value; $("#affiliationSearchInput").value = value; renderAffiliations();
+  }
+  closeSearchSuggestions(kind);
+}
+
+function renderSearchSuggestions(kind) {
+  const input = $(kind === "people" ? "#searchInput" : "#affiliationSearchInput");
+  const panel = $(kind === "people" ? "#peopleSuggestions" : "#affiliationSuggestions");
+  const query = input.value.trim();
+  if (!query) { closeSearchSuggestions(kind); return; }
+  const results = suggestionCandidates(kind).map(item => ({...item, score:fuzzyScore(item.label, query)}))
+    .filter(item => item.score < Infinity).sort((a, b) => a.score - b.score || a.label.localeCompare(b.label)).slice(0, 7);
+  panel.innerHTML = results.map(item => `<button class="search-suggestion" type="button" role="option" data-value="${escapeHtml(item.label)}"><b>${escapeHtml(item.label)}</b><span>${item.type}</span></button>`).join("");
+  panel.hidden = results.length === 0; input.setAttribute("aria-expanded", String(results.length > 0));
+  $$(".search-suggestion", panel).forEach(button => {
+    button.addEventListener("click", () => applySearchSuggestion(kind, button.dataset.value));
+    button.addEventListener("keydown", event => {
+      const items = $$(".search-suggestion", panel); const index = items.indexOf(button);
+      if (event.key === "ArrowDown") { event.preventDefault(); items[(index + 1) % items.length].focus(); }
+      if (event.key === "ArrowUp") { event.preventDefault(); items[(index - 1 + items.length) % items.length].focus(); }
+      if (event.key === "Escape") { closeSearchSuggestions(kind); input.focus(); }
+    });
+  });
+}
+
+function groupByAlphabet(items, keyFn) {
+  const groups = new Map();
+  items.forEach(item => {
+    const letter = firstDirectoryLetter(keyFn(item));
+    if (!groups.has(letter)) groups.set(letter, []);
+    groups.get(letter).push(item);
+  });
+  return [...groups.entries()].sort(([a], [b]) => a.localeCompare(b));
+}
+
+function setActiveAlphabet(letter) {
+  activeAlphabetLetter = letter;
+  $$("button[data-letter]", $("#alphabetRail")).forEach(button => button.classList.toggle("active", button.dataset.letter === letter));
+}
+
+function renderAlphabetRail(availableLetters) {
+  const available = new Set(availableLetters);
+  $("#alphabetRail").innerHTML = ALPHABET.map(letter => `<button type="button" data-letter="${letter}" aria-label="Jump to ${letter}" ${available.has(letter) ? "" : "disabled"}>${letter}</button>`).join("");
+  setActiveAlphabet(available.has(activeAlphabetLetter) ? activeAlphabetLetter : (availableLetters[0] || ""));
+}
+
+function updateActiveAlphabetFromScroll() {
+  alphabetScrollTicking = false;
+  const selector = state.tab === "people" ? "#peopleGrid .alphabet-group" : "#affiliationGrid .alphabet-group";
+  const groups = $$(selector).filter(group => !group.hidden);
+  if (!groups.length) return;
+  let active = groups[0].dataset.letter;
+  const atPageEnd = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+  if (atPageEnd) active = groups[groups.length - 1].dataset.letter;
+  else groups.forEach(group => { if (group.getBoundingClientRect().top <= 150) active = group.dataset.letter; });
+  if (active !== activeAlphabetLetter) setActiveAlphabet(active);
+}
+
+function requestAlphabetUpdate() {
+  if (alphabetScrollTicking) return;
+  alphabetScrollTicking = true; requestAnimationFrame(updateActiveAlphabetFromScroll);
+}
+
+function filteredPeople() {
+  const q = state.query.trim();
+  return people.filter(person => {
+    const matchesTopic = state.topic === "All topics" || person.topics.includes(state.topic);
+    const matchesRelation = state.relation === "All relationships" || person.relations.includes(state.relation);
+    const haystack = [person.name, person.affiliation, person.role, person.why, person.community, ...person.topics].join(" ");
+    return matchesTopic && matchesRelation && fuzzyTextMatch(haystack, q);
+  }).sort((a, b) => personDirectoryKey(a).localeCompare(personDirectoryKey(b)) || a.name.localeCompare(b.name));
+}
+
+function personCard(person) {
+  const isSelected = state.selected.has(person.id);
+  return `
+    <article class="person-card ${isSelected ? "selected" : ""}" data-person-id="${person.id}">
+      <button class="select-person" type="button" aria-label="${isSelected ? "Deselect" : "Select"} ${escapeHtml(person.name)}" aria-pressed="${isSelected}" data-tip="${isSelected ? "Deselect" : "Select to add to My People"}">${isSelected ? "✓" : "+"}</button>
+      <div class="person-head">
+        ${personAvatar(person)}
+        <div><h3 class="person-name"><button class="person-open" type="button" aria-label="View details for ${escapeHtml(person.name)}">${escapeHtml(person.name)}</button></h3><p class="affiliation">${escapeHtml(person.affiliation)}</p></div>
+      </div>
+      <p class="person-touchpoint-line"><span>${escapeHtml(person.touchpoint)}</span></p>
+    </article>`;
+}
+
+function personCardTags(person) {
+  return `<div class="person-card-tags" aria-label="Conference role and research areas"><span class="person-card-tag role">${escapeHtml(person.role)}</span>${person.topics.map(topic => `<span class="person-card-tag">${escapeHtml(topic)}</span>`).join("")}</div>`;
+}
+
+function renderPeople() {
+  const results = filteredPeople();
+  const groups = groupByAlphabet(results, personDirectoryKey);
+  peopleGrid.innerHTML = groups.map(([letter, members]) => `<section class="alphabet-group" id="people-letter-${letter}" data-letter="${letter}" aria-labelledby="people-heading-${letter}"><h3 class="alphabet-heading" id="people-heading-${letter}">${letter} · ${members.length} ${members.length === 1 ? "person" : "people"}</h3><div class="people-grid-group">${members.map(personCard).join("")}</div></section>`).join("");
+  $("#resultSummary").innerHTML = `<strong>${results.length} ${state.query.trim() ? "matches" : "people"}</strong>`;
+  emptyState.hidden = results.length > 0 || state.tab !== "people";
+  peopleGrid.hidden = state.tab !== "people";
+  bindCardEvents();
+  if (state.tab === "people") {
+    renderAlphabetRail(groups.map(([letter]) => letter));
+    requestAnimationFrame(requestAlphabetUpdate);
+  }
+}
+
+function bindCardEvents() {
+  $$(".person-card", peopleGrid).forEach(card => {
+    const person = people.find(item => item.id === card.dataset.personId);
+    $(".select-person", card).addEventListener("click", () => toggleSelection(person.id));
+    card.addEventListener("click", event => { if (event.target.closest(".select-person, a")) return; openDrawer(person); });
+  });
+}
+
+function toggleSelection(id) {
+  state.selectedContent.clear();
+  updateContentPlanBar();
+  state.selected.has(id) ? state.selected.delete(id) : state.selected.add(id);
+  renderSelectionSurface();
+  updateCompareBar();
+}
+
+function renderSelectionSurface() {
+  if (state.view === "recommendations") renderRecommendations();
+  else renderPeople();
+}
+
+function updateCompareBar() {
+  const count = state.selected.size;
+  $("#selectedCount").textContent = count;
+  $("#compareBar").hidden = count === 0;
+}
+
+function selectedPeople() {
+  return people.filter(person => state.selected.has(person.id));
+}
+
+function openBulkSaveDialog() {
+  const selected = selectedPeople();
+  if (!selected.length) return;
+  // Each person: a quick note right away, plus optional details (why, where) — the same fields as "Save with intention".
+  const contexts = [...$("#contextSelect").options].map(o => o.value ? o.value : "");
+  $("#bulkSelectedList").innerHTML = selected.map(person => {
+    const id = person.id, ex = state.saved[id] || {}, known = person.affiliation && !/not listed/i.test(person.affiliation);
+    return `<li class="bulk-person" data-person-id="${id}">
+      <div class="bp-row">
+        <div class="bp-name"><b>${escapeHtml(person.name)}</b>${known ? `<small>${escapeHtml(person.affiliation)}</small>` : ""}</div>
+        <input class="bp-note" type="text" maxlength="240" value="${escapeHtml(ex.note || "")}" placeholder="Quick note — field, where you met" aria-label="Note for ${escapeHtml(person.name)}">
+        <button class="bp-more" type="button" aria-expanded="false" aria-controls="bp-${id}" aria-label="More details for ${escapeHtml(person.name)}" data-tip="More details"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>
+      </div>
+      <div class="bp-detail" id="bp-${id}" hidden>
+        <fieldset><legend>Why are you saving them?</legend><div class="choice-grid">${intentions.map(item => `<label class="choice-option"><input type="radio" name="bp-intent-${id}" value="${escapeHtml(item)}" ${ex.intention === item ? "checked" : ""}><span>${escapeHtml(item)}</span></label>`).join("")}</div>
+          <label class="other-reason-field bp-other" hidden>Other reason<textarea rows="2" maxlength="240" placeholder="Write your own reason for saving this person.">${escapeHtml(ex.otherReason || "")}</textarea></label></fieldset>
+        <fieldset><legend>Where did you notice them? <small>(optional)</small></legend>
+          <select class="bp-context">${contexts.map(v => `<option value="${escapeHtml(v)}" ${(ex.context || "") === v ? "selected" : ""}>${escapeHtml(v || "Not sure yet")}</option>`).join("")}</select></fieldset>
+      </div>
+    </li>`;
+  }).join("");
+  $$(".bulk-person", bulkSaveDialog).forEach(li => {
+    const more = $(".bp-more", li), detail = $(".bp-detail", li), other = $(".bp-other", li);
+    more.addEventListener("click", () => { const open = more.getAttribute("aria-expanded") !== "true"; more.setAttribute("aria-expanded", String(open)); detail.hidden = !open; });
+    const syncOther = () => { other.hidden = ($("input[type=radio]:checked", li) || {}).value !== "Other"; };
+    li.addEventListener("change", syncOther); syncOther();
+  });
+  $("#confirmBulkSave").textContent = `Add ${selected.length} to My People`;
+  bulkSaveDialog.showModal();
+}
+
+function selectedRecommendationContent() {
+  return contentRecommendations.filter(item => state.selectedContent.has(item.id));
+}
+
+function updateContentPlanBar() {
+  const count = state.selectedContent.size;
+  $("#selectedContentCount").textContent = count;
+  $("#contentPlanBar").hidden = count === 0;
+}
+
+function toggleContentSelection(id) {
+  state.selected.clear();
+  updateCompareBar();
+  state.selectedContent.has(id) ? state.selectedContent.delete(id) : state.selectedContent.add(id);
+  renderRecommendations();
+  if (state.view === "recommendations-content") renderRecommendationCatalog();
+  updateContentPlanBar();
+}
+
+function openBulkPlanDialog() {
+  const selected = selectedRecommendationContent();
+  if (!selected.length) return;
+  $("#bulkPlanList").innerHTML = selected.map(item => `<li><b>${escapeHtml(item.title)}</b><small>${escapeHtml(item.meta.replace(/^[^·]+·\s*/, ""))}</small></li>`).join("");
+  $("#confirmBulkPlan").textContent = `Add ${selected.length} to My Plan`;
+  bulkPlanDialog.showModal();
+}
+
+function openDrawer(person) {
+  state.activePerson = person;
+  $("#drawerContent").innerHTML = `
+    <div class="drawer-profile-head">${personAvatar(person)}<div><h2 id="drawerName">${escapeHtml(person.name)}</h2><p class="affiliation">${escapeHtml(person.affiliation)}</p></div></div>
+    <div class="drawer-section"><span>CONFERENCE ROLE</span><h3>${escapeHtml(person.role)}</h3><div class="role-row">${person.topics.map(t => `<span class="tag">${escapeHtml(t)}</span>`).join("")}</div></div>
+    <div class="drawer-section"><span>AT CHI</span><h3>${escapeHtml(person.touchpoint)}</h3><p>${escapeHtml(person.work)}</p><p class="drawer-links"><a href="${programHref(person.sessionId)}">Open session in Program</a><a href="${mapHref(person.room)}">Show room on Map</a></p></div>
+    <div class="drawer-actions"><button id="drawerSave" class="primary-button" type="button">${state.saved[person.id] ? "Update saved intention" : "Save with intention"}</button><a class="secondary-button" href="${programHref(person.sessionId)}">See their paper in Program</a></div>`;
+  showPanel(drawer);
+  $("#drawerSave").addEventListener("click", () => openSaveDialog(person));
+}
+
+// Side panels: closed = inert (no Tab, no screen reader); open = focus moves in, and returns to the opener on close.
+let panelOpener = null;
+function showPanel(panel) {
+  if (!panel.classList.contains("open")) panelOpener = document.activeElement;
+  panel.classList.add("open"); panel.removeAttribute("inert"); panel.setAttribute("aria-hidden", "false"); backdrop.hidden = false;
+  const first = panel.querySelector("button, a[href], input, select, textarea, [tabindex]:not([tabindex='-1'])");
+  if (first) setTimeout(() => first.focus(), 0);
+}
+function closeDrawers() {
+  const wasOpen = drawer.classList.contains("open") || savedPanel.classList.contains("open");
+  for (const panel of [drawer, savedPanel]) { panel.classList.remove("open"); panel.setAttribute("aria-hidden", "true"); panel.setAttribute("inert", ""); }
+  backdrop.hidden = true;
+  if (wasOpen && panelOpener && document.contains(panelOpener)) panelOpener.focus();
+  panelOpener = null;
+}
+
+function openSaveDialog(person) {
+  state.activePerson = person;
+  const existing = state.saved[person.id] || {};
+  $("#saveDialogTitle").textContent = `Save ${person.name}`;
+  $("#intentionOptions").innerHTML = intentions.map((item, index) => `<label class="choice-option"><input type="radio" name="intention" value="${escapeHtml(item)}" ${existing.intention === item || (!existing.intention && index === 0) ? "checked" : ""}><span>${escapeHtml(item)}</span></label>`).join("");
+  $("#otherReason").value = existing.otherReason || "";
+  updateOtherReasonVisibility();
+  $("#contextSelect").value = existing.context || "";
+  $("#privateNote").value = existing.note || "";
+  saveDialog.showModal();
+}
+
+function updateOtherReasonVisibility() {
+  const isOther = $("input[name='intention']:checked")?.value === "Other";
+  $("#otherReasonField").hidden = !isOther;
+  $("#otherReason").required = isOther;
+}
+
+function persistSaves() {
+  STORE.write("people", state.saved);
+  updateSavedCounts(); renderSaved(); renderPeople(); renderRecommendations();
+}
+
+function updateSavedCounts() {
+  const count = Object.keys(state.saved).length;
+  $("#savedCountTop").textContent = count;
+}
+
+function renderSaved() {
+  const entries = Object.entries(state.saved);
+  $("#savedList").innerHTML = entries.length ? entries.map(([id, save]) => {
+    const person = people.find(p => p.id === id); if (!person) return "";
+    const intentionLabel = save.intention === "Other" && save.otherReason ? `Other — ${save.otherReason}` : save.intention;
+    return `<article class="saved-item" data-person-id="${id}"><div class="saved-item-head"><h3>${escapeHtml(person.name)}</h3><button class="remove-save" type="button">Remove</button></div><div class="saved-meta"><span><b>Intention:</b> ${escapeHtml(intentionLabel)}</span><span><b>Noticed at:</b> ${escapeHtml(save.context)}</span><span><b>Next touchpoint:</b> ${escapeHtml(person.touchpoint)}</span></div>${save.note ? `<div class="saved-note">${escapeHtml(save.note)}</div>` : ""}</article>`;
+  }).join("") : `<div class="saved-empty"><b>No saved people yet.</b><p>Use “Save with intention” on a person card to keep the reason and conference context.</p></div>`;
+  $$(".remove-save", $("#savedList")).forEach(button => button.addEventListener("click", () => {
+    const id = button.closest(".saved-item").dataset.personId; delete state.saved[id]; persistSaves(); showToast("Removed from saved people.");
+  }));
+}
+
+function openSavedPanel() {
+  const opener = document.activeElement; closeDrawers(); renderSaved(); panelOpener = null; showPanel(savedPanel); panelOpener = opener;
+}
+
+function renderAffiliations() {
+  const query = state.affiliationQuery.trim();
+  const groups = [...new Set(people.map(p => p.affiliation))].map(name => {
+    const members = people.filter(p => p.affiliation === name);
+    return {name, members, topics: [...new Set(members.flatMap(p => p.topics))]};
+  }).filter(group => fuzzyTextMatch([group.name, ...group.topics].join(" "), query)).sort((a, b) => a.name.localeCompare(b.name));
+  const alphabeticalGroups = groupByAlphabet(groups, group => group.name);
+  $("#affiliationSummary").innerHTML = `<strong>${groups.length} ${query ? "matches" : "affiliations"}</strong>`;
+  affiliationGrid.innerHTML = alphabeticalGroups.map(([letter, members]) => `<section class="alphabet-group" id="affiliations-letter-${letter}" data-letter="${letter}" aria-labelledby="affiliations-heading-${letter}"><h3 class="alphabet-heading" id="affiliations-heading-${letter}">${letter}</h3><div class="affiliation-grid-group">${members.map(group => `<article class="affiliation-card"><h3>${escapeHtml(group.name)}</h3><p>${group.members.length} ${group.members.length === 1 ? "person" : "people"} · ${group.topics.map(escapeHtml).join(" · ")}</p><button type="button" data-affiliation="${escapeHtml(group.name)}">View related people</button></article>`).join("")}</div></section>`).join("");
+  affiliationEmptyState.hidden = groups.length > 0 || state.tab !== "affiliations";
+  $$('[data-affiliation]', affiliationGrid).forEach(button => button.addEventListener("click", () => {
+    state.tab = "people"; state.query = button.dataset.affiliation; $("#searchInput").value = state.query; setTab("people"); renderPeople();
+  }));
+  if (state.tab === "affiliations") renderAlphabetRail(alphabeticalGroups.map(([letter]) => letter));
+}
+
+function setTab(tab) {
+  state.tab = tab;
+  $("#peopleTab").classList.toggle("active", tab === "people"); $("#peopleTab").setAttribute("aria-selected", tab === "people");
+  $("#affiliationsTab").classList.toggle("active", tab === "affiliations"); $("#affiliationsTab").setAttribute("aria-selected", tab === "affiliations");
+  peopleGrid.hidden = tab !== "people"; affiliationGrid.hidden = tab !== "affiliations";
+  $(".filter-section").style.display = tab === "people" ? "grid" : "none";
+  $(".filter-section.compact").style.display = tab === "people" ? "grid" : "none";
+  $(".results-toolbar").style.display = tab === "people" ? "flex" : "none";
+  $("#peopleSearchPanel").hidden = tab !== "people";
+  $("#affiliationSearchPanel").hidden = tab !== "affiliations";
+  $("#affiliationResultsToolbar").hidden = tab !== "affiliations";
+  $("#directory-title").textContent = tab === "people" ? "People" : "Affiliations";
+  emptyState.hidden = true;
+  affiliationEmptyState.hidden = true;
+  if (tab === "affiliations") renderAffiliations(); else renderPeople();
+}
+
+function recommendationPeople() {
+  const orders = {
+    "Trending": ["maya-chen", "samira-okafor", "aisha-rahman"],
+    "Explore by Topic": ["noah-williams", "elena-ruiz", "joon-park"],
+    "Related to My Interests": ["maya-chen", "elena-ruiz", "samira-okafor"]
+  };
+  const selectedTopics = new Set([state.interests.primary, ...state.interests.explore]);
+  const candidates = people.filter(person => !person.id.startsWith("sample-"));
+  const ranked = [...candidates].sort((a, b) => {
+    const bMatches = b.topics.filter(topic => selectedTopics.has(topic)).length;
+    const aMatches = a.topics.filter(topic => selectedTopics.has(topic)).length;
+    return bMatches - aMatches || b.fit - a.fit || a.name.localeCompare(b.name);
+  });
+  const seeded = orders[state.recommendationCategory] || [];
+  const order = state.recommendationCategory === "Related to My Interests"
+    ? ranked.map(person => person.id)
+    : [...seeded, ...ranked.map(person => person.id)];
+  return [...new Set(order)]
+    .map(id => people.find(person => person.id === id))
+    .filter(person => person && (state.recommendationTopic === "All topics" || person.topics.includes(state.recommendationTopic)))
+    .slice(0, 12);
+}
+
+function recommendationPersonCard(person) {
+  const isSelected = state.selected.has(person.id);
+  return `
+    <article class="person-card recommendation-person-card ${isSelected ? "selected" : ""}" data-person-id="${person.id}">
+      <button class="select-person rec-select-person" type="button" aria-label="${isSelected ? "Deselect" : "Select"} ${escapeHtml(person.name)}" aria-pressed="${isSelected}" data-tip="${isSelected ? "Deselect" : "Select to add to My People"}">${isSelected ? "✓" : "+"}</button>
+      <div class="person-head">
+        ${personAvatar(person)}
+        <div><h3 class="person-name"><button class="person-open" type="button" aria-label="View details for ${escapeHtml(person.name)}">${escapeHtml(person.name)}</button></h3><p class="affiliation">${escapeHtml(person.affiliation)}</p></div>
+      </div>
+      <p class="person-touchpoint-line"><span>${escapeHtml(person.touchpoint)}</span></p>
+    </article>`;
+}
+
+function contentRecommendationCard(item) {
+  const isSelected = state.selectedContent.has(item.id);
+  return `
+    <article class="content-recommendation-card ${isSelected ? "selected" : ""}" data-recommendation-id="content:${item.id}" data-content-id="${item.id}">
+      <button class="select-content" type="button" aria-label="${isSelected ? "Deselect" : "Select"} ${escapeHtml(item.title)}" aria-pressed="${isSelected}" data-tip="${isSelected ? "Deselect" : "Select to add to My Plan"}">${isSelected ? "✓" : "+"}</button>
+      <div class="content-type-row"><span class="content-type ${item.type.toLowerCase()}">${item.type.toUpperCase()}</span></div>
+      <h3><button class="content-title-button" type="button">${escapeHtml(item.title)}</button></h3>
+      <p class="content-authors">${escapeHtml(item.authors)}</p>
+      <p class="affiliation">${escapeHtml(item.meta.replace(/^[^·]+·\s*/, ""))}</p>
+    </article>`;
+}
+
+function renderContentDetail(item) {
+  const saved = state.contentSaves.has(item.id);
+  const scheduled = state.scheduleSaves.has(item.id);
+  const selectedInterestTopics = new Set([state.interests.primary, ...state.interests.explore]);
+  const relatedPeople = people.filter(person => person.topics.includes(item.topic) || person.topics.some(topic => selectedInterestTopics.has(topic))).slice(0, 3);
+  const sessions = sessionDetails[item.id] || [];
+  const sessionCards = sessions.map(session => {
+    const sessionKey = `${item.id}:${session.id}`; // "session:<rec>:<programSessionId>" → plan
+    const open = state.activeSession === sessionKey;
+    const sessionSaved = state.scheduleSaves.has(`session:${sessionKey}`);
+    // One flat row: the card opens the session in Program; the room opens the Map.
+    return `<a class="detail-session-card" href="${programHref(session.id)}"><span class="session-day">${escapeHtml(session.time.split(" · ")[0])}</span><span><b>${escapeHtml(session.title)}</b><small>${escapeHtml(session.time)} · <span class="room-link" role="link" tabindex="0" data-href="${mapHref(session.room)}">${escapeHtml(session.location)}</span></small></span></a>`;
+  }).join("");
+  $("#contentDetail").innerHTML = `
+    <button id="backToRecommendations" class="detail-back" type="button">← Back to Recommendations</button>
+    <header class="detail-hero"><div class="content-type-row"><span class="content-type ${item.type.toLowerCase()}">${item.type.toUpperCase()}</span><span class="content-lens">${escapeHtml(item.topic)}</span></div><h1>${escapeHtml(item.title)}</h1><p class="detail-authors">${escapeHtml(item.authors)}</p><p class="detail-meta">${escapeHtml(item.meta)}</p><div class="detail-hero-row"><div class="detail-reason"><span>WHY THIS APPEARED</span><p>${escapeHtml(personalizedReason(item.why))}</p></div><div class="detail-primary-actions"><button id="detailSave" class="secondary-button ${saved ? "saved-action" : ""}" type="button" ${item.contentId ? "" : "hidden"}>${saved ? "✓ Saved" : "Save paper"}</button><button id="detailSchedule" class="primary-button ${scheduled ? "scheduled" : ""}" type="button">${scheduled ? "✓ In My plan" : "Add to My plan"}</button></div></div></header>
+    <section class="detail-body-grid"><article class="detail-copy"><h2>Abstract &amp; topics</h2><p>${escapeHtml(item.abstract)}</p><div class="role-row"><span class="tag">${escapeHtml(item.topic)}</span><span class="tag">${escapeHtml(item.bridge)}</span></div></article></section>
+    <section class="detail-sessions"><div class="detail-section-heading"><h2>Sessions, time &amp; location</h2></div><div class="detail-session-list">${sessionCards}</div></section>
+    <section class="detail-related"><h2>Related research &amp; people</h2><div class="detail-related-grid">${relatedPeople.map(person => `<button class="related-person" type="button" data-person-id="${person.id}">${personAvatar(person)}<span><b>${escapeHtml(person.name)}</b><small>${escapeHtml(person.affiliation)}</small></span></button>`).join("")}</div></section>
+    <section class="research-materials" aria-labelledby="materials-title"><div class="detail-section-heading"><h2 id="materials-title">Research materials</h2></div><div class="material-row"><button class="material-action primary-button" type="button" ${item.paperAvailable ? "" : "disabled"}>${item.paperAvailable ? "Read Full Paper" : "Paper unavailable"}</button><button class="material-action secondary-button" type="button" ${item.videoAvailable ? "" : "disabled"}>${item.videoAvailable ? `Watch Presentation · ${escapeHtml(item.videoDuration)}` : "Video unavailable"}</button></div></section>`;
+  $("#backToRecommendations").addEventListener("click", () => history.state && history.state.recDetail ? history.back() : setView("recommendations"));
+  const toggleSave = () => { state.contentSaves.has(item.id) ? state.contentSaves.delete(item.id) : state.contentSaves.add(item.id); persistRecommendationFeedback(); renderRecommendations(); renderContentDetail(item); showToast(state.contentSaves.has(item.id) ? "Paper saved." : "Paper removed."); };
+  const toggleSchedule = () => { state.scheduleSaves.has(item.id) ? state.scheduleSaves.delete(item.id) : state.scheduleSaves.add(item.id); persistRecommendationFeedback(); renderRecommendations(); renderContentDetail(item); showToast(state.scheduleSaves.has(item.id) ? "Added to My plan." : "Removed from My plan."); };
+  $("#detailSave").addEventListener("click", toggleSave); $("#detailSchedule").addEventListener("click", toggleSchedule);
+  $$(".detail-session-card .room-link").forEach(link => {
+    const go = event => { event.preventDefault(); event.stopPropagation(); location.href = link.dataset.href; };
+    link.addEventListener("click", go);
+    link.addEventListener("keydown", event => { if (event.key === "Enter") go(event); });
+  });
+  $$(".session-specific-schedule").forEach(button => button.addEventListener("click", () => { const key = `session:${button.dataset.sessionKey}`; state.scheduleSaves.has(key) ? state.scheduleSaves.delete(key) : state.scheduleSaves.add(key); persistRecommendationFeedback(); renderContentDetail(item); showToast(state.scheduleSaves.has(key) ? "Session added to My plan." : "Session removed from My plan."); }));
+  $$(".material-action:not([disabled])").forEach(button => button.addEventListener("click", () => showToast("Not available yet.")));
+  $$(".related-person").forEach(button => button.addEventListener("click", () => openDrawer(people.find(person => person.id === button.dataset.personId))));
+}
+
+function openContentDetail(item) {
+  state.activeContent = item; state.activeSession = null; state.view = "content-detail"; closeDrawers();
+  $("#contentPlanBar").hidden = true;
+  $("#peopleView").hidden = true; $("#recommendationsView").hidden = true; $("#recommendationCatalogView").hidden = true; $("#contentDetailView").hidden = false;
+  if (window.CHIShell) CHIShell.setActive("recommendations");
+  // Push an entry so the browser Back button returns to the list instead of leaving the site.
+  if (location.hash !== `#recommendations-${item.id}`) history.pushState({ recDetail: true }, "", `#recommendations-${item.id}`); renderContentDetail(item); window.scrollTo({top: 0, behavior: "smooth"});
+}
+
+function persistRecommendationFeedback() {
+  lsSet("chi-dismissed-recommendations", JSON.stringify([...state.dismissedRecommendations]));
+  lsSet("chi-liked-recommendations", JSON.stringify([...state.likedRecommendations]));
+}
+
+function filteredContentRecommendations() {
+  return contentRecommendations.filter(item =>
+    item.categories.includes(state.recommendationCategory) &&
+    (state.recommendationTopic === "All topics" || item.topic === state.recommendationTopic) &&
+    (state.recommendationType === "All types" || item.type === state.recommendationType) &&
+    (state.recommendationDate === "All dates" || item.date === state.recommendationDate)
+  );
+}
+
+// One row per interest (primary first), each with its own tag, so it is clear why things are recommended.
+function interestRowsFor(items, matches, card, perRow) {
+  const topics = state.recommendationTopic !== "All topics" ? [state.recommendationTopic] : [state.interests.primary, ...state.interests.explore].filter(Boolean);
+  const used = new Set();
+  return topics.map((topic, index) => {
+    const hits = items.filter(item => matches(item, topic));
+    const fresh = hits.filter(item => !used.has(item.id)), seen = hits.filter(item => used.has(item.id));
+    const row = (fresh.length ? fresh : seen).slice(0, perRow);
+    row.forEach(item => used.add(item.id));
+    if (!row.length) return "";
+    const primary = topic === state.interests.primary && state.recommendationTopic === "All topics";
+    return `<div class="interest-row"><div class="interest-row-label"><span class="interest-chip${primary ? " is-primary" : ""}">${escapeHtml(topic)}</span></div><div class="interest-row-cards">${row.map(card).join("")}</div></div>`;
+  }).join("");
+}
+
+function renderRecommendations() {
+  const peopleResults = recommendationPeople();
+  const contentResults = contentRecommendations.filter(item =>
+    (state.recommendationType === "All types" || item.type === state.recommendationType) &&
+    (state.recommendationDate === "All dates" || item.date === state.recommendationDate));
+  const peoplePool = people.filter(person => !person.id.startsWith("sample-")).sort((a, b) => b.fit - a.fit || a.name.localeCompare(b.name));
+  const contentRows = interestRowsFor(contentResults, (item, topic) => item.topics.includes(topic), contentRecommendationCard, 3);
+  const peopleRows = interestRowsFor(peoplePool, (person, topic) => person.topics.includes(topic), recommendationPersonCard, 3);
+  $("#recommendedPeopleGrid").className = "interest-rows";
+  $("#recommendedContentGrid").className = "interest-rows";
+  $("#recommendedPeopleGrid").innerHTML = peopleRows || `<div class="recommendation-empty">No people match the current research topic.</div>`;
+  $("#recommendedContentGrid").innerHTML = contentRows || `<div class="recommendation-empty">No content matches the current filters.</div>`;
+  const contentMore = $("#moreRecommendationContent");
+  contentMore.hidden = contentResults.length <= 3;
+  contentMore.innerHTML = `More <span aria-hidden="true">→</span>`;
+  const peopleMore = $("#moreRecommendationPeople");
+  peopleMore.hidden = peopleResults.length <= 3;
+  peopleMore.innerHTML = `More <span aria-hidden="true">→</span>`;
+  bindRecommendationEvents();
+}
+
+function syncRecommendationFilterControls() {
+  [["recommendationTopic", "catalogTopic", state.recommendationTopic], ["recommendationType", "catalogType", state.recommendationType], ["recommendationDate", "catalogDate", state.recommendationDate]].forEach(([primaryId, catalogId, value]) => {
+    const primary = document.getElementById(primaryId); const catalog = document.getElementById(catalogId);
+    if (primary) primary.value = value;
+    if (catalog) catalog.value = value;
+  });
+}
+
+function bindContentCardEvents(root) {
+  $$(".content-recommendation-card", root).forEach(card => {
+    const item = contentRecommendations.find(content => content.id === card.dataset.contentId);
+    $(".select-content", card).addEventListener("click", () => toggleContentSelection(item.id));
+    // The whole card opens the detail; the title button is the keyboard / screen-reader target.
+    card.addEventListener("click", event => { if (event.target.closest(".select-content, a")) return; openContentDetail(item); });
+  });
+}
+
+function renderRecommendationCatalog() {
+  const contentResults = filteredContentRecommendations();
+  $("#recommendationCatalogCount").textContent = `${contentResults.length} ${contentResults.length === 1 ? "item" : "items"}`;
+  $("#recommendationCatalogGrid").innerHTML = contentResults.length
+    ? contentResults.map(contentRecommendationCard).join("")
+    : `<div class="recommendation-empty">No content matches the current filters.</div>`;
+  syncRecommendationFilterControls();
+  bindContentCardEvents($("#recommendationCatalogGrid"));
+}
+
+function bindRecommendationPersonEvents(root) {
+  $$(".recommendation-person-card", root).forEach(card => {
+    const person = people.find(item => item.id === card.dataset.personId);
+    $(".rec-select-person", card).addEventListener("click", () => toggleSelection(person.id));
+    card.addEventListener("click", event => { if (event.target.closest(".select-person, a")) return; openDrawer(person); });
+  });
+}
+
+function renderRecommendationPeopleCatalog() {
+  const peopleResults = recommendationPeople();
+  $("#recommendationPeopleCatalogGrid").innerHTML = peopleResults.length
+    ? peopleResults.map(recommendationPersonCard).join("")
+    : `<div class="recommendation-empty">No people match the current research topic.</div>`;
+  bindRecommendationPersonEvents($("#recommendationPeopleCatalogGrid"));
+}
+
+function bindRecommendationEvents() {
+  bindRecommendationPersonEvents($("#recommendedPeopleGrid"));
+  bindContentCardEvents($("#recommendedContentGrid"));
+}
+
+function dismissRecommendation(key, message) {
+  state.dismissedRecommendations.add(key);
+  persistRecommendationFeedback(); renderRecommendations(); showToast(message);
+}
+
+function likeRecommendation(key) {
+  if (state.likedRecommendations.has(key)) state.likedRecommendations.delete(key); else state.likedRecommendations.add(key);
+  persistRecommendationFeedback(); renderRecommendations();
+  showToast(state.likedRecommendations.has(key) ? "Similar people recommendations will be prioritized." : "Preference removed.");
+}
+
+function openRelatedPeopleDirectory() {
+  state.tab = "people";
+  state.query = "";
+  state.relation = "All relationships";
+  state.topic = state.recommendationTopic !== "All topics" && topicOptions.includes(state.recommendationTopic)
+    ? state.recommendationTopic
+    : state.interests.primary;
+  activeAlphabetLetter = "";
+  $("#searchInput").value = "";
+  createFilters($("#topicFilters"), topicOptions, "topic");
+  createFilters($("#relationFilters"), relationOptions, "relation");
+  setTab("people");
+  history.pushState({recPeople: true}, "", "#people-related");
+  setView("people-related", false);
+}
+
+function setView(view, updateHash = true) {
+  state.view = view;
+  const peopleVisible = view === "people" || view === "people-related";
+  if (window.CHIShell) CHIShell.setActive(view === "people" ? "people" : "recommendations");
+  closeDrawers();
+  $("#peopleView").hidden = !peopleVisible;
+  $("#recommendationsView").hidden = view !== "recommendations";
+  $("#recommendationCatalogView").hidden = view !== "recommendations-content";
+  $("#recommendationPeopleCatalogView").hidden = view !== "recommendations-people";
+  $("#contentDetailView").hidden = true;
+  $("#backToDiscoverFromPeople").hidden = view !== "people-related";
+  $("#page-title").textContent = view === "people-related" ? "Related people" : "People";
+  if (updateHash) history.replaceState(null, "", view === "recommendations-content" ? "#recommendations-content" : (view === "recommendations-people" ? "#recommendations-people" : (view === "people-related" ? "#people-related" : (view === "recommendations" ? "#recommendations" : "#people"))));
+  if (peopleVisible) { setTab(state.tab); updateCompareBar(); }
+  if (view === "recommendations") { renderRecommendations(); updateContentPlanBar(); }
+  if (view === "recommendations-content") { renderRecommendationCatalog(); updateContentPlanBar(); }
+  if (view === "recommendations-people") { renderRecommendationPeopleCatalog(); updateCompareBar(); }
+  window.scrollTo({top: 0, behavior: "smooth"});
+}
+
+let toastTimer;
+function showToast(message) {
+  const toast = $("#toast"); toast.textContent = message; toast.classList.add("show");
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => toast.classList.remove("show"), 2600);
+}
+
+$("#searchInput").addEventListener("input", event => { state.query = event.target.value; renderPeople(); renderSearchSuggestions("people"); });
+$("#searchInput").addEventListener("focus", () => renderSearchSuggestions("people"));
+$("#searchInput").addEventListener("keydown", event => { if (event.key === "ArrowDown" && !$("#peopleSuggestions").hidden) { event.preventDefault(); $(".search-suggestion", $("#peopleSuggestions"))?.focus(); } });
+$("#affiliationSearchInput").addEventListener("input", event => { state.affiliationQuery = event.target.value; renderAffiliations(); renderSearchSuggestions("affiliations"); });
+$("#affiliationSearchInput").addEventListener("focus", () => renderSearchSuggestions("affiliations"));
+$("#affiliationSearchInput").addEventListener("keydown", event => { if (event.key === "ArrowDown" && !$("#affiliationSuggestions").hidden) { event.preventDefault(); $(".search-suggestion", $("#affiliationSuggestions"))?.focus(); } });
+$("#clearAffiliationSearch").addEventListener("click", () => { state.affiliationQuery = ""; $("#affiliationSearchInput").value = ""; closeSearchSuggestions("affiliations"); renderAffiliations(); $("#affiliationSearchInput").focus(); });
+$("#clearFilters").addEventListener("click", () => { state.topic = topicOptions[0]; state.relation = relationOptions[0]; state.query = ""; $("#searchInput").value = ""; createFilters($("#topicFilters"), topicOptions, "topic"); createFilters($("#relationFilters"), relationOptions, "relation"); renderPeople(); });
+$("#peopleTab").addEventListener("click", () => setTab("people"));
+$("#affiliationsTab").addEventListener("click", () => setTab("affiliations"));
+// The site sidebar links to people/ and people/#recommendations; switch views when only the hash changes.
+window.addEventListener("hashchange", () => setView(location.hash === "#recommendations-content" ? "recommendations-content" : (location.hash === "#recommendations-people" ? "recommendations-people" : (location.hash === "#people-related" ? "people-related" : (location.hash.startsWith("#recommendations") ? "recommendations" : "people"))), false));
+$$('.recommendation-lens').forEach(button => button.addEventListener("click", () => {
+  state.recommendationCategory = button.dataset.category;
+  $$('.recommendation-lens').forEach(item => item.classList.toggle("active", item === button));
+  renderRecommendations(); showToast(`Recommendation category changed to ${state.recommendationCategory}.`);
+}));
+$("#recommendationTopic").addEventListener("change", event => { state.recommendationTopic = event.target.value; renderRecommendations(); });
+$("#recommendationType").addEventListener("change", event => { state.recommendationType = event.target.value; renderRecommendations(); });
+$("#recommendationDate").addEventListener("change", event => { state.recommendationDate = event.target.value; renderRecommendations(); });
+function syncFilterIdle() {
+  document.querySelectorAll(".recommendation-filter-bar").forEach(bar => {
+    const idle = [...bar.querySelectorAll("select")].every(sel => sel.selectedIndex <= 0);
+    bar.classList.toggle("is-idle", idle);
+    const clear = bar.querySelector("button"); if (clear) clear.title = clear.textContent.trim();
+  });
+}
+["change", "click"].forEach(type => document.addEventListener(type, event => { if (event.target.closest && event.target.closest(".recommendation-filter-bar")) setTimeout(syncFilterIdle); }));
+addEventListener("hashchange", () => setTimeout(syncFilterIdle));
+setTimeout(syncFilterIdle);
+$("#clearRecommendationFilters").addEventListener("click", () => {
+  state.recommendationTopic = "All topics"; state.recommendationType = "All types"; state.recommendationDate = "All dates";
+  syncRecommendationFilterControls();
+  renderRecommendations(); showToast("Recommendation filters cleared.");
+});
+$("#moreRecommendationContent").addEventListener("click", () => {
+  history.pushState({recCatalog: true}, "", "#recommendations-content");
+  setView("recommendations-content", false);
+});
+$("#backToRecommendationHome").addEventListener("click", () => history.state && history.state.recCatalog ? history.back() : setView("recommendations"));
+[["catalogTopic", "recommendationTopic"], ["catalogType", "recommendationType"], ["catalogDate", "recommendationDate"]].forEach(([id, key]) => {
+  $("#" + id).addEventListener("change", event => { state[key] = event.target.value; renderRecommendationCatalog(); });
+});
+$("#clearCatalogFilters").addEventListener("click", () => {
+  state.recommendationTopic = "All topics"; state.recommendationType = "All types"; state.recommendationDate = "All dates";
+  syncRecommendationFilterControls(); renderRecommendationCatalog(); showToast("Content filters cleared.");
+});
+$("#moreRecommendationPeople").addEventListener("click", () => {
+  history.pushState({recPeopleCatalog: true}, "", "#recommendations-people");
+  setView("recommendations-people", false);
+});
+$("#backToRecommendationPeopleHome").addEventListener("click", () => history.state && history.state.recPeopleCatalog ? history.back() : setView("recommendations"));
+$("#backToDiscoverFromPeople").addEventListener("click", () => history.state && history.state.recPeople ? history.back() : setView("recommendations"));
+$("#closeDrawer").addEventListener("click", closeDrawers); $("#closeSaved").addEventListener("click", closeDrawers); backdrop.addEventListener("click", closeDrawers);
+$("#showSavedTop").addEventListener("click", openSavedPanel);
+$("#closeSaveDialog").addEventListener("click", () => saveDialog.close()); $("#cancelSave").addEventListener("click", () => saveDialog.close());
+$("#closeBulkSaveDialog").addEventListener("click", () => bulkSaveDialog.close());
+$("#cancelBulkSave").addEventListener("click", () => bulkSaveDialog.close());
+$("#closeBulkPlanDialog").addEventListener("click", () => bulkPlanDialog.close());
+$("#cancelBulkPlan").addEventListener("click", () => bulkPlanDialog.close());
+$("#clearContentSelection").addEventListener("click", () => {
+  state.selectedContent.clear(); renderRecommendations();
+  if (state.view === "recommendations-content") renderRecommendationCatalog();
+  updateContentPlanBar();
+});
+$("#addSelectedToPlan").addEventListener("click", openBulkPlanDialog);
+$("#bulkPlanForm").addEventListener("submit", event => {
+  event.preventDefault();
+  const selected = selectedRecommendationContent();
+  selected.forEach(item => {
+    state.scheduleSaves.add(item.id);
+    if (item.contentId) state.contentSaves.add(item.id);
+  });
+  state.selectedContent.clear();
+  bulkPlanDialog.close();
+  renderRecommendations();
+  if (state.view === "recommendations-content") renderRecommendationCatalog();
+  updateContentPlanBar();
+  if (window.CHIShell) window.CHIShell.refreshCount();
+  showToast(`${selected.length} ${selected.length === 1 ? "item" : "items"} added to My Plan.`);
+});
+$("#bulkSaveForm").addEventListener("submit", event => {
+  event.preventDefault();
+  const selected = selectedPeople();
+  selected.forEach(person => {
+    const li = $(`.bulk-person[data-person-id="${person.id}"]`, bulkSaveDialog), ex = state.saved[person.id] || {};
+    const intention = li && $("input[type=radio]:checked", li) ? $("input[type=radio]:checked", li).value : (ex.intention || "Added from multi-select");
+    const note = li ? $(".bp-note", li).value.trim() : (ex.note || "");
+    const context = li ? $(".bp-context", li).value : (ex.context || "");
+    state.saved[person.id] = {
+      intention, otherReason: intention === "Other" && li ? $(".bp-other textarea", li).value.trim() : "",
+      context: context || ex.context || (state.view === "recommendations" || state.view === "people-related" ? "Recommendations" : "People directory"), note,
+      savedAt: ex.savedAt || new Date().toISOString(), name: person.name, affiliation: person.affiliation, role: person.role, topics: person.topics.slice()
+    };
+  });
+  persistSaves();
+  state.selected.clear();
+  bulkSaveDialog.close();
+  renderSelectionSurface();
+  updateCompareBar();
+  showToast(`${selected.length} ${selected.length === 1 ? "person" : "people"} added to My People.`);
+});
+$("#intentionOptions").addEventListener("change", updateOtherReasonVisibility);
+$("#saveForm").addEventListener("submit", event => {
+  event.preventDefault();
+  const person = state.activePerson; const intention = $("input[name='intention']:checked")?.value; const context = $("#contextSelect").value;
+  const otherReason = intention === "Other" ? $("#otherReason").value.trim() : "";
+  state.saved[person.id] = { intention, otherReason, context, note: $("#privateNote").value.trim(), savedAt: new Date().toISOString(), name: person.name, affiliation: person.affiliation, role: person.role, topics: person.topics.slice() };
+  persistSaves(); saveDialog.close(); showToast(`${person.name} saved with context.`);
+});
+$("#clearSelection").addEventListener("click", () => { state.selected.clear(); renderSelectionSurface(); updateCompareBar(); });
+$("#viewSelected").addEventListener("click", openBulkSaveDialog);
+$("#editInterests").addEventListener("click", openInterestDialog);
+$("#editRecommendationInterests").addEventListener("click", openInterestDialog);
+$("#editCatalogInterests").addEventListener("click", openInterestDialog);
+$("#closeInterestDialog").addEventListener("click", () => interestDialog.close());
+$("#interestSearchInput").addEventListener("input", renderInterestOptions);
+$("#interestSearchInput").addEventListener("keydown", event => {
+  if (event.key !== "Enter") return;
+  event.preventDefault();
+  const hits = searchInterestOptions(event.currentTarget.value);
+  const selected = selectedInterestDraft();
+  if (hits[0] && !selected.includes(hits[0].interest)) {
+    selected.push(hits[0].interest);
+    interestDraft = {primary: selected[0], explore: selected.slice(1)};
+    event.currentTarget.value = "";
+    renderInterestOptions();
+  } else {
+    addOwnInterest();
+  }
+});
+$("#interestForm").addEventListener("submit", event => {
+  event.preventDefault();
+  const selected = selectedInterestDraft();
+  if (!selected.length) { $("#interestSearchInput").focus(); showToast("Choose at least one research interest."); return; }
+  state.interests = {primary: selected[0], explore: selected.slice(1)};
+  lsSet("chi-user-interests", JSON.stringify(state.interests));
+  renderInterestSummary(); renderPeople(); renderRecommendations();
+  interestDialog.close();
+  showToast("Your research interests have been updated.");
+});
+document.addEventListener("click", event => {
+  if (!event.target.closest("#peopleSearchPanel")) closeSearchSuggestions("people");
+  if (!event.target.closest("#affiliationSearchPanel")) closeSearchSuggestions("affiliations");
+});
+document.addEventListener("keydown", event => {
+  if (event.key === "/" && document.activeElement?.tagName !== "INPUT" && document.activeElement?.tagName !== "TEXTAREA") { event.preventDefault(); $(state.tab === "affiliations" ? "#affiliationSearchInput" : "#searchInput").focus(); }
+  if (event.key === "Escape") closeDrawers();
+});
+$("#alphabetRail").addEventListener("click", event => {
+  const button = event.target.closest("button[data-letter]");
+  if (!button || button.disabled) return;
+  document.getElementById(`${state.tab}-letter-${button.dataset.letter}`)?.scrollIntoView({behavior:"smooth", block:"start"});
+  setActiveAlphabet(button.dataset.letter);
+});
+window.addEventListener("scroll", requestAlphabetUpdate, {passive:true});
+
+createFilters($("#topicFilters"), topicOptions, "topic");
+createFilters($("#relationFilters"), relationOptions, "relation");
+renderInterestSummary(); updateSavedCounts(); renderSaved(); renderPeople(); renderAffiliations(); renderRecommendations(); updateCompareBar(); setView(state.view, false);
+
+// Any author in the Program can be opened here (?person=Name). Curated people open their profile;
+// other authors get a short panel listing their papers in the Program.
+function openAuthor(name) {
+  const papers = Object.values(PAPERS).filter(p => p.authors.includes(name));
+  if (!papers.length) { showToast(`${name} is not in this prototype’s Program.`); return; }
+  $("#drawerContent").innerHTML = `
+    <div class="drawer-profile-head">${personAvatar({id: clean, name: clean})}<div><h2 id="drawerName">${escapeHtml(name)}</h2><p class="affiliation">Author in the CHI 2027 Program</p></div></div>
+    <div class="drawer-section"><span>IN THE PROGRAM</span><h3>${papers.length} ${papers.length === 1 ? "paper" : "papers"}</h3>
+      <ul class="author-papers">${papers.map(p => `<li><a href="${programHref(p.session.id)}"><b>${escapeHtml(p.title)}</b><small>${escapeHtml(sessionWhen(p.session))} · ${escapeHtml(p.session.title)} · ${escapeHtml(CHI.roomLabel(p.session.room))}</small></a></li>`).join("")}</ul></div>
+    <div class="drawer-section"><span>ABOUT THIS PROFILE</span><p>Only a few example people have full profiles in this prototype. Everyone else is listed by their papers.</p></div>`;
+  showPanel(drawer);
+}
+(function openFromURL() {
+  const name = new URLSearchParams(location.search).get("person");
+  if (!name) return;
+  const clean = name.replace(/^(Dr\.|Prof\.)\s+/, "");
+  const person = people.find(p => p.author === clean || p.name === name || p.id === name);
+  if (state.view !== "people") setView("people", false);
+  person ? openDrawer(person) : openAuthor(clean);
+})();
+
+// Older saves have no role or topics; fill them in so My can show the same tags.
+(function backfillSaves() {
+  let changed = false;
+  Object.keys(state.saved).forEach(id => {
+    const entry = state.saved[id], person = people.find(p => p.id === id);
+    if (!person || (entry.role && entry.topics)) return;
+    entry.role = person.role; entry.topics = person.topics.slice(); changed = true;
+  });
+  if (changed) STORE.write("people", state.saved);
+})();
+
+// Plan or saves changed on another page (or in Ask CHI): refresh the parts that depend on them.
+window.addEventListener("chi-store", () => {
+  people = peopleBase.map(hydratePerson);
+  state.saved = STORE.read("people") || {};
+  renderPeople(); renderRecommendations(); updateSavedCounts();
+  if (state.view === "content-detail" && state.activeContent) renderContentDetail(state.activeContent);
+});
+
+</script>
+  </body>
+</html>

@@ -1,18 +1,84 @@
-# CHI Website Optimization — Accessibility & Awards
+# CHI 2027 Attendee App — accessibility first
 
-A redesign concept for two pages of the CHI 2026 conference program site (programs.sigchi.org): the **Accessibility FAQ** and the **Awards** page.
+A conference companion for CHI 2027 (Pittsburgh), built for the CHI 2027 Digital Experience Competition.
+It helps attendees plan their days, find rooms, meet people and read the work, and every page is designed to be usable with different access needs.
 
-Part of a team project under the HMW: *How might we make complex conference information easier to understand and explore for attendees with different backgrounds, languages, and levels of experience?*
+**Live site:** https://huanggedv.github.io/CHI-Website-optimization-Accessibility-Award/chi_v2/
+
+No sign-in is needed. Open the link, pick a language and go through the short welcome.
 
 ## Pages
 
-- `accessibility.html` — FAQ grouped by need, with a status on every answer (Available / Request / Not offered / Pending), request timeline and venue facilities by floor.
-- `awards.html` — 62 Best Papers browsable by topic and by day, sessions with multiple Best Papers, and an "Add to my day" list.
+| Page | What it does |
+| --- | --- |
+| Welcome | Three-step setup: role, interests, access needs. Everything after it is tailored to these answers. |
+| Program | Full schedule in two layouts (Day timeline / Classic list), search, filters, session and paper details, add to plan. Includes **Ask CHI**, a site-aware assistant. |
+| Map | Floor plans for every level of the venue, room search, quiet rooms, accessible restrooms, elevators, prayer and lactation rooms, step-free routes and crowding. |
+| People | Speakers and authors, with recommendations matched to your interests. Save people to meet. |
+| Recommended | Sessions and papers picked from your interests and plan. |
+| Awards | Best Paper and Honorable Mention papers, filterable by type and topic. |
+| Accessibility | Access FAQ, filterable by need, with what is available on site and what must be requested in advance. |
+| My | Your plan, saved papers, saved people and profile. |
 
-Open `index.html` in a browser, or view through GitHub Pages. No build step; `dc-lite.js` renders the page templates.
+## Accessibility features
 
-## Data
+- **Display panel on every page**: text size (100–150%), font (Standard, Atkinson Hyperlegible, Lexend, OpenDyslexic), high contrast, wide text spacing, reduced motion and greyscale photos. Five one-tap presets: Default, Larger text, High contrast, Easy reading, Calm.
+- **16 languages**: English, 简体中文, 繁體中文, Español, Français, Deutsch, 日本語, 한국어, Português, Italiano, Русский, العربية, हिन्दी, Tiếng Việt, Türkçe, Bahasa Indonesia. The whole interface follows the chosen language, including dates and times in local format. Paper titles and names stay in English.
+- **Keyboard and screen reader**: skip link, visible focus, real buttons and links, labelled controls, keyboard-operable menus and dialogs.
+- **Access-aware map**: quiet rooms, accessible restrooms, elevators, step-free routes and crowding, shown with icons and labels rather than colour alone.
+- **Access needs in the welcome flow**: answers shape what the Program, Map and Accessibility pages highlight.
+- **Responsive**: checked from 320 px phones to wide desktop screens; respects `prefers-reduced-motion`.
+- **Calm visual design**: black and white, one small accent colour, a fixed type scale and no decoration that carries meaning on its own.
 
-Content is based on the CHI 2026 Accessibility FAQ and the CHI 2026 Best Paper list. Times and rooms come from the CHI 2026 programme data. Topic groups and the short plain-language summaries are drafts made for this concept.
+## AI
 
-Programme data © ACM CHI 2026, licensed under CC BY-NC-SA 4.0.
+**Ask CHI** (in Program) answers questions about sessions, rooms, papers and people, and links each answer back to the page it used.
+
+- With a server-side key it calls the OpenAI API (default model `gpt-4.1-mini`) through the local dev server. The key never reaches the browser.
+- GitHub Pages is static hosting, so the live site runs Ask CHI in **Demo mode**: a small built-in answerer that uses the same site data and is clearly labelled as Demo.
+
+## What is functional and what is mocked
+
+Functional: navigation, all filters and search, plan and saves, display settings, language switching, the map and step-free routing, and the welcome flow.
+
+Mocked: the CHI 2027 programme, papers, people and comments are fictional sample data; room crowding on the map is sample data; Ask CHI is in Demo mode on the live site.
+
+## Privacy
+
+There is no account and no server. Profile answers, language, display settings, plan and saved items stay in your browser's `localStorage` and can be cleared at any time.
+
+## Repository layout
+
+```
+chi_v2/            the built site served by GitHub Pages
+chi_v2/source/     source code
+  app/             Program app (React + TypeScript + Vite)
+  pages/           Welcome, Map, People, Awards, Accessibility, My (HTML/CSS/JS)
+  shared/          shared shell, styles, i18n dictionaries, fonts, data
+  scripts/         build helper that assembles the site
+accessibility.html, awards.html   earlier prototype, kept for reference
+```
+
+## Build and run
+
+Requires Node.js 20 or later.
+
+```bash
+cd chi_v2/source/app
+npm install
+npm run dev        # local dev server, Program app with Ask CHI
+npm run build      # builds everything into chi_v2/
+```
+
+To use the real AI path locally, copy `.env.example` to `.env.local` and set `OPENAI_API_KEY`.
+
+## Built with
+
+React, React DOM, TypeScript, Vite, @vitejs/plugin-react. Fonts: Geist, Geist Mono, Atkinson Hyperlegible, Lexend, OpenDyslexic (all SIL Open Font License).
+
+## Data and licences
+
+- Code: MIT, see [LICENSE](LICENSE).
+- Awards list and Accessibility FAQ are adapted from CHI 2026 material, © ACM CHI 2026, CC BY-NC-SA 4.0.
+- Session photos: Unsplash, under the Unsplash License.
+- All other programme content is fictional sample data made for this prototype.
