@@ -235,7 +235,7 @@ button.title { padding: 0; border: 0; background: none; color: inherit; text-ali
     var NEED_NAME = { stepfree: 'Step-free routes', captions: 'Live captions', asl: 'Sign language (ASL)', sensory: 'Low sensory', time: 'Extra time between rooms' };
     var needNames = NEEDS.map(function (n) { return NEED_NAME[n]; }).filter(Boolean);
     lede.innerHTML = me
-      ? (needNames.length ? '<a class="needs-link" href="../welcome/?edit=1&amp;step=needs&amp;next=my%2F">' + esc(needNames.join(' · ')) + '</a> · ' : '') + '<a href="../welcome/?edit=1">Edit profile</a>'
+      ? (needNames.length ? '<a class="needs-link" href="../profile/#needs">' + esc(needNames.join(' · ')) + '</a> · ' : '') + '<a href="../profile/">Edit profile</a>'
       : '<a href="../welcome/?next=my%2F">Create your profile</a>';
     var html = '';
 

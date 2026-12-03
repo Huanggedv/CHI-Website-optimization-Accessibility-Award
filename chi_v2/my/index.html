@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>My · CHI 2027</title>
 <link rel="icon" href="../shared/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../shared/site.css?v=mx7xrod8">
-<script src="../shared/data.js?v=mx7xrod8"></script>
-<script src="../shared/awards-data.js?v=mx7xrod8"></script>
+<link rel="stylesheet" href="../shared/site.css?v=mx7yi5wj">
+<script src="../shared/data.js?v=mx7yi5wj"></script>
+<script src="../shared/awards-data.js?v=mx7yi5wj"></script>
 <style>
 * { box-sizing: border-box; }
 .my { width: min(var(--shell), calc(100% - 2 * var(--g))); margin: 0 auto; padding: 44px 0 96px; }
@@ -126,7 +126,7 @@ button.title { padding: 0; border: 0; background: none; color: inherit; text-ali
 </style>
 </head>
 <body data-page="my">
-<script src="../shared/shell.js?v=mx7xrod8"></script>
+<script src="../shared/shell.js?v=mx7yi5wj"></script>
 <main class="my" id="main" tabindex="-1">
   <h1>My</h1>
   <p class="my-lede" id="lede"><a href="../welcome/?next=my%2F">Create your profile</a></p>
@@ -235,7 +235,7 @@ button.title { padding: 0; border: 0; background: none; color: inherit; text-ali
     var NEED_NAME = { stepfree: 'Step-free routes', captions: 'Live captions', asl: 'Sign language (ASL)', sensory: 'Low sensory', time: 'Extra time between rooms' };
     var needNames = NEEDS.map(function (n) { return NEED_NAME[n]; }).filter(Boolean);
     lede.innerHTML = me
-      ? (needNames.length ? '<a class="needs-link" href="../welcome/?edit=1&amp;step=needs&amp;next=my%2F">' + esc(needNames.join(' · ')) + '</a> · ' : '') + '<a href="../welcome/?edit=1">Edit profile</a>'
+      ? (needNames.length ? '<a class="needs-link" href="../profile/#needs">' + esc(needNames.join(' · ')) + '</a> · ' : '') + '<a href="../profile/">Edit profile</a>'
       : '<a href="../welcome/?next=my%2F">Create your profile</a>';
     var html = '';
 

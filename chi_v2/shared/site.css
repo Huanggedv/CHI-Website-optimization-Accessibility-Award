@@ -470,3 +470,7 @@ button, a, [role="button"], summary, label { -webkit-tap-highlight-color: transp
 .row.is-live .dot::after { background: var(--dot) !important; }
 .chi-tabbar .chi-badge, .chi-nav .chi-badge, .chi-nav a[aria-current="page"] .chi-badge { color: #000 !important; background: var(--dot) !important; }
 html[data-contrast="high"] .chi-tabbar .chi-badge, html[data-contrast="high"] .chi-nav .chi-badge { color: #fff !important; background: #000 !important; }
+
+/* Chosen avatar in the sidebar profile link */
+.chi-me-av { overflow: hidden; background: transparent !important; }
+.chi-me-av svg { display: block; width: 100%; height: 100%; }

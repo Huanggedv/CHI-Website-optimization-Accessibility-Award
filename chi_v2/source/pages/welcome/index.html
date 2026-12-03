@@ -65,8 +65,8 @@ input[type=text]:focus, input[type=email]:focus { outline: none; border-color: v
 .check { display: flex; align-items: center; gap: 10px; font-size: var(--fs-3); cursor: pointer; }
 .check input { width: 18px; height: 18px; accent-color: var(--accent); }
 
-.chips { display: flex; flex-wrap: wrap; gap: 8px; }
-.chip { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 14px; border: 1px solid var(--line); border-radius: 0; background: #fff; color: var(--ink); font: 500 var(--fs-3)/1 var(--sans); cursor: pointer; }
+.chips { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 8px; }
+.chip { display: flex; align-items: center; gap: 6px; min-height: 44px; padding: 8px 14px; text-align: left; border: 1px solid var(--line); border-radius: 0; background: #fff; color: var(--ink); font: 500 var(--fs-3)/1 var(--sans); cursor: pointer; }
 .chip:hover { border-color: var(--accent); }
 .chip[aria-pressed="true"] { border-color: var(--accent); color: #fff; background: var(--accent); }
 .chip[aria-disabled="true"] { opacity: .45; cursor: not-allowed; }
@@ -93,6 +93,7 @@ input[type=text]:focus, input[type=email]:focus { outline: none; border-color: v
 }
 @media (max-width: 640px) {
   .cards { grid-template-columns: 1fr 1fr; }
+  .chips { grid-template-columns: 1fr 1fr; }
 }
 .eyebrow, .group legend { font-family: var(--mono); font-weight: 400; letter-spacing: .04em; }
 .btn:hover { background: #333; }

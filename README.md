@@ -14,11 +14,12 @@ No sign-in is needed. Open the link, pick a language and go through the short we
 | Welcome | Four-step setup: name and language, role, interests, access needs. Everything after it is tailored to these answers. |
 | Program | Full schedule in two layouts (Day timeline / Classic list), search, filters, session and paper details, add to plan. Includes **Ask CHI**, a site-aware assistant. |
 | Map | Floor plans for every level of the venue, room search, quiet rooms, accessible restrooms, elevators, prayer and lactation rooms, step-free routes and crowding. |
-| People | Speakers and authors, with recommendations matched to your interests. Save people to meet. |
+| People | Speakers and authors A–Z (a vertical letter index on phones), with recommendations matched to your interests. Save people to meet. |
 | Recommended | Sessions and papers picked from your interests and plan. |
 | Awards | Best Paper and Honorable Mention papers, filterable by type and topic. |
 | Accessibility | Access FAQ, filterable by need, with what is available on site and what must be requested in advance. |
-| My | Your plan, saved papers, saved people and profile. |
+| My | Your plan, saved papers and saved people. |
+| Profile | Avatar, name, email, language, role, interests and access needs, editable at any time. |
 
 ## Accessibility features
 

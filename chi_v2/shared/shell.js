@@ -466,6 +466,24 @@
   window.addEventListener('hashchange', function () { if (page === 'people') setActive(location.hash === '#recommendations' ? 'recommendations' : 'people'); });
 
   var dispPanel = null;
+  /* ---------------- avatars: the same drawn faces as People, picked on the Profile page ---------------- */
+  var AVATARS = ['me1236', 'me5020', 'me215', 'me2133', 'me1108', 'me5213', 'me420', 'me1912'];
+  function initials(name) { return String(name || '').trim().split(/\s+/).map(function (w) { return w.charAt(0); }).slice(0, 2).join('').toUpperCase(); }
+  function avatarSVG(seedText) {
+    var seed = Array.from(String(seedText)).reduce(function (h, c) { return ((h << 5) - h + c.charCodeAt(0)) | 0; }, 0) >>> 0;
+    var bg = ['#dfe8ff', '#e5f4eb', '#f7e6dd', '#eee4f8', '#e1eff4', '#f6edcf'][seed % 6], skin = ['#f2c7a5', '#dca27e', '#b97858', '#8b573e', '#f0b98f'][(seed >>> 3) % 5],
+      hair = ['#241d1b', '#4d3025', '#7a4d32', '#17191f', '#a86f3e'][(seed >>> 6) % 5], shirt = ['#5048d8', '#177a63', '#b65616', '#8d4bb5', '#2372a9', '#916d16'][(seed >>> 9) % 6];
+    var hairShape = [
+      '<path d="M19 32c0-13 8-21 21-21s21 8 21 21c-6-7-13-10-21-10s-15 3-21 10Z" fill="' + hair + '"/>',
+      '<path d="M18 34c-1-15 7-24 22-24 14 0 23 8 22 23-8-8-13-11-22-11-8 0-15 4-22 12Z" fill="' + hair + '"/><circle cx="22" cy="19" r="8" fill="' + hair + '"/>',
+      '<path d="M20 31c1-14 8-21 20-21 13 0 20 7 21 21-7-5-14-8-21-8s-13 3-20 8Z" fill="' + hair + '"/><path d="M18 30h6v18h-6zM56 30h6v18h-6z" fill="' + hair + '"/>',
+      '<path d="M18 33c0-14 8-23 22-23 15 0 23 9 22 23-5-5-10-8-15-9l-4 7-5-8c-7 1-13 4-20 10Z" fill="' + hair + '"/>'
+    ][(seed >>> 12) % 4];
+    var glasses = (seed >>> 15) % 3 === 0 ? '<g fill="none" stroke="#35343d" stroke-width="1.6"><rect x="26" y="34" width="10" height="7" rx="3"/><rect x="44" y="34" width="10" height="7" rx="3"/><path d="M36 37h8"/></g>' : '';
+    return '<svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="40" fill="' + bg + '"/><path d="M12 80c2-17 12-26 28-26s26 9 28 26H12Z" fill="' + shirt + '"/><circle cx="40" cy="36" r="21" fill="' + skin + '"/>' + hairShape +
+      '<circle cx="32" cy="38" r="1.7" fill="#25242a"/><circle cx="48" cy="38" r="1.7" fill="#25242a"/>' + glasses + '<path d="M34 47c4 3 8 3 12 0" fill="none" stroke="#8f4f4e" stroke-width="1.8" stroke-linecap="round"/></svg>';
+  }
+
   function refreshMe() {
     var el = document.getElementById('chiMe'), p = profile(); if (!el) return;
     var esc = function (t) { return String(t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
@@ -477,7 +495,7 @@
     var dispBtn = '<button type="button" class="chi-disp" aria-haspopup="dialog" aria-expanded="' + String(!!(dispPanel && !dispPanel.hidden)) + '" aria-controls="chiDisp" aria-label="Display settings" data-tip="Display">' +
       '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18 8 6l5 12M4.7 14h6.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="square"/><path d="M19.5 10.2v7.8M19.5 12.6c-.5-1.5-1.6-2.3-2.9-2.3-1.7 0-2.9 1.4-2.9 3.9s1.2 3.9 2.9 3.9c1.3 0 2.4-.8 2.9-2.3" fill="none" stroke="currentColor" stroke-width="1.7"/></svg></button>';
     el.innerHTML = p
-      ? '<a href="' + ROOT + 'welcome/?edit=1"><span class="chi-me-initials" aria-hidden="true">' + esc(p.name.trim().split(/\s+/).map(function (w) { return w.charAt(0); }).slice(0, 2).join('').toUpperCase()) + '</span>' +
+      ? '<a href="' + ROOT + 'profile/">' + (p.avatar ? '<span class="chi-me-initials chi-me-av" aria-hidden="true">' + avatarSVG(p.avatar) + '</span>' : '<span class="chi-me-initials" aria-hidden="true">' + esc(initials(p.name)) + '</span>') +
         '<span><b>' + esc(p.name) + '</b><small>' + esc(ROLES[p.role] || 'Edit profile') + '</small></span></a>' + dispBtn + langBtn
       : '<a class="chi-me-signup" href="' + ROOT + 'welcome/?next=' + encodeURIComponent(location.pathname.slice(new URL(ROOT).pathname.length)) + '"><b>Create your profile</b><small>Personalise Program and People</small></a>' + dispBtn;
   }
@@ -623,7 +641,7 @@
     clearTimeout(toastTimer); toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 2600);
   }
 
-  window.CHIShell = { root: ROOT, page: page, setActive: setActive, toast: toast, refreshCount: refreshCount };
+  window.CHIShell = { root: ROOT, page: page, setActive: setActive, toast: toast, refreshCount: refreshCount, avatars: AVATARS, avatarSVG: avatarSVG, initials: initials };
 
 
   /* ---------------- tour (spotlight on the real page) ---------------- */
