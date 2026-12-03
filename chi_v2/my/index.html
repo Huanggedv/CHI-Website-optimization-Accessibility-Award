@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>My · CHI 2027</title>
 <link rel="icon" href="../shared/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../shared/site.css?v=mx7wyz5d">
-<script src="../shared/data.js?v=mx7wyz5d"></script>
-<script src="../shared/awards-data.js?v=mx7wyz5d"></script>
+<link rel="stylesheet" href="../shared/site.css?v=mx7xrod8">
+<script src="../shared/data.js?v=mx7xrod8"></script>
+<script src="../shared/awards-data.js?v=mx7xrod8"></script>
 <style>
 * { box-sizing: border-box; }
 .my { width: min(var(--shell), calc(100% - 2 * var(--g))); margin: 0 auto; padding: 44px 0 96px; }
@@ -74,6 +74,10 @@ button.title { padding: 0; border: 0; background: none; color: inherit; text-ali
 .rows .move.is-tight { color: #000; }
 @media (max-width: 640px) { .rows .move { grid-template-columns: 36px minmax(0, 1fr); } .rows .move .t, .rows .move > span:last-child { display: none; } }
 .row .t { font: 700 var(--fs-3)/1.2 var(--serif); font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* start time on top, end time under it, so the column never cuts a time off */
+.row .t b { display: block; font-weight: 700; }
+.row .t small { display: block; margin-top: 2px; color: var(--muted); font: 400 var(--fs-2)/1.2 var(--sans); }
+.row .t .t-sep { display: none; }
 .row a.title, .row button.title { font-family: var(--sans); color: var(--ink); font-weight: 500; font-size: var(--fs-4); line-height: 1.25; letter-spacing: -.02em; text-decoration: none; }
 .row a.title:hover, .row button.title:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
 .row .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin-top: 5px; color: var(--muted); font-size: var(--fs-2); }
@@ -112,6 +116,8 @@ button.title { padding: 0; border: 0; background: none; color: inherit; text-ali
   .next .what { flex-basis: 100%; white-space: normal; }
   .row { grid-template-columns: 36px minmax(0, 1fr) 32px; column-gap: 12px; min-height: 0; }
   .row .t { grid-column: 2; grid-row: 1; margin-bottom: 2px; }
+  .row .t b, .row .t small { display: inline; margin: 0; font: inherit; color: inherit; }
+  .row .t .t-sep { display: inline; }
   .row .mark { grid-column: 1; grid-row: 1 / span 2; }
   .row > div:not(.mark) { grid-column: 2; }
   .row .remove { grid-column: 3; grid-row: 1 / span 2; }
@@ -120,7 +126,7 @@ button.title { padding: 0; border: 0; background: none; color: inherit; text-ali
 </style>
 </head>
 <body data-page="my">
-<script src="../shared/shell.js?v=mx7wyz5d"></script>
+<script src="../shared/shell.js?v=mx7xrod8"></script>
 <main class="my" id="main" tabindex="-1">
   <h1>My</h1>
   <p class="my-lede" id="lede"><a href="../welcome/?next=my%2F">Create your profile</a></p>
@@ -257,7 +263,7 @@ button.title { padding: 0; border: 0; background: none; color: inherit; text-ali
           var st = state(i, next);
           if (prevItem && st !== 'past' && i.room && prevItem.room) html += moveRow(prevItem, i);
           prevItem = i;
-          html += '<li class="row' + (i.clash && st !== 'past' ? ' is-clash' : '') + (st ? ' is-' + st : '') + '"><span class="t">' + esc(range(i)) + '</span><span class="mark dot" aria-hidden="true"></span>' +
+          html += '<li class="row' + (i.clash && st !== 'past' ? ' is-clash' : '') + (st ? ' is-' + st : '') + '"><span class="t">' + (i.date === '9999' ? 'TBA' : '<b>' + esc(clock(i.start)) + '</b><span class="t-sep">–</span><small>' + esc(clock(i.end)) + '</small>') + '</span><span class="mark dot" aria-hidden="true"></span>' +
             '<div><a class="title" href="' + i.href + '">' + esc(i.title) + '</a><div class="meta">' +
             (st === 'past' ? '<span class="badge state">Ended</span>' : st === 'live' ? '<span class="badge now">Happening now</span>' : st === 'next' ? '<span class="badge next">Up next</span>' : '') + roomLink(i.room) +
             (i.kind === 'award' ? '<span class="badge award">Best Paper</span>' : '') +

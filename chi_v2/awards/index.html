@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <title>Awards · CHI 2027</title>
 <link rel="icon" href="../shared/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../shared/site.css?v=mx7wyz5d">
-<script src="../shared/awards-data.js?v=mx7wyz5d"></script>
+<link rel="stylesheet" href="../shared/site.css?v=mx7xrod8">
+<script src="../shared/awards-data.js?v=mx7xrod8"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 </head>
 <body data-page="awards">
-<script src="../shared/shell.js?v=mx7wyz5d"></script>
+<script src="../shared/shell.js?v=mx7xrod8"></script>
 <template id="dc-template">
 <helmet>
 <style>
@@ -28,6 +28,7 @@ body{margin:0;background:#FFFFFF}
 #dc-root .aw-topics>div{flex-wrap:nowrap!important;flex:none}
 #dc-root .aw-topics button{flex:none!important;min-height:40px!important;white-space:nowrap}
 #dc-root .aw-types{flex:1 1 100%}
+#dc-root .aw-view{flex:1 1 100%;width:100%;box-sizing:border-box}#dc-root .aw-view button{flex:1 1 0;justify-content:center}
 #dc-root .aw-types button,#dc-root .aw-view button{min-height:44px!important;padding:0 14px!important;font-size: var(--fs-3)!important}
 }
 a{color:#000000}a:hover{color:#000000}
@@ -71,6 +72,12 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #0000
 .aw-meta a{position:relative}
 .aw-row{padding-right:64px}
 .aw-row .aw-add{right:16px}
+/* day tabs: one row on desktop, 3 then 2 per row on smaller screens, always on a grid */
+@media (max-width:1100px){#dc-root .aw-days{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+  #dc-root .aw-view{flex:1 1 100%!important;width:100%;box-sizing:border-box}#dc-root .aw-view button{flex:1 1 0;justify-content:center}}
+/* topics: one even grid (not two stretched rows), so columns line up; phones keep the swipe row */
+@media (min-width:761px){#dc-root .aw-topics{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px!important}#dc-root .aw-topics>div{display:contents!important}}
+@media (max-width:620px){#dc-root .aw-days{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 </style>
 </helmet>
 <div style="font-family: 'Geist', system-ui, sans-serif; color: #000000; background: #FFFFFF; min-height: 100vh">
@@ -150,9 +157,9 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #0000
 </sc-if>
 
 <sc-if value="{{showDays}}" hint-placeholder-val="{{true}}">
-<div role="tablist" aria-label="Conference day" style="display: flex; flex-wrap: wrap; gap: 0 16px; margin-bottom: 32px">
+<div role="tablist" class="aw-days" aria-label="Conference day" style="display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0 16px; margin-bottom: 32px">
 <sc-for list="{{dayTabs}}" as="d" hint-placeholder-count="5">
-<button type="button" role="tab" aria-selected="{{d.selected}}" onClick="{{d.pick}}" style="flex: 1 1 150px; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: 12px 0 4px; border: 0; border-top: 2px solid {{d.border}}; background: transparent; color: {{d.fg}}; cursor: pointer; text-align: left">
+<button type="button" role="tab" aria-selected="{{d.selected}}" onClick="{{d.pick}}" style="min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: 12px 0 4px; border: 0; border-top: 2px solid {{d.border}}; background: transparent; color: {{d.fg}}; cursor: pointer; text-align: left">
 <span style="font-family: Geist, system-ui, sans-serif; font-size: var(--fs-4); line-height: 1.25; letter-spacing: -0.02em; font-weight: 500">{{d.label}}</span>
 <span style="font-size: var(--fs-2); color: {{d.countColor}}">{{d.count}}</span>
 </button>
@@ -338,7 +345,7 @@ class Component extends DCLogic {
   }
 }
 </script>
-<script src="../shared/dc-lite.js?v=mx7wyz5d"></script>
+<script src="../shared/dc-lite.js?v=mx7xrod8"></script>
 <script>
 // Scroll to a paper linked from Map or My (e.g. ?day=Tue#paper-3772318.3790804) once it is rendered.
 (function () {
