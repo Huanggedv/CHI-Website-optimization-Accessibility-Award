@@ -1,5 +1,6 @@
 import type { ReactElement } from 'react'
 import { getRoomNotes, matchNote, userNeeds, type RoomNoteKey } from '../lib/access'
+import { NeedMark } from './AccessIcons'
 
 export type IconKind = RoomNoteKey | 'planned' | 'conflict' | 'saved'
 
@@ -53,7 +54,7 @@ export function RoomNotes({ room, labeled = false }: { room: string; labeled?: b
         return (
           <li key={note.key} className={`note-${note.key}${match ? ' is-match' : ''}`} title={label} aria-label={labeled ? undefined : label}>
             <NoteIcon kind={note.key} />
-            {labeled && <span>{note.label}{match && <span className="sr-only"> · {matchNote(note.key)}</span>}</span>}
+            {labeled && <span>{note.label}{match && <NeedMark wanted={false} />}</span>}
           </li>
         )
       })}
