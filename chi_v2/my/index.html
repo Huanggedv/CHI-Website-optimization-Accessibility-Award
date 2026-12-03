@@ -5,16 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>My · CHI 2027</title>
 <link rel="icon" href="../shared/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../shared/site.css?v=mx7zdrh8">
-<script src="../shared/data.js?v=mx7zdrh8"></script>
-<script src="../shared/awards-data.js?v=mx7zdrh8"></script>
+<link rel="stylesheet" href="../shared/site.css?v=mx7zg2jx">
+<script src="../shared/data.js?v=mx7zg2jx"></script>
+<script src="../shared/awards-data.js?v=mx7zg2jx"></script>
 <style>
 * { box-sizing: border-box; }
 .my { width: min(var(--shell), calc(100% - 2 * var(--g))); margin: 0 auto; padding: 44px 0 96px; }
 .my h1 { margin: 0; font: 600 var(--fs-8)/1 var(--serif); letter-spacing: -.05em; }
 .my-lede { margin: 10px 0 24px; color: var(--muted); font-size: var(--fs-3); }
 .my-lede a { color: var(--accent); font-weight: 700; }
-.my-lede a.needs-link { color: var(--muted); font-weight: 400; }
 
 .next { display: flex; align-items: center; gap: 16px; padding: 14px 14px 14px 22px; border-radius: 0; color: var(--cream); background: var(--deep); }
 .next .lbl { color: var(--lime); font: 400 11px/1.3 var(--mono); letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; }
@@ -126,7 +125,7 @@ button.title { padding: 0; border: 0; background: none; color: inherit; text-ali
 </style>
 </head>
 <body data-page="my">
-<script src="../shared/shell.js?v=mx7zdrh8"></script>
+<script src="../shared/shell.js?v=mx7zg2jx"></script>
 <main class="my" id="main" tabindex="-1">
   <h1>My</h1>
   <p class="my-lede" id="lede"><a href="../welcome/?next=my%2F">Create your profile</a></p>
@@ -231,11 +230,8 @@ button.title { padding: 0; border: 0; background: none; color: inherit; text-ali
     var now = CHI.now.date + CHI.now.time;
     var next = plan.filter(function (i) { return i.date + i.start >= now && i.date !== '9999'; })[0];
     var me = STORE.profile(), lede = document.getElementById('lede');
-    // Access needs from sign-up, as one quiet line: tap to change them.
-    var NEED_NAME = { stepfree: 'Step-free routes', captions: 'Live captions', asl: 'Sign language (ASL)', sensory: 'Low sensory', time: 'Extra time between rooms' };
-    var needNames = NEEDS.map(function (n) { return NEED_NAME[n]; }).filter(Boolean);
     lede.innerHTML = me
-      ? (needNames.length ? '<a class="needs-link" href="../profile/#needs">' + esc(needNames.join(' · ')) + '</a> · ' : '') + '<a href="../profile/">Edit profile</a>'
+      ? '<a href="../profile/">Edit profile</a>'
       : '<a href="../welcome/?next=my%2F">Create your profile</a>';
     var html = '';
 
