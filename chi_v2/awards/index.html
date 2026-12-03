@@ -4,22 +4,23 @@
 <meta charset="utf-8">
 <title>Awards · CHI 2027</title>
 <link rel="icon" href="../shared/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../shared/site.css?v=mx79ngbs">
-<script src="../shared/awards-data.js?v=mx79ngbs"></script>
+<link rel="stylesheet" href="../shared/site.css?v=mx7agnjn">
+<script src="../shared/awards-data.js?v=mx7agnjn"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 </head>
 <body data-page="awards">
-<script src="../shared/shell.js?v=mx79ngbs"></script>
+<script src="../shared/shell.js?v=mx7agnjn"></script>
 <template id="dc-template">
 <helmet>
 <style>
 body{margin:0;background:#FFFFFF}
-#dc-root h1{font-size:clamp(40px,11vw,72px)!important}
-@media (max-width:600px){#dc-root section{padding-left:16px!important;padding-right:16px!important}#dc-root section:first-child{padding-top:32px!important}}
+#dc-root h1{font-size:var(--fs-8)!important}
+@media (max-width:600px){#dc-root section:first-child{padding-top:32px!important}}
 /* Phones */
 @media (max-width:760px){
+#dc-root .aw-types{display:flex!important;width:100%;box-sizing:border-box}#dc-root .aw-types button{flex:1 1 0;min-width:0;white-space:normal!important;padding-left:8px!important;padding-right:8px!important;line-height:1.25}
 #dc-root section{padding-bottom:48px!important}
-#dc-root h2{font-size:26px!important;margin-bottom:16px!important}
+#dc-root h2{font-size: var(--fs-6)!important;margin-bottom:16px!important}
 .aw-card,.aw-session{min-height:0!important}
 /* topic filters: one sideways-scrolling row */
 #dc-root .aw-topics{flex-direction:row!important;overflow-x:auto;margin:0 -16px;padding:0 16px 4px;scrollbar-width:none}
@@ -27,7 +28,7 @@ body{margin:0;background:#FFFFFF}
 #dc-root .aw-topics>div{flex-wrap:nowrap!important;flex:none}
 #dc-root .aw-topics button{flex:none!important;min-height:40px!important;white-space:nowrap}
 #dc-root .aw-types{flex:1 1 100%}
-#dc-root .aw-types button,#dc-root .aw-view button{min-height:44px!important;padding:0 14px!important;font-size:14px!important}
+#dc-root .aw-types button,#dc-root .aw-view button{min-height:44px!important;padding:0 14px!important;font-size: var(--fs-3)!important}
 }
 a{color:#000000}a:hover{color:#000000}
 button,input{font-family:inherit}
@@ -38,24 +39,24 @@ button,input{font-family:inherit}
 .aw-card[data-saved="true"],.aw-row[data-saved="true"]{border-color:#000000}
 .aw-session{min-height:150px}
 .aw-go{border:0;background:none;padding:0;cursor:pointer;font-family:inherit}
-.aw-count{display:inline-block;padding:2px 6px;background:#000000;color:#FFFFFF;font-size:12px;font-weight:500}
+.aw-count{display:inline-block;padding:2px 6px;background:#000000;color:#FFFFFF;font-size: var(--fs-2);font-weight:500}
 .aw-card.aw-flash{border-color:#000000;background:#F2F2F2;transition:none}
-.aw-title{margin:0;font-family:Geist,system-ui,sans-serif;font-size:18px;line-height:1.25;letter-spacing:-.02em;font-weight:500;color:#000000}
-.aw-authors{margin:0;font-size:13px;line-height:1.45;font-weight:500;color:#000000}
-.aw-meta{margin:0;font-size:13px;line-height:1.45;color:#6b6b6b}
+.aw-title{margin:0;font-family:Geist,system-ui,sans-serif;font-size: var(--fs-4);line-height:1.25;letter-spacing:-.02em;font-weight:500;color:#000000}
+.aw-authors{margin:0;font-size: var(--fs-2);line-height:1.45;font-weight:500;color:#000000}
+.aw-meta{margin:0;font-size: var(--fs-2);line-height:1.45;color:#6b6b6b}
 .aw-meta a{color:inherit;text-decoration:none!important;white-space:nowrap}
 .aw-meta a:hover{color:#000000;text-decoration:underline!important;text-underline-offset:3px}
-.aw-add{position:absolute;top:16px;right:16px;width:32px;height:32px;display:grid;place-items:center;padding:0;border:1px solid #E5E5E5;background:#FFFFFF;color:#000000;font-size:16px;line-height:1;cursor:pointer;transition:border-color .15s,background-color .15s}
+.aw-add{position:absolute;top:16px;right:16px;width:32px;height:32px;display:grid;place-items:center;padding:0;border:1px solid #E5E5E5;background:#FFFFFF;color:#000000;font-size: var(--fs-4);line-height:1;cursor:pointer;transition:border-color .15s,background-color .15s}
 .aw-add:hover{border-color:#000000}
 .aw-add[aria-pressed="true"]{border-color:#000000;background:#000000;color:#FFFFFF}
-.aw-go{position:absolute;right:14px;bottom:12px;width:28px;height:44px;display:grid;place-items:center;color:#000000;font-size:34px;line-height:1;text-decoration:none;transition:transform .15s}
+.aw-go{position:absolute;right:14px;bottom:12px;width:28px;height:44px;display:grid;place-items:center;color:#000000;font-size: var(--fs-6);line-height:1;text-decoration:none;transition:transform .15s}
 .aw-go:hover{color:#000000;transform:translateX(3px)}
-[data-tip]::after{content:attr(data-tip);position:absolute;bottom:calc(100% + 6px);right:0;padding:5px 8px;background:#000000;color:#FFFFFF;font:400 11px/1.2 'Geist Mono',ui-monospace,monospace;letter-spacing:.02em;white-space:nowrap;pointer-events:none;opacity:0;transform:translateY(2px);transition:opacity .12s,transform .12s;z-index:5}
+[data-tip]::after{content:attr(data-tip);position:absolute;bottom:calc(100% + 6px);right:0;padding:5px 8px;background:#000000;color:#FFFFFF;font:400 var(--fs-1)/1.2 'Geist Mono',ui-monospace,monospace;letter-spacing:.02em;white-space:nowrap;pointer-events:none;opacity:0;transform:translateY(2px);transition:opacity .12s,transform .12s;z-index:5}
 [data-tip]:hover::after,[data-tip]:focus-visible::after{opacity:1;transform:none}
 .aw-list{display:flex;flex-direction:column;gap:8px}
 .aw-row{display:flex;gap:24px;align-items:flex-start;padding:16px 96px 16px 16px}
-.aw-when{flex:0 0 120px;display:flex;flex-direction:column;gap:2px;font-size:12px;color:#6b6b6b}
-.aw-when b{font-size:14px;font-weight:500;color:#000000}
+.aw-when{flex:0 0 120px;display:flex;flex-direction:column;gap:2px;font-size: var(--fs-2);color:#6b6b6b}
+.aw-when b{font-size: var(--fs-3);font-weight:500;color:#000000}
 .aw-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}
 .aw-row .aw-go{top:50%;bottom:auto;right:14px;margin-top:-22px}
 .aw-row .aw-add{top:50%;right:52px;margin-top:-16px}
@@ -84,9 +85,9 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #0000
 <img src="https://images.unsplash.com/photo-1773828755374-0ee802d9f44b?w=2400&amp;q=80&amp;auto=format&amp;fit=crop" alt="" style="position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 55%">
 <div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0.15) 0%, rgba(0,0,0,0.35) 45%, rgba(0,0,0,0.85) 100%)"></div>
 <div style="position: absolute; left: 0; right: 0; bottom: 0">
-<div style="max-width: 1120px; margin: 0 auto; padding: 0 24px 40px; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px 40px">
-<h1 id="awards-title" style="margin: 0; font-family: Geist, system-ui, sans-serif; font-size: 72px; line-height: 0.95; letter-spacing: -0.045em; font-weight: 600; color: #FFFFFF">CHI 2027 Awards</h1>
-<div style="display: flex; flex-wrap: wrap; gap: 6px 28px; padding-bottom: 6px; font-size: 13px; color: rgba(255,255,255,0.8)">
+<div style="max-width: calc(var(--shell) + 2 * var(--g)); margin: 0 auto; box-sizing: border-box; padding: 0 var(--g) 40px; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px 40px">
+<h1 id="awards-title" style="margin: 0; font-family: Geist, system-ui, sans-serif; font-size: var(--fs-8); line-height: 0.95; letter-spacing: -0.045em; font-weight: 600; color: #FFFFFF">CHI 2027 Awards</h1>
+<div style="display: flex; flex-wrap: wrap; gap: 6px 28px; padding-bottom: 6px; font-size: var(--fs-2); color: rgba(255,255,255,0.8)">
 <span><b style="color: #FFFFFF; font-weight: 600">62</b> Best Papers · top 1%</span>
 <span><b style="color: #FFFFFF; font-weight: 600">213</b> Honorable Mentions · top 5%</span>
 </div>
@@ -95,12 +96,12 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #0000
 </div>
 </section>
 
-<section aria-labelledby="multi-h" style="max-width: 1120px; margin: 0 auto; padding: 0 24px 72px">
-<h2 id="multi-h" style="margin: 0 0 24px; font-family: Geist, system-ui, sans-serif; font-size: 32px; line-height: 1.1; letter-spacing: -0.03em; font-weight: 500">Sessions with Multiple Best Papers</h2>
+<section aria-labelledby="multi-h" style="max-width: calc(var(--shell) + 2 * var(--g)); margin: 0 auto; box-sizing: border-box; padding: 0 var(--g) 72px">
+<h2 id="multi-h" style="margin: 0 0 24px; font-family: Geist, system-ui, sans-serif; font-size: var(--fs-6); line-height: 1.1; letter-spacing: -0.03em; font-weight: 500">Sessions with Multiple Best Papers</h2>
 <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px">
 <sc-for list="{{multi}}" as="m" hint-placeholder-count="6">
 <article class="aw-card aw-session" data-saved="{{m.savedStr}}">
-<span style="font-size: 11px; font-weight: 400; letter-spacing: 0.06em; text-transform: uppercase; color: #6b6b6b">{{m.when}}</span>
+<span style="font-size: var(--fs-1); font-weight: 400; letter-spacing: 0.06em; text-transform: uppercase; color: #6b6b6b">{{m.when}}</span>
 <h3 class="aw-title">{{m.session}}</h3>
 <p class="aw-meta"><span class="aw-count">{{m.count}} Best Papers</span> · <a href="{{m.mapHref}}">{{m.room}}</a></p>
 <button type="button" class="aw-add" aria-pressed="{{m.savedStr}}" aria-label="{{m.addTip}}: {{m.session}}" data-tip="{{m.addTip}}" onClick="{{m.toggle}}">{{m.addIcon}}</button>
@@ -110,13 +111,13 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #0000
 </div>
 </section>
 
-<section aria-labelledby="list-h" style="max-width: 1120px; margin: 0 auto; padding: 0 24px 72px">
-<h2 id="list-h" style="margin: 0 0 24px; font-family: Geist, system-ui, sans-serif; font-size: 32px; line-height: 1.1; letter-spacing: -0.03em; font-weight: 500">Award Papers</h2>
+<section aria-labelledby="list-h" style="max-width: calc(var(--shell) + 2 * var(--g)); margin: 0 auto; box-sizing: border-box; padding: 0 var(--g) 72px">
+<h2 id="list-h" style="margin: 0 0 24px; font-family: Geist, system-ui, sans-serif; font-size: var(--fs-6); line-height: 1.1; letter-spacing: -0.03em; font-weight: 500">Award Papers</h2>
 <div style="display: flex; flex-direction: column; gap: 16px; margin-bottom: 32px">
 <div style="display: flex; flex-wrap: wrap; align-items: stretch; gap: 12px">
 <div role="tablist" class="aw-types" aria-label="Award type" style="display: flex; background: #F2F2F2">
 <sc-for list="{{tabs}}" as="t" hint-placeholder-count="2">
-<button type="button" role="tab" aria-selected="{{t.selected}}" onClick="{{t.pick}}" style="flex: 1 1 auto; white-space: nowrap; min-height: 52px; padding: 0 20px; border: none; background: {{t.bg}}; color: {{t.fg}}; font-size: 15px; font-weight: 500; cursor: pointer; box-shadow: {{t.shadow}}">{{t.label}}</button>
+<button type="button" role="tab" aria-selected="{{t.selected}}" onClick="{{t.pick}}" style="flex: 1 1 auto; white-space: nowrap; min-height: 52px; padding: 0 20px; border: none; background: {{t.bg}}; color: {{t.fg}}; font-size: var(--fs-3); font-weight: 500; cursor: pointer; box-shadow: {{t.shadow}}">{{t.label}}</button>
 </sc-for>
 </div>
 <label style="flex: 1 1 260px; display: flex; align-items: center; gap: 10px; min-height: 52px; box-sizing: border-box; padding: 0 14px; border: 1px solid #CCCCCC; background: #FFFFFF">
@@ -126,46 +127,46 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #0000
 </label>
 <div role="group" class="aw-view" aria-label="View" style="display: flex; background: #F2F2F2">
 <sc-for list="{{views}}" as="v" hint-placeholder-count="2">
-<button type="button" aria-pressed="{{v.pressed}}" onClick="{{v.pick}}" style="flex: 1 1 auto; white-space: nowrap; min-height: 52px; padding: 0 20px; border: none; background: {{v.bg}}; color: {{v.fg}}; font-size: 15px; font-weight: 500; cursor: pointer; box-shadow: {{v.shadow}}">{{v.label}}</button>
+<button type="button" aria-pressed="{{v.pressed}}" onClick="{{v.pick}}" style="flex: 1 1 auto; white-space: nowrap; min-height: 52px; padding: 0 20px; border: none; background: {{v.bg}}; color: {{v.fg}}; font-size: var(--fs-3); font-weight: 500; cursor: pointer; box-shadow: {{v.shadow}}">{{v.label}}</button>
 </sc-for>
 </div>
 </div>
 <div role="group" class="aw-topics" aria-label="Filter by topic" style="display: flex; flex-direction: column; gap: 8px">
 <div style="display: flex; flex-wrap: wrap; gap: 8px">
 <sc-for list="{{topicsA}}" as="tp" hint-placeholder-count="6">
-<button type="button" aria-pressed="{{tp.pressed}}" onClick="{{tp.pick}}" style="flex: 1 1 auto; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 14px; border: 0; background: {{tp.bg}}; color: {{tp.fg}}; font-size: 13px; font-weight: 500; cursor: pointer">{{tp.label}} <span style="font-size: 12px; font-weight: 500; color: {{tp.countColor}}">{{tp.count}}</span></button>
+<button type="button" aria-pressed="{{tp.pressed}}" onClick="{{tp.pick}}" style="flex: 1 1 auto; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 14px; border: 0; background: {{tp.bg}}; color: {{tp.fg}}; font-size: var(--fs-2); font-weight: 500; cursor: pointer">{{tp.label}} <span style="font-size: var(--fs-2); font-weight: 500; color: {{tp.countColor}}">{{tp.count}}</span></button>
 </sc-for>
 </div>
 <div style="display: flex; flex-wrap: wrap; gap: 8px">
 <sc-for list="{{topicsB}}" as="tp" hint-placeholder-count="6">
-<button type="button" aria-pressed="{{tp.pressed}}" onClick="{{tp.pick}}" style="flex: 1 1 auto; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 14px; border: 0; background: {{tp.bg}}; color: {{tp.fg}}; font-size: 13px; font-weight: 500; cursor: pointer">{{tp.label}} <span style="font-size: 12px; font-weight: 500; color: {{tp.countColor}}">{{tp.count}}</span></button>
+<button type="button" aria-pressed="{{tp.pressed}}" onClick="{{tp.pick}}" style="flex: 1 1 auto; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 14px; border: 0; background: {{tp.bg}}; color: {{tp.fg}}; font-size: var(--fs-2); font-weight: 500; cursor: pointer">{{tp.label}} <span style="font-size: var(--fs-2); font-weight: 500; color: {{tp.countColor}}">{{tp.count}}</span></button>
 </sc-for>
 </div>
 </div>
 </div>
 
 <sc-if value="{{isHM}}" hint-placeholder-val="{{false}}">
-<div style="background: #FFFFFF; border: 1px dashed #CCCCCC; padding: 40px 24px; text-align: center; color: #333333; font-size: 15px; line-height: 1.55">Honorable Mention papers will be listed here.</div>
+<div style="background: #FFFFFF; border: 1px dashed #CCCCCC; padding: 40px 24px; text-align: center; color: #333333; font-size: var(--fs-3); line-height: 1.55">Honorable Mention papers will be listed here.</div>
 </sc-if>
 
 <sc-if value="{{showDays}}" hint-placeholder-val="{{true}}">
 <div role="tablist" aria-label="Conference day" style="display: flex; flex-wrap: wrap; gap: 0 16px; margin-bottom: 32px">
 <sc-for list="{{dayTabs}}" as="d" hint-placeholder-count="5">
 <button type="button" role="tab" aria-selected="{{d.selected}}" onClick="{{d.pick}}" style="flex: 1 1 150px; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: 12px 0 4px; border: 0; border-top: 2px solid {{d.border}}; background: transparent; color: {{d.fg}}; cursor: pointer; text-align: left">
-<span style="font-family: Geist, system-ui, sans-serif; font-size: 18px; line-height: 1.25; letter-spacing: -0.02em; font-weight: 500">{{d.label}}</span>
-<span style="font-size: 13px; color: {{d.countColor}}">{{d.count}}</span>
+<span style="font-family: Geist, system-ui, sans-serif; font-size: var(--fs-4); line-height: 1.25; letter-spacing: -0.02em; font-weight: 500">{{d.label}}</span>
+<span style="font-size: var(--fs-2); color: {{d.countColor}}">{{d.count}}</span>
 </button>
 </sc-for>
 </div>
 <sc-if value="{{dayEmpty}}" hint-placeholder-val="{{false}}">
-<div style="background: #FFFFFF; border: 1px dashed #CCCCCC; padding: 40px 24px; text-align: center; color: #333333; font-size: 15px">No award papers match on this day. Try another day or topic.</div>
+<div style="background: #FFFFFF; border: 1px dashed #CCCCCC; padding: 40px 24px; text-align: center; color: #333333; font-size: var(--fs-3)">No award papers match on this day. Try another day or topic.</div>
 </sc-if>
 <div style="display: flex; flex-direction: column; gap: 32px">
 <sc-for list="{{slots}}" as="s" hint-placeholder-count="2">
 <div>
 <div style="display: flex; align-items: baseline; gap: 12px; margin-bottom: 12px">
-<h3 style="margin: 0; font-family: Geist, system-ui, sans-serif; font-size: 18px; line-height: 1.25; letter-spacing: -0.02em; font-weight: 500; color: #000000">{{s.label}}</h3>
-<span style="font-size: 13px; color: #9A9A9A">{{s.count}}</span>
+<h3 style="margin: 0; font-family: Geist, system-ui, sans-serif; font-size: var(--fs-4); line-height: 1.25; letter-spacing: -0.02em; font-weight: 500; color: #000000">{{s.label}}</h3>
+<span style="font-size: var(--fs-2); color: #9A9A9A">{{s.count}}</span>
 </div>
 <div class="aw-grid">
 <sc-for list="{{s.items}}" as="p" hint-placeholder-count="3">
@@ -337,7 +338,7 @@ class Component extends DCLogic {
   }
 }
 </script>
-<script src="../shared/dc-lite.js?v=mx79ngbs"></script>
+<script src="../shared/dc-lite.js?v=mx7agnjn"></script>
 <script>
 // Scroll to a paper linked from Map or My (e.g. ?day=Tue#paper-3772318.3790804) once it is rendered.
 (function () {

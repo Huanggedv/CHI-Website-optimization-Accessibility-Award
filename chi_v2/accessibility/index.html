@@ -4,28 +4,28 @@
 <meta charset="utf-8">
 <title>Accessibility · CHI 2027</title>
 <link rel="icon" href="../shared/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../shared/site.css?v=mx79ngbs">
+<link rel="stylesheet" href="../shared/site.css?v=mx7agnjn">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 </head>
 <body data-page="accessibility">
-<script src="../shared/shell.js?v=mx79ngbs"></script>
+<script src="../shared/shell.js?v=mx7agnjn"></script>
 <template id="dc-template">
 <helmet>
 <style>
 body{margin:0;background:#FFFFFF}
-#dc-root h1{font-size:clamp(40px,11vw,72px)!important}
-@media (max-width:600px){#dc-root section{padding-left:16px!important;padding-right:16px!important}#dc-root section:first-child{padding-top:32px!important}#access-title{font-size:44px!important}}
+#dc-root h1{font-size:var(--fs-8)!important}
+@media (max-width:600px){#dc-root section:first-child{padding-top:32px!important}#access-title{font-size: var(--fs-8)!important}}
 /* Phones */
 @media (max-width:760px){
-#dc-root>section:first-child>div:nth-of-type(2){padding:40px 16px 28px!important;gap:28px!important}
-#access-title{font-size:40px!important}
-#steps-h{font-size:24px!important;margin-bottom:12px!important}
+#dc-root>section:first-child>div:nth-of-type(2){padding:40px var(--g) 28px!important;gap:28px!important}
+#access-title{font-size: var(--fs-8)!important}
+#steps-h{font-size: var(--fs-6)!important;margin-bottom:12px!important}
 #dc-root section{margin-bottom:0}
 #dc-root section[aria-labelledby="answers-h"],#dc-root section[aria-labelledby="venue-h"],#statement{padding-bottom:48px!important}
-#dc-root h2{font-size:26px!important}
+#dc-root h2{font-size: var(--fs-6)!important}
 /* need filters: three per row */
 #dc-root .need-filters{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:6px!important}
-#dc-root .need-filters button{min-height:44px!important;padding:4px 6px!important;font-size:14px!important;line-height:1.2}
+#dc-root .need-filters button{min-height:44px!important;padding:4px 6px!important;font-size: var(--fs-3)!important;line-height:1.2}
 /* key: count on its own line, then a 2 x 2 grid */
 #dc-root .faq-key{display:grid!important;grid-template-columns:1fr 1fr;gap:12px 12px!important;padding:16px!important;margin:24px 0!important}
 #dc-root .faq-key>span:first-child{grid-column:1/-1}
@@ -49,29 +49,29 @@ button:focus-visible,a:focus-visible{outline:3px solid #000000;outline-offset:2p
 <section aria-labelledby="access-title" style="position: relative; overflow: hidden; background: #000000; color: #FFFFFF; margin-bottom: 72px">
 <img src="https://images.unsplash.com/photo-1795062705940-051dab1d1ac5?w=2400&amp;q=80&amp;auto=format&amp;fit=crop" alt="" style="position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 38%">
 <div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0.25) 0%, rgba(0,0,0,0.45) 50%, rgba(0,0,0,0.75) 100%)"></div>
-<div style="position: relative; max-width: 1120px; margin: 0 auto; padding: 120px 24px 48px; display: flex; flex-direction: column; gap: 56px">
+<div style="position: relative; max-width: calc(var(--shell) + 2 * var(--g)); margin: 0 auto; box-sizing: border-box; padding: 120px var(--g) 48px; display: flex; flex-direction: column; gap: 56px">
 <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px 40px">
-<h1 id="access-title" style="margin: 0; max-width: 720px; font-family: Geist, system-ui, sans-serif; font-size: 72px; line-height: 0.95; letter-spacing: -0.045em; color: #FFFFFF">Accessibility FAQ</h1>
+<h1 id="access-title" style="margin: 0; max-width: 720px; font-family: Geist, system-ui, sans-serif; font-size: var(--fs-8); line-height: 0.95; letter-spacing: -0.045em; color: #FFFFFF">Accessibility FAQ</h1>
 <aside aria-label="Request deadline" style="flex: none; min-width: 240px; padding: 18px 22px; background: rgba(255,255,255,0.12); -webkit-backdrop-filter: blur(24px) saturate(140%); backdrop-filter: blur(24px) saturate(140%); border: 1px solid rgba(255,255,255,0.28); display: flex; flex-direction: column; gap: 6px">
-<span style="font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(255,255,255,0.7)">Request deadline</span>
-<strong style="font-size: 20px; line-height: 1.2; font-weight: 500; color: #FFFFFF">12 March</strong>
-<a href="mailto:access@chi2027.acm.org" style="color: #FFFFFF; font-size: 13px; font-weight: 500; text-decoration: underline; text-underline-offset: 3px">Email the Access Chairs</a>
+<span style="font-size: var(--fs-1); letter-spacing: 0.08em; text-transform: uppercase; color: rgba(255,255,255,0.7)">Request deadline</span>
+<strong style="font-size: var(--fs-5); line-height: 1.2; font-weight: 500; color: #FFFFFF">12 March</strong>
+<a href="mailto:access@chi2027.acm.org" style="color: #FFFFFF; font-size: var(--fs-2); font-weight: 500; text-decoration: underline; text-underline-offset: 3px">Email the Access Chairs</a>
 </aside>
 </div>
 <div>
-<h2 id="steps-h" style="margin: 0 0 20px; font-family: Geist, system-ui, sans-serif; font-size: 32px; line-height: 1.1; letter-spacing: -0.03em; color: #FFFFFF">Request Process</h2>
+<h2 id="steps-h" style="margin: 0 0 20px; font-family: Geist, system-ui, sans-serif; font-size: var(--fs-6); line-height: 1.1; letter-spacing: -0.03em; color: #FFFFFF">Request Process</h2>
 <div class="glass" style="background: rgba(255,255,255,0.12); -webkit-backdrop-filter: blur(24px) saturate(140%); backdrop-filter: blur(24px) saturate(140%); border: 1px solid rgba(255,255,255,0.28); color: #FFFFFF; display: flex; flex-wrap: wrap">
 <div style="flex: 999 1 460px; min-width: 0; padding: 24px; display: flex; flex-direction: column; gap: 16px">
 <div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 16px">
-<h3 style="margin: 0; font-family: Geist, system-ui, sans-serif; font-size: 18px; line-height: 1.25; letter-spacing: -0.02em; font-weight: 500">Your requests</h3>
-<span style="font-size: 13px; color: rgba(255,255,255,0.7)">{{progressText}}</span>
+<h3 style="margin: 0; font-family: Geist, system-ui, sans-serif; font-size: var(--fs-4); line-height: 1.25; letter-spacing: -0.02em; font-weight: 500">Your requests</h3>
+<span style="font-size: var(--fs-2); color: rgba(255,255,255,0.7)">{{progressText}}</span>
 </div>
 <ol aria-label="Your requests and their status" style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px">
 <sc-for list="{{requests}}" as="rq" hint-placeholder-count="3">
 <li style="display: flex; flex-direction: column; gap: 10px; min-width: 0">
 <span aria-hidden="true" style="display: block; height: 6px; background: {{rq.bar}}"></span>
-<span style="font-size: 15px; line-height: 1.3; color: #FFFFFF">{{rq.label}}</span>
-<span style="display: inline-flex; align-items: center; gap: 6px; min-height: 18px; margin-top: auto; font-size: 13px; color: {{rq.fg}}">
+<span style="font-size: var(--fs-3); line-height: 1.3; color: #FFFFFF">{{rq.label}}</span>
+<span style="display: inline-flex; align-items: center; gap: 6px; min-height: 18px; margin-top: auto; font-size: var(--fs-2); color: {{rq.fg}}">
 <sc-if value="{{rq.isDone}}" hint-placeholder-val="{{false}}"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></sc-if>
 <sc-if value="{{rq.isReview}}" hint-placeholder-val="{{false}}"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"></circle><path d="M12 8v4l2.5 1.5"></path></svg></sc-if>
 {{rq.status}}</span>
@@ -80,8 +80,8 @@ button:focus-visible,a:focus-visible{outline:3px solid #000000;outline-offset:2p
 </ol>
 </div>
 <div style="flex: 1 1 280px; min-width: 0; padding: 24px; border-left: 1px solid rgba(255,255,255,0.28); display: flex; flex-direction: column; gap: 12px">
-<h3 style="margin: 0; font-family: Geist, system-ui, sans-serif; font-size: 18px; line-height: 1.25; letter-spacing: -0.02em; font-weight: 500">How to request</h3>
-<ol style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; font-size: 13px; line-height: 1.45; color: rgba(255,255,255,0.8)">
+<h3 style="margin: 0; font-family: Geist, system-ui, sans-serif; font-size: var(--fs-4); line-height: 1.25; letter-spacing: -0.02em; font-weight: 500">How to request</h3>
+<ol style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; font-size: var(--fs-2); line-height: 1.45; color: rgba(255,255,255,0.8)">
 <li style="display: flex; gap: 10px"><span style="flex: none; width: 16px; font-family: 'Geist Mono', monospace; color: rgba(255,255,255,0.5)">1</span><span><b style="font-weight: 500; color: #FFFFFF">Register</b> · tick the support you need</span></li>
 <li style="display: flex; gap: 10px"><span style="flex: none; width: 16px; font-family: 'Geist Mono', monospace; color: rgba(255,255,255,0.5)">2</span><span><b style="font-weight: 500; color: #FFFFFF">By 12 March</b> · confirm your requests</span></li>
 <li style="display: flex; gap: 10px"><span style="flex: none; width: 16px; font-family: 'Geist Mono', monospace; color: rgba(255,255,255,0.5)">3</span><span><b style="font-weight: 500; color: #FFFFFF">On site</b> · ask any volunteer</span></li>
@@ -92,20 +92,20 @@ button:focus-visible,a:focus-visible{outline:3px solid #000000;outline-offset:2p
 </div>
 </section>
 
-<section aria-labelledby="answers-h" style="max-width: 1120px; margin: 0 auto; padding: 0 24px 72px">
-<h2 id="answers-h" style="margin: 0 0 24px; font-family: Geist, system-ui, sans-serif; font-size: 32px; line-height: 1.1; letter-spacing: -0.03em; font-weight: 500">FAQ by Need</h2>
+<section aria-labelledby="answers-h" style="max-width: calc(var(--shell) + 2 * var(--g)); margin: 0 auto; box-sizing: border-box; padding: 0 var(--g) 72px">
+<h2 id="answers-h" style="margin: 0 0 24px; font-family: Geist, system-ui, sans-serif; font-size: var(--fs-6); line-height: 1.1; letter-spacing: -0.03em; font-weight: 500">FAQ by Need</h2>
 <div class="need-filters" role="group" aria-label="Filter answers by need" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 8px">
 <sc-for list="{{filters}}" as="f" hint-placeholder-count="10">
-<button type="button" aria-pressed="{{f.pressed}}" onClick="{{f.pick}}" style="min-height: 48px; padding: 0 12px; border: 0; background: {{f.bg}}; color: {{f.fg}}; font-size: 15px; font-weight: 500; cursor: pointer">{{f.label}}</button>
+<button type="button" aria-pressed="{{f.pressed}}" onClick="{{f.pick}}" style="min-height: 48px; padding: 0 12px; border: 0; background: {{f.bg}}; color: {{f.fg}}; font-size: var(--fs-3); font-weight: 500; cursor: pointer">{{f.label}}</button>
 </sc-for>
 </div>
 
-<div class="faq-key" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 20px; margin: 32px 0 32px; padding: 16px 20px; border: 1px solid #CCCCCC; font-size: 13px; color: #6b6b6b">
+<div class="faq-key" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 20px; margin: 32px 0 32px; padding: 16px 20px; border: 1px solid #CCCCCC; font-size: var(--fs-2); color: #6b6b6b">
 <span style="font-weight: 600; color: #000000">{{countLabel}}</span>
-<span style="display: inline-flex; align-items: center; gap: 6px"><span style="display: inline-block; font-weight: 500; font-size: 12px; line-height: 1.4; padding: 3px 8px; background: #000000; color: #FFFFFF">Available</span> ready on site</span>
-<span style="display: inline-flex; align-items: center; gap: 6px"><span style="display: inline-block; font-weight: 500; font-size: 12px; line-height: 1.4; padding: 3px 8px; background: #4D4D4D; color: #FFFFFF">Request</span> ask in advance</span>
-<span style="display: inline-flex; align-items: center; gap: 6px"><span style="display: inline-block; font-weight: 500; font-size: 12px; line-height: 1.4; padding: 2px 7px; border: 1px solid #000000; color: #000000">Not offered</span> not possible</span>
-<span style="display: inline-flex; align-items: center; gap: 6px"><span style="display: inline-block; font-weight: 500; font-size: 12px; line-height: 1.4; padding: 3px 0 1px; border-bottom: 1px dashed #000000; color: #000000">Pending</span> not confirmed yet</span>
+<span style="display: inline-flex; align-items: center; gap: 6px"><span style="display: inline-block; font-weight: 500; font-size: var(--fs-2); line-height: 1.4; padding: 3px 8px; background: #000000; color: #FFFFFF">Available</span> ready on site</span>
+<span style="display: inline-flex; align-items: center; gap: 6px"><span style="display: inline-block; font-weight: 500; font-size: var(--fs-2); line-height: 1.4; padding: 3px 8px; background: #4D4D4D; color: #FFFFFF">Request</span> ask in advance</span>
+<span style="display: inline-flex; align-items: center; gap: 6px"><span style="display: inline-block; font-weight: 500; font-size: var(--fs-2); line-height: 1.4; padding: 2px 7px; border: 1px solid #000000; color: #000000">Not offered</span> not possible</span>
+<span style="display: inline-flex; align-items: center; gap: 6px"><span style="display: inline-block; font-weight: 500; font-size: var(--fs-2); line-height: 1.4; padding: 3px 0 1px; border-bottom: 1px dashed #000000; color: #000000">Pending</span> not confirmed yet</span>
 </div>
 
 <div style="display: flex; gap: 16px; align-items: flex-start">
@@ -114,18 +114,18 @@ button:focus-visible,a:focus-visible{outline:3px solid #000000;outline-offset:2p
 <sc-for list="{{col.items}}" as="item" hint-placeholder-count="3">
 <article class="ui-card faq-card" style="box-sizing: border-box; padding: 14px 16px; display: flex; flex-direction: column; gap: 6px">
 <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px">
-<span style="font-size: 11px; color: #6b6b6b; font-weight: 400; letter-spacing: 0.06em; text-transform: uppercase">{{item.catLabel}}</span>
-<span style="flex: none; display: inline-block; padding: {{item.pillPad}}; border: {{item.pillBorder}}; border-bottom: {{item.pillUnder}}; background: {{item.pillBg}}; color: {{item.pillFg}}; font-weight: 500; font-size: 12px; line-height: 1.4">{{item.statusLabel}}</span>
+<span style="font-size: var(--fs-1); color: #6b6b6b; font-weight: 400; letter-spacing: 0.06em; text-transform: uppercase">{{item.catLabel}}</span>
+<span style="flex: none; display: inline-block; padding: {{item.pillPad}}; border: {{item.pillBorder}}; border-bottom: {{item.pillUnder}}; background: {{item.pillBg}}; color: {{item.pillFg}}; font-weight: 500; font-size: var(--fs-2); line-height: 1.4">{{item.statusLabel}}</span>
 </div>
-<h3 style="margin: 0; font-family: Geist, system-ui, sans-serif; font-size: 17px; line-height: 1.25; letter-spacing: -0.02em; font-weight: 500">{{item.q}}</h3>
-<p style="margin: 0; font-size: 15px; line-height: 1.45; color: #333333">{{item.a}}</p>
+<h3 style="margin: 0; font-family: Geist, system-ui, sans-serif; font-size: var(--fs-4); line-height: 1.25; letter-spacing: -0.02em; font-weight: 500">{{item.q}}</h3>
+<p style="margin: 0; font-size: var(--fs-3); line-height: 1.45; color: #333333">{{item.a}}</p>
 <sc-if value="{{item.hasDetails}}" hint-placeholder-val="{{true}}">
 <button type="button" class="faq-toggle" aria-expanded="{{item.expanded}}" aria-label="{{item.toggleLabel}}" onClick="{{item.toggle}}" style="align-self: flex-start; margin-top: auto; display: inline-grid; place-items: center; width: 28px; min-height: 28px; margin: 0 0 -6px -7px; padding: 0; border: none; background: none; color: #000000; cursor: pointer">
 <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6l6-6"></path></svg>
 </button>
 </sc-if>
 <sc-if value="{{item.open}}" hint-placeholder-val="{{false}}">
-<p class="faq-detail" style="margin: 0; padding-top: 10px; border-top: 1px solid #E5E5E5; font-size: 15px; line-height: 1.55; color: #333333">{{item.d}}</p>
+<p class="faq-detail" style="margin: 0; padding-top: 10px; border-top: 1px solid #E5E5E5; font-size: var(--fs-3); line-height: 1.55; color: #333333">{{item.d}}</p>
 </sc-if>
 </article>
 </sc-for>
@@ -134,17 +134,17 @@ button:focus-visible,a:focus-visible{outline:3px solid #000000;outline-offset:2p
 </div>
 </section>
 
-<section aria-labelledby="venue-h" style="max-width: 1120px; margin: 0 auto; padding: 0 24px 72px">
-<h2 id="venue-h" style="margin: 0 0 24px; font-family: Geist, system-ui, sans-serif; font-size: 32px; line-height: 1.1; letter-spacing: -0.03em; font-weight: 500">Venue Facilities</h2>
+<section aria-labelledby="venue-h" style="max-width: calc(var(--shell) + 2 * var(--g)); margin: 0 auto; box-sizing: border-box; padding: 0 var(--g) 72px">
+<h2 id="venue-h" style="margin: 0 0 24px; font-family: Geist, system-ui, sans-serif; font-size: var(--fs-6); line-height: 1.1; letter-spacing: -0.03em; font-weight: 500">Venue Facilities</h2>
 
 <div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: stretch">
 <div class="ui-card" style="flex: 999 1 560px; min-width: 0; padding: 0 20px">
 <sc-for list="{{floors}}" as="fl" hint-placeholder-count="5">
 <div style="display: flex; align-items: stretch; gap: 16px; padding: 16px 0; border-bottom: 1px solid {{fl.line}}">
-<a href="{{fl.href}}" aria-label="Open level {{fl.code}} on the Map" style="flex: none; width: 56px; min-height: 44px; background: #000000; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-family: Geist, system-ui, sans-serif; font-weight: 700; font-size: 15px; text-decoration: none">{{fl.code}}</a>
+<a href="{{fl.href}}" aria-label="Open level {{fl.code}} on the Map" style="flex: none; width: 56px; min-height: 44px; background: #000000; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-family: Geist, system-ui, sans-serif; font-weight: 700; font-size: var(--fs-3); text-decoration: none">{{fl.code}}</a>
 <div style="display: flex; flex-wrap: wrap; align-items: center; align-content: center; gap: 8px">
 <sc-for list="{{fl.items}}" as="it" hint-placeholder-count="3">
-<a href="{{it.href}}" style="display: inline-flex; align-items: center; box-sizing: border-box; min-height: 44px; padding: 0 14px; border: 1px solid {{it.border}}; background: {{it.bg}}; color: {{it.fg}}; font-size: 13px; font-weight: 500; text-decoration: none">{{it.label}}</a>
+<a href="{{it.href}}" style="display: inline-flex; align-items: center; box-sizing: border-box; min-height: 44px; padding: 0 14px; border: 1px solid {{it.border}}; background: {{it.bg}}; color: {{it.fg}}; font-size: var(--fs-2); font-weight: 500; text-decoration: none">{{it.label}}</a>
 </sc-for>
 </div>
 </div>
@@ -152,38 +152,38 @@ button:focus-visible,a:focus-visible{outline:3px solid #000000;outline-offset:2p
 </div>
 <div style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
 <div class="ui-card" style="flex: 1 1 0; padding: 16px 20px; display: flex; flex-direction: column; justify-content: center; gap: 6px">
-<div style="font-size: 11px; color: #6b6b6b; font-weight: 400; letter-spacing: 0.06em; text-transform: uppercase">Longest walk</div>
-<div style="font-family: Geist, system-ui, sans-serif; font-size: 32px; line-height: 1.1; letter-spacing: -0.03em; font-weight: 500">≈ 350 m</div>
-<div style="font-size: 13px; color: #6b6b6b">Main building → keynote auditorium</div>
+<div style="font-size: var(--fs-1); color: #6b6b6b; font-weight: 400; letter-spacing: 0.06em; text-transform: uppercase">Longest walk</div>
+<div style="font-family: Geist, system-ui, sans-serif; font-size: var(--fs-6); line-height: 1.1; letter-spacing: -0.03em; font-weight: 500">≈ 350 m</div>
+<div style="font-size: var(--fs-2); color: #6b6b6b">Main building → keynote auditorium</div>
 </div>
 <div class="ui-card" style="flex: 1 1 0; padding: 16px 20px; display: flex; flex-direction: column; justify-content: center; gap: 6px">
-<div style="font-size: 11px; color: #6b6b6b; font-weight: 400; letter-spacing: 0.06em; text-transform: uppercase">Indoor temperature</div>
-<div style="font-family: Geist, system-ui, sans-serif; font-size: 32px; line-height: 1.1; letter-spacing: -0.03em; font-weight: 500">23–25 °C</div>
-<div style="font-size: 13px; color: #6b6b6b">Bring a light jacket</div>
+<div style="font-size: var(--fs-1); color: #6b6b6b; font-weight: 400; letter-spacing: 0.06em; text-transform: uppercase">Indoor temperature</div>
+<div style="font-family: Geist, system-ui, sans-serif; font-size: var(--fs-6); line-height: 1.1; letter-spacing: -0.03em; font-weight: 500">23–25 °C</div>
+<div style="font-size: var(--fs-2); color: #6b6b6b">Bring a light jacket</div>
 </div>
 <div class="ui-card" style="flex: 1 1 0; padding: 16px 20px; display: flex; flex-direction: column; justify-content: center; gap: 6px">
-<div style="font-size: 11px; color: #6b6b6b; font-weight: 400; letter-spacing: 0.06em; text-transform: uppercase">Emergency</div>
-<div style="font-family: Geist, system-ui, sans-serif; font-size: 32px; line-height: 1.1; letter-spacing: -0.03em; font-weight: 500; color: #000000">911</div>
-<div style="font-size: 13px; color: #6b6b6b">Non-urgent help: any student volunteer</div>
+<div style="font-size: var(--fs-1); color: #6b6b6b; font-weight: 400; letter-spacing: 0.06em; text-transform: uppercase">Emergency</div>
+<div style="font-family: Geist, system-ui, sans-serif; font-size: var(--fs-6); line-height: 1.1; letter-spacing: -0.03em; font-weight: 500; color: #000000">911</div>
+<div style="font-size: var(--fs-2); color: #6b6b6b">Non-urgent help: any student volunteer</div>
 </div>
 </div>
 </div>
 </section>
 
-<section id="statement" aria-labelledby="statement-h" style="max-width: 1120px; margin: 0 auto; padding: 0 24px 48px; scroll-margin-top: 24px">
-<h2 id="statement-h" style="margin: 0 0 24px; font-family: Geist, system-ui, sans-serif; font-size: 32px; line-height: 1.1; letter-spacing: -0.03em; font-weight: 500">Website Accessibility</h2>
+<section id="statement" aria-labelledby="statement-h" style="max-width: calc(var(--shell) + 2 * var(--g)); margin: 0 auto; box-sizing: border-box; padding: 0 var(--g) 48px; scroll-margin-top: 24px">
+<h2 id="statement-h" style="margin: 0 0 24px; font-family: Geist, system-ui, sans-serif; font-size: var(--fs-6); line-height: 1.1; letter-spacing: -0.03em; font-weight: 500">Website Accessibility</h2>
 <div class="statement-box" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); border: 1px solid #E5E5E5">
 <div style="padding: 20px 24px; display: grid; gap: 6px; align-content: start">
-<h3 style="margin: 0; font-family: Geist, system-ui, sans-serif; font-size: 18px; line-height: 1.25; letter-spacing: -0.02em; font-weight: 500">WCAG 2.2 AA</h3>
-<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #333333">Checked with automated tests and by keyboard.</p>
+<h3 style="margin: 0; font-family: Geist, system-ui, sans-serif; font-size: var(--fs-4); line-height: 1.25; letter-spacing: -0.02em; font-weight: 500">WCAG 2.2 AA</h3>
+<p style="margin: 0; font-size: var(--fs-3); line-height: 1.5; color: #333333">Checked with automated tests and by keyboard.</p>
 </div>
 <div style="padding: 20px 24px; display: grid; gap: 6px; align-content: start">
-<h3 style="margin: 0; font-family: Geist, system-ui, sans-serif; font-size: 18px; line-height: 1.25; letter-spacing: -0.02em; font-weight: 500">Display and language</h3>
-<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #333333">Use the Aa button in the sidebar. 16 languages.</p>
+<h3 style="margin: 0; font-family: Geist, system-ui, sans-serif; font-size: var(--fs-4); line-height: 1.25; letter-spacing: -0.02em; font-weight: 500">Display and language</h3>
+<p style="margin: 0; font-size: var(--fs-3); line-height: 1.5; color: #333333">Use the Aa button in the sidebar. 16 languages.</p>
 </div>
 <div style="padding: 20px 24px; display: grid; gap: 6px; align-content: start">
-<h3 style="margin: 0; font-family: Geist, system-ui, sans-serif; font-size: 18px; line-height: 1.25; letter-spacing: -0.02em; font-weight: 500">Known issues</h3>
-<ul style="margin: 0; padding-left: 18px; display: grid; gap: 2px; font-size: 15px; line-height: 1.5; color: #333333">
+<h3 style="margin: 0; font-family: Geist, system-ui, sans-serif; font-size: var(--fs-4); line-height: 1.25; letter-spacing: -0.02em; font-weight: 500">Known issues</h3>
+<ul style="margin: 0; padding-left: 18px; display: grid; gap: 2px; font-size: var(--fs-3); line-height: 1.5; color: #333333">
 <li>Some light grey text has low contrast</li>
 <li>Arabic layout still reads left to right</li>
 <li>Titles and names stay in English</li>
@@ -193,15 +193,15 @@ button:focus-visible,a:focus-visible{outline:3px solid #000000;outline-offset:2p
 </div>
 </section>
 
-<footer style="max-width: 1120px; margin: 0 auto; padding: 0 24px 72px">
+<footer style="max-width: calc(var(--shell) + 2 * var(--g)); margin: 0 auto; box-sizing: border-box; padding: 0 var(--g) 72px">
 <div style="background: #000000; color: #FFFFFF; padding: 28px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px">
 <div style="min-width: 0">
-<h2 style="margin: 0; font-family: Geist, system-ui, sans-serif; font-size: 28px; line-height: 1.15; letter-spacing: -0.03em; font-weight: 500">Contact the Access Chairs</h2>
-<p style="margin: 6px 0 0; font-size: 15px; color: rgba(255,255,255,0.8)">Something hard to use on this site? Tell us.</p>
+<h2 style="margin: 0; font-family: Geist, system-ui, sans-serif; font-size: var(--fs-6); line-height: 1.15; letter-spacing: -0.03em; font-weight: 500">Contact the Access Chairs</h2>
+<p style="margin: 6px 0 0; font-size: var(--fs-3); color: rgba(255,255,255,0.8)">Something hard to use on this site? Tell us.</p>
 </div>
 <div style="display: flex; flex-wrap: wrap; gap: 8px">
-<a href="mailto:access@chi2027.acm.org" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; background: #FFFFFF; color: #000000; font-weight: 500; font-size: 15px; text-decoration: none">access@chi2027.acm.org</a>
-<a href="mailto:access@chi2027.acm.org?subject=Website%20accessibility%20problem" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border: 1px solid rgba(255,255,255,0.6); color: #FFFFFF; font-weight: 500; font-size: 15px; text-decoration: none">Report a website problem</a>
+<a href="mailto:access@chi2027.acm.org" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; background: #FFFFFF; color: #000000; font-weight: 500; font-size: var(--fs-3); text-decoration: none">access@chi2027.acm.org</a>
+<a href="mailto:access@chi2027.acm.org?subject=Website%20accessibility%20problem" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border: 1px solid rgba(255,255,255,0.6); color: #FFFFFF; font-weight: 500; font-size: var(--fs-3); text-decoration: none">Report a website problem</a>
 </div>
 </div>
 </footer>
@@ -322,7 +322,7 @@ class Component extends DCLogic {
   }
 }
 </script>
-<script src="../shared/dc-lite.js?v=mx79ngbs"></script>
+<script src="../shared/dc-lite.js?v=mx7agnjn"></script>
 <script>
 // FAQ cards: closed cards in the same row share one height, so the grid looks even;
 // an opened card grows and only pushes down its own column.

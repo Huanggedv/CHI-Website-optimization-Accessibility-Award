@@ -26,12 +26,32 @@
   --shell-w: 248px;
   --focus: #000000;
 }
+/* ---- Type scale: the only font sizes the site uses ----
+   fs-1 11  labels, eyebrows, counts (often mono)
+   fs-2 13  meta: time, room, captions, secondary text
+   fs-3 15  body and controls (buttons, chips, inputs’ labels)
+   fs-4 17  card titles, emphasised body, brand
+   fs-5 22  sub-section headings, large card titles
+   fs-6 30  section headings
+   fs-7 44  detail-page titles (session, person, paper)
+   fs-8 56  page titles
+   On phones the top four steps shrink (20 / 24 / 30 / 40); the rest stay the same. */
+:root { --fs-1: 11px; --fs-2: 13px; --fs-3: 15px; --fs-4: 17px; --fs-5: 22px; --fs-6: 30px; --fs-7: 44px; --fs-8: 56px; }
+@media (max-width: 900px) { :root { --fs-5: 20px; --fs-6: 24px; --fs-7: 30px; --fs-8: 40px; } }
+/* ---- One content edge for every page ----
+   --g = side gutter, --shell = widest content. Every page container is  min(--shell, 100% − 2·--g)  wide and centred,
+   so headings, search fields, switches and cards all start and end on the same two lines. */
+:root { --g: 32px; --shell: 1320px; }
+@media (max-width: 960px) { :root { --g: 20px; --shell: 900px; } }
+@media (max-width: 620px) { :root { --g: 16px; --shell: 100vw; } }
+body.chi-shell-body, body { font-size: var(--fs-3); }
+
 
 .chi-side, .chi-side *, .chi-topbar, .chi-topbar *, .chi-skip, .chi-toast { box-sizing: border-box; }
 .chi-shell-body { margin: 0; padding-left: var(--shell-w); font-family: var(--sans); color: var(--ink); background: var(--paper); }
 .chi-shell-body *:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 
-.chi-skip { position: fixed; left: 12px; top: -60px; z-index: 200; padding: 10px 14px; border-radius: 0; color: var(--deep); background: var(--lime); font: 700 14px/1 var(--sans); text-decoration: none; }
+.chi-skip { position: fixed; left: 12px; top: -60px; z-index: 200; padding: 10px 14px; border-radius: 0; color: var(--deep); background: var(--lime); font: 700 var(--fs-3)/1 var(--sans); text-decoration: none; }
 .chi-skip:focus { top: 12px; }
 
 .chi-side {
@@ -42,32 +62,32 @@
 }
 .chi-brand { display: flex; align-items: center; gap: 12px; margin: 0 6px 22px; color: inherit; text-decoration: none; }
 .chi-brand-mark { display: grid; place-items: center; width: 38px; height: 38px; flex: none; border-radius: 0; color: var(--deep); background: var(--lime); font: 800 13px/1 var(--serif); letter-spacing: -.03em; }
-.chi-brand b { display: block; font: 800 18px/1.1 var(--serif); letter-spacing: -.04em; }
-.chi-brand small { display: block; margin-top: 3px; color: #9a9a9a; font-size: 12px; }
+.chi-brand b { display: block; font: 800 var(--fs-4)/1.1 var(--serif); letter-spacing: -.04em; }
+.chi-brand small { display: block; margin-top: 3px; color: #9a9a9a; font-size: var(--fs-2); }
 
 .chi-nav { display: grid; gap: 2px; margin: 0; padding: 0; list-style: none; }
 .chi-nav a {
   position: relative; display: flex; align-items: center; gap: 12px; min-height: 42px; padding: 0 12px;
-  border-radius: 0; color: #cccccc; font-size: 14.5px; font-weight: 500; text-decoration: none;
+  border-radius: 0; color: #cccccc; font-size: var(--fs-3); font-weight: 500; text-decoration: none;
   transition: background .15s ease, color .15s ease;
 }
 .chi-nav a svg { width: 19px; height: 19px; flex: none; }
 .chi-nav a:hover { color: #fff; background: rgba(255,255,255,.06); }
 .chi-nav a[aria-current="page"] { color: var(--deep); background: var(--lime); font-weight: 700; }
-.chi-nav .chi-badge { margin-left: auto; min-width: 22px; padding: 2px 7px; border-radius: 0; color: var(--deep); background: var(--cream); font-size: 11.5px; font-weight: 700; text-align: center; }
+.chi-nav .chi-badge { margin-left: auto; min-width: 22px; padding: 2px 7px; border-radius: 0; color: var(--deep); background: var(--cream); font-size: var(--fs-1); font-weight: 700; text-align: center; }
 .chi-nav a[aria-current="page"] .chi-badge { color: var(--lime); background: var(--deep); }
 .chi-sep { height: 1px; margin: 12px 8px; background: rgba(255,255,255,.1); }
-.chi-label { margin: 4px 12px 6px; color: #8c8c8c; font-size: 10.5px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+.chi-label { margin: 4px 12px 6px; color: #8c8c8c; font-size: var(--fs-1); font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
 
 .chi-me { margin-top: auto; padding-top: 14px; border-top: 1px solid rgba(255,255,255,.1); }
 .chi-me a { display: flex; align-items: center; gap: 10px; padding: 8px; border-radius: 0; color: var(--cream); text-decoration: none; }
 .chi-me a:hover { background: rgba(255,255,255,.06); }
-.chi-me b { display: block; font-size: 14px; font-weight: 700; }
-.chi-me small { display: block; margin-top: 2px; color: #9a9a9a; font-size: 12px; }
-.chi-me-initials { display: grid; place-items: center; width: 34px; height: 34px; flex: none; border-radius: 50%; color: var(--deep); background: var(--lime); font: 800 12px/1 var(--serif); }
+.chi-me b { display: block; font-size: var(--fs-3); font-weight: 700; }
+.chi-me small { display: block; margin-top: 2px; color: #9a9a9a; font-size: var(--fs-2); }
+.chi-me-initials { display: grid; place-items: center; width: 34px; height: 34px; flex: none; border-radius: 50%; color: var(--deep); background: var(--lime); font: 800 var(--fs-2)/1 var(--serif); }
 .chi-me-signup { border: 1px dashed rgba(255,255,255,.25); }
-.chi-side-foot { margin-top: auto; padding: 14px 12px 0; color: #9a9a9a; font-size: 11.5px; line-height: 1.5; }
-.chi-side-foot b { display: block; margin-bottom: 4px; color: var(--lime); font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase; }
+.chi-side-foot { margin-top: auto; padding: 14px 12px 0; color: #9a9a9a; font-size: var(--fs-1); line-height: 1.5; }
+.chi-side-foot b { display: block; margin-bottom: 4px; color: var(--lime); font-size: var(--fs-1); letter-spacing: .12em; text-transform: uppercase; }
 .chi-side-foot p { margin: 0 0 10px; }
 
 .chi-topbar { display: none; }
@@ -82,7 +102,7 @@
   .chi-topbar .chi-brand { margin: 0; }
   .chi-topbar .chi-brand-mark { width: 32px; height: 32px; font-size: 11px; }
   .chi-topbar .chi-brand small { display: none; }
-  .chi-menu { margin-left: auto; display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 14px; border: 1px solid rgba(255,255,255,.2); border-radius: 0; color: var(--cream); background: none; font: 600 14px/1 var(--sans); cursor: pointer; }
+  .chi-menu { margin-left: auto; display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 14px; border: 1px solid rgba(255,255,255,.2); border-radius: 0; color: var(--cream); background: none; font: 600 var(--fs-3)/1 var(--sans); cursor: pointer; }
   .chi-side { top: 58px; transform: translateX(-100%); transition: transform .25s ease; width: min(300px, 86vw); box-shadow: 20px 0 60px rgba(0,0,0,.25); }
   .chi-side > .chi-brand { display: none; }
   .chi-shell-body.chi-nav-open .chi-side { transform: none; }
@@ -91,7 +111,7 @@
 @media (prefers-reduced-motion: reduce) { .chi-side { transition: none; } }
 
 /* Shared small parts the static pages use */
-.chi-toast { position: fixed; left: 50%; bottom: 24px; z-index: 120; transform: translate(-50%, 20px); padding: 12px 18px; border-radius: 0; color: var(--cream); background: var(--deep); font: 500 14px/1.3 var(--sans); opacity: 0; pointer-events: none; transition: opacity .2s ease, transform .2s ease; }
+.chi-toast { position: fixed; left: 50%; bottom: 24px; z-index: 120; transform: translate(-50%, 20px); padding: 12px 18px; border-radius: 0; color: var(--cream); background: var(--deep); font: 500 var(--fs-3)/1.3 var(--sans); opacity: 0; pointer-events: none; transition: opacity .2s ease, transform .2s ease; }
 .chi-toast.show { opacity: 1; transform: translate(-50%, 0); }
 
 /* ==========================================================================
@@ -99,7 +119,7 @@
    Small overrides that bring the four original page styles onto one spec.
    Prefixed with body.chi-shell-body so they win over each page's own CSS.
    ========================================================================== */
-:root { --r: 0px; --r-panel: 0px; --t-page: clamp(40px, 5vw, 56px); --t-section: 28px; }
+:root { --r: 0px; --r-panel: 0px; --t-page: var(--fs-8); --t-section: var(--fs-6); }
 
 /* Page titles: one size and weight everywhere */
 body.chi-shell-body .program-intro h1,
@@ -111,7 +131,7 @@ body.chi-shell-body #dc-root h1 {
   font: 400 var(--t-page)/1.02 var(--serif) !important;
   letter-spacing: -.04em !important;
 }
-body.chi-shell-body .detail-hero h1 { font: 400 clamp(36px, 4.4vw, 48px)/1.05 var(--serif) !important; letter-spacing: -.035em !important; }
+body.chi-shell-body .detail-hero h1 { font: 400 var(--fs-7)/1.05 var(--serif) !important; letter-spacing: -.035em !important; }
 body.chi-shell-body .program-intro { padding: 48px 0 36px; }
 
 /* Section headings */
@@ -138,7 +158,7 @@ body.chi-shell-body .card-extras .keyword-list button,
 body.chi-shell-body .detail-keywords button {
   padding: 4px 8px !important; border: 0 !important; border-radius: var(--r) !important;
   color: var(--accent) !important; background: var(--accent-soft) !important;
-  font: 600 12px/1.2 var(--sans) !important; letter-spacing: 0 !important; text-transform: none !important;
+  font: 600 var(--fs-2)/1.2 var(--sans) !important; letter-spacing: 0 !important; text-transform: none !important;
 }
 body.chi-shell-body .card-extras .keyword-list button.is-active { color: #fff !important; background: var(--accent) !important; }
 
@@ -164,7 +184,7 @@ body.chi-shell-body .next,
 body.chi-shell-body .next-up { border-radius: var(--r-panel) !important; }
 body.chi-shell-body .canvas { box-shadow: none; }
 body.chi-shell-body .center h1 { font: 400 var(--t-section)/1.15 var(--serif) !important; letter-spacing: -.03em !important; color: #000; }
-body.chi-shell-body .center h1 span { font-family: var(--sans); font-size: 15px; letter-spacing: 0; }
+body.chi-shell-body .center h1 span { font-family: var(--sans); font-size: var(--fs-3); letter-spacing: 0; }
 
 /* Links */
 body.chi-shell-body .my p a,
@@ -180,19 +200,19 @@ body.chi-shell-body .chat-composer textarea { font-family: var(--sans); font-siz
 
 
 /* Page header per spec: title + lede on one row, summary cards below (no empty column) */
-body.chi-shell-body .page-lede { margin: 12px 0 0; max-width: 640px; color: var(--muted); font-size: 16px; line-height: 1.5; }
+body.chi-shell-body .page-lede { margin: 12px 0 0; max-width: 640px; color: var(--muted); font-size: var(--fs-4); line-height: 1.5; }
 
 /* Standard page hero (same layout as Recommendations): eyebrow, title + copy on the left, one summary card on the right */
 body.chi-shell-body .std-hero { max-width: 1120px; margin: 0 auto; padding: 56px 24px 56px; box-sizing: content-box; }
-body.chi-shell-body .std-eyebrow { color: var(--accent-strong); font: 800 11px/1.4 var(--sans); letter-spacing: .13em; text-transform: uppercase; }
+body.chi-shell-body .std-eyebrow { color: var(--accent-strong); font: 800 var(--fs-1)/1.4 var(--sans); letter-spacing: .13em; text-transform: uppercase; }
 body.chi-shell-body .std-hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) 330px; gap: 60px; align-items: start; }
 body.chi-shell-body .std-hero h1 { max-width: 690px; margin: 0; }
-body.chi-shell-body .std-hero-copy { max-width: 760px; margin: 22px 0 0; color: var(--muted); font-size: 16px; line-height: 1.6; }
+body.chi-shell-body .std-hero-copy { max-width: 760px; margin: 22px 0 0; color: var(--muted); font-size: var(--fs-4); line-height: 1.6; }
 body.chi-shell-body .std-hero-card { padding: 22px; border-left: 4px solid var(--accent); background: #fff; box-shadow: 0 6px 24px rgba(0,0,0, .06); }
-body.chi-shell-body .std-hero-card span { display: block; color: var(--muted); font: 800 11px/1.4 var(--sans); letter-spacing: .08em; text-transform: uppercase; }
-body.chi-shell-body .std-hero-card strong { display: block; margin: 7px 0 14px; color: var(--ink); font: 700 17px/1.3 var(--sans); }
-body.chi-shell-body .std-hero-card p { margin: 8px 0 14px; color: var(--muted); font-size: 12px; line-height: 1.5; }
-body.chi-shell-body .std-hero-card a { color: var(--accent-strong); font-size: 13px; font-weight: 750; text-decoration: none; }
+body.chi-shell-body .std-hero-card span { display: block; color: var(--muted); font: 800 var(--fs-1)/1.4 var(--sans); letter-spacing: .08em; text-transform: uppercase; }
+body.chi-shell-body .std-hero-card strong { display: block; margin: 7px 0 14px; color: var(--ink); font: 700 var(--fs-4)/1.3 var(--sans); }
+body.chi-shell-body .std-hero-card p { margin: 8px 0 14px; color: var(--muted); font-size: var(--fs-2); line-height: 1.5; }
+body.chi-shell-body .std-hero-card a { color: var(--accent-strong); font-size: var(--fs-2); font-weight: 750; text-decoration: none; }
 body.chi-shell-body .std-hero-card a:hover { text-decoration: underline; text-underline-offset: 3px; }
 @media (max-width: 900px) { body.chi-shell-body .std-hero-grid { grid-template-columns: 1fr; gap: 26px; } body.chi-shell-body .std-hero { padding: 32px 16px 28px; } }
 
@@ -201,11 +221,11 @@ body.chi-shell-body .std-hero-card a:hover { text-decoration: underline; text-un
 .chi-tour-block { position: absolute; inset: 0; }
 .chi-tour-spot { position: fixed; border-radius: 0; box-shadow: 0 0 0 3px var(--lime), 0 0 0 9999px rgba(0,0,0, .62); pointer-events: none; transition: left .25s ease, top .25s ease, width .25s ease, height .25s ease; }
 .chi-tour-card { position: fixed; width: min(320px, calc(100vw - 24px)); padding: 18px 18px 14px; border-radius: 0; color: var(--ink); background: #fff; box-shadow: 0 18px 50px rgba(0, 0, 0, .28); transition: left .25s ease, top .25s ease; }
-.chi-tour-card h2 { margin: 0 0 6px; font: 700 17px/1.25 var(--serif); letter-spacing: -.02em; }
-.chi-tour-card p { margin: 0; color: #45463f; font-size: 14px; line-height: 1.5; }
+.chi-tour-card h2 { margin: 0 0 6px; font: 700 var(--fs-4)/1.25 var(--serif); letter-spacing: -.02em; }
+.chi-tour-card p { margin: 0; color: #45463f; font-size: var(--fs-3); line-height: 1.5; }
 .chi-tour-foot { display: flex; align-items: center; gap: 6px; margin-top: 16px; }
-.chi-tour-count { margin-right: auto; color: var(--muted); font-size: 12.5px; font-variant-numeric: tabular-nums; }
-.chi-tour-foot button { min-height: 34px; padding: 0 12px; border: 0; border-radius: 0; background: transparent; font: 600 13.5px/1 var(--sans); cursor: pointer; }
+.chi-tour-count { margin-right: auto; color: var(--muted); font-size: var(--fs-2); font-variant-numeric: tabular-nums; }
+.chi-tour-foot button { min-height: 34px; padding: 0 12px; border: 0; border-radius: 0; background: transparent; font: 600 var(--fs-2)/1 var(--sans); cursor: pointer; }
 .chi-tour-skip { color: var(--muted); }
 .chi-tour-skip:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
 .chi-tour-back { color: var(--ink); background: var(--soft) !important; }
@@ -243,7 +263,7 @@ body.chi-shell-body h3, body.chi-shell-body h4 { font-weight: 500 !important; }
 /* Small uppercase labels speak in mono, like Config */
 body.chi-shell-body .std-eyebrow,
 body.chi-shell-body .std-hero-card span,
-body.chi-shell-body #dc-root [style*="text-transform: uppercase"] { font-family: var(--mono) !important; font-weight: 400 !important; letter-spacing: .06em !important; font-size: 11px !important; }
+body.chi-shell-body #dc-root [style*="text-transform: uppercase"] { font-family: var(--mono) !important; font-weight: 400 !important; letter-spacing: .06em !important; font-size: var(--fs-1) !important; }
 body.chi-shell-body .std-hero-card { border: 1px solid #000; border-left-width: 1px; box-shadow: none; }
 body.chi-shell-body .std-hero-card strong { font-weight: 500; }
 body.chi-shell-body .tag,
@@ -260,16 +280,11 @@ body.chi-shell-body .card-extras .keyword-list button.is-active { color: #fff !i
 .chi-me-signup { flex-direction: column; align-items: flex-start !important; gap: 2px !important; border: 1px dashed #cccccc; }
 
 /* ==========================================================================
-   One type scale + one card style for every page
-   page title   400 · clamp(40–56px) · -0.04em          (--t-page)
-   section      400 · 28px/1.15 · -0.03em               (--t-section)  e.g. "Award Papers"
-   card title   500 · 18px/1.25 · -0.02em               (--t-card)
-   body         400 · 15px/1.55 · #333333               (--t-body)
-   meta         400 · 13px/1.45 · #6b6b6b               (--t-meta)
-   label        Geist Mono 400 · 11px · uppercase · .06em · #6b6b6b (--t-label)
+   One card style for every page (type sizes come from the --fs-* scale near the top of this file)
+   page title = --fs-8 · section = --fs-6 · card title = --fs-4 · body = --fs-3 · meta = --fs-2 · label = --fs-1 (Geist Mono, uppercase)
    card         1px solid #e5e5e5 on all four sides, square; hover #9a9a9a border + #f2f2f2 fill
    ========================================================================== */
-:root { --t-card: 18px; --t-body: 15px; --t-meta: 13px; --t-label: 11px; --c-body: #333333; --c-meta: #6b6b6b; --card-line: #e5e5e5; }
+:root { --t-card: var(--fs-4); --t-body: var(--fs-3); --t-meta: var(--fs-2); --t-label: var(--fs-1); --c-body: #333333; --c-meta: #6b6b6b; --card-line: #e5e5e5; }
 body.chi-shell-body .t-section { margin: 0 0 24px; color: #000; font: 400 var(--t-section)/1.15 var(--serif) !important; letter-spacing: -.03em !important; text-transform: none !important; }
 body.chi-shell-body .t-card { margin: 0; color: #000; font: 500 var(--t-card)/1.25 var(--serif); letter-spacing: -.02em; }
 body.chi-shell-body .t-label { color: var(--c-meta); font: 400 var(--t-label)/1.3 var(--mono); letter-spacing: .06em; text-transform: uppercase; }
@@ -285,11 +300,11 @@ body.chi-shell-body .ui-card.is-link:hover, body.chi-shell-body .ui-card.is-link
 .chi-me > a { flex: 1; min-width: 0; }
 .chi-me > a > span:last-child { min-width: 0; }
 .chi-me b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.chi-lang { position: relative; flex: none; min-width: 40px; height: 32px; padding: 0 8px; border: 1px solid #e5e5e5; border-radius: 0; background: #fff; color: #000; font: 400 12px/1 var(--mono); letter-spacing: .04em; cursor: pointer; }
+.chi-lang { position: relative; flex: none; min-width: 40px; height: 32px; padding: 0 8px; border: 1px solid #e5e5e5; border-radius: 0; background: #fff; color: #000; font: 400 var(--fs-2)/1 var(--mono); letter-spacing: .04em; cursor: pointer; }
 .chi-lang:hover, .chi-lang[aria-expanded="true"] { border-color: #000; }
 .chi-lang-menu { position: absolute; left: 0; right: 0; bottom: calc(100% + 6px); z-index: 50; max-height: min(420px, 60vh); overflow-y: auto; margin: 0; padding: 4px 0; list-style: none; border: 1px solid #000; background: #fff; }
-.chi-lang-menu li { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; padding: 9px 12px; color: #000; font-size: 14px; cursor: pointer; }
-.chi-lang-menu li small { color: #6b6b6b; font-size: 11px; }
+.chi-lang-menu li { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; padding: 9px 12px; color: #000; font-size: var(--fs-3); cursor: pointer; }
+.chi-lang-menu li small { color: #6b6b6b; font-size: var(--fs-1); }
 .chi-lang-menu li:hover, .chi-lang-menu li:focus { outline: none; background: #f2f2f2; }
 .chi-lang-menu li[aria-selected="true"] { color: #fff; background: #000; }
 .chi-lang-menu li[aria-selected="true"] small { color: rgba(255,255,255,.7); }
@@ -305,12 +320,12 @@ html.chi-i18n-wait body { opacity: 0; }
 .chi-disp[aria-expanded="true"] { color: #fff; background: #000; }
 .chi-me-signup + .chi-disp { align-self: stretch; height: auto; }
 
-.chi-disp-panel { position: fixed; left: 14px; bottom: 76px; z-index: 300; width: 344px; max-width: calc(100vw - 28px); max-height: calc(100vh - 100px); overflow-y: auto; padding: 18px; border: 1px solid #000; background: #fff; color: #000; font: 400 14px/1.4 var(--sans); }
+.chi-disp-panel { position: fixed; left: 14px; bottom: 76px; z-index: 300; width: 344px; max-width: calc(100vw - 28px); max-height: calc(100vh - 100px); overflow-y: auto; padding: 18px; border: 1px solid #000; background: #fff; color: #000; font: 400 var(--fs-3)/1.4 var(--sans); }
 .chi-disp-panel[hidden] { display: none; }
 .chi-disp-panel fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
 .chi-disp-panel input[type="radio"] { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; pointer-events: none; }
 .cd-head { display: flex; align-items: center; justify-content: space-between; margin: 0 0 14px; }
-.cd-head h2 { margin: 0; font: 400 11px/1.2 var(--mono) !important; letter-spacing: .06em; text-transform: uppercase; color: #6b6b6b; }
+.cd-head h2 { margin: 0; font: 400 var(--fs-1)/1.2 var(--mono) !important; letter-spacing: .06em; text-transform: uppercase; color: #6b6b6b; }
 .cd-x { display: grid; place-items: center; width: 32px; height: 32px; margin: -6px -6px -6px 0; padding: 0; border: 0; background: none; color: #000; cursor: pointer; }
 .cd-x svg { width: 18px; height: 18px; }
 .cd-x:hover { background: #f2f2f2; }
@@ -320,24 +335,24 @@ html.chi-i18n-wait body { opacity: 0; }
 .cd-tile:has(input:checked) { border-color: #000; box-shadow: inset 0 0 0 1px #000; }
 .cd-tile:has(input:checked)::after { content: ""; position: absolute; top: 9px; right: 9px; width: 8px; height: 8px; background: #000; }
 .cd-tile:has(input:focus-visible), .cd-seg label:has(input:focus-visible) { outline: 2px solid #000; outline-offset: 2px; }
-.cd-glyph { display: grid; place-items: center; min-width: 34px; height: 30px; font: 500 20px/1 var(--sans); }
+.cd-glyph { display: grid; place-items: center; min-width: 34px; height: 30px; font: 500 var(--fs-5)/1 var(--sans); }
 .cd-glyph svg { width: 26px; height: 26px; }
-.cd-p-large .cd-glyph { font-size: 27px; }
+.cd-p-large .cd-glyph { font-size: var(--fs-6); }
 .cd-p-contrast .cd-glyph { padding: 0 5px; color: #fff; background: #000; font-weight: 700; }
 .cd-p-reading .cd-glyph { font-family: 'Lexend', var(--sans) !important; letter-spacing: .08em; }
 .cd-p-calm .cd-glyph { color: #6b6b6b; }
-.cd-name { font-size: 13px; line-height: 1.2; }
-.cd-custom-note { margin: 10px 0 0; color: #6b6b6b; font-size: 13px; }
-.cd-more { display: flex; align-items: center; justify-content: space-between; width: 100%; margin: 14px 0 0; padding: 12px 0; border: 0; border-top: 1px solid #e5e5e5; background: none; color: #000; font: 500 14px/1 var(--sans); cursor: pointer; }
+.cd-name { font-size: var(--fs-2); line-height: 1.2; }
+.cd-custom-note { margin: 10px 0 0; color: #6b6b6b; font-size: var(--fs-2); }
+.cd-more { display: flex; align-items: center; justify-content: space-between; width: 100%; margin: 14px 0 0; padding: 12px 0; border: 0; border-top: 1px solid #e5e5e5; background: none; color: #000; font: 500 var(--fs-3)/1 var(--sans); cursor: pointer; }
 .cd-more svg { width: 18px; height: 18px; transition: transform .15s; }
 .cd-more[aria-expanded="true"] svg { transform: rotate(180deg); }
 .cd-custom { display: grid; gap: 14px; padding: 2px 0 4px; }
 .cd-custom[hidden] { display: none; }
-.cd-row legend { padding: 0; margin: 0 0 6px; color: #6b6b6b; font: 400 11px/1.2 var(--mono); letter-spacing: .06em; text-transform: uppercase; }
+.cd-row legend { padding: 0; margin: 0 0 6px; color: #6b6b6b; font: 400 var(--fs-1)/1.2 var(--mono); letter-spacing: .06em; text-transform: uppercase; }
 .cd-seg { display: flex; border: 1px solid #e5e5e5; }
 .cd-seg label { position: relative; flex: 1; cursor: pointer; }
 .cd-seg label + label { border-left: 1px solid #e5e5e5; }
-.cd-seg label > span { display: grid; place-items: center; min-height: 36px; padding: 6px 4px; font-size: 13px; text-align: center; }
+.cd-seg label > span { display: grid; place-items: center; min-height: 36px; padding: 6px 4px; font-size: var(--fs-2); text-align: center; }
 .cd-seg label:hover > span { background: #f2f2f2; }
 .cd-seg label:has(input:checked) > span { color: #fff; background: #000; }
 .cd-row-font .cd-seg { display: grid; grid-template-columns: 1fr 1fr; }
@@ -345,14 +360,14 @@ html.chi-i18n-wait body { opacity: 0; }
 .cd-row-font .cd-seg label:nth-child(even) { border-left: 1px solid #e5e5e5; }
 .cd-row-font .cd-seg label:nth-child(n+3) { border-top: 1px solid #e5e5e5; }
 .cd-font > span { justify-items: start !important; gap: 2px; padding: 8px 10px !important; text-align: left !important; }
-.cd-aa { font-size: 20px; line-height: 1.1; }
-.cd-font small { font-size: 11px; line-height: 1.2; color: inherit; opacity: .75; }
+.cd-aa { font-size: var(--fs-5); line-height: 1.1; }
+.cd-font small { font-size: var(--fs-1); line-height: 1.2; color: inherit; opacity: .75; }
 .chi-disp-panel .cd-f-standard { font-family: var(--sans) !important; }
 .chi-disp-panel .cd-f-atkinson { font-family: 'Atkinson Hyperlegible', var(--sans) !important; }
 .chi-disp-panel .cd-f-lexend { font-family: 'Lexend', var(--sans) !important; }
 .chi-disp-panel .cd-f-opendyslexic { font-family: 'OpenDyslexic', var(--sans) !important; }
 .cd-a { font-weight: 500; line-height: 1; }
-.cd-foot { display: flex; align-items: center; justify-content: space-between; margin-top: 14px; padding-top: 12px; border-top: 1px solid #e5e5e5; font-size: 13px; }
+.cd-foot { display: flex; align-items: center; justify-content: space-between; margin-top: 14px; padding-top: 12px; border-top: 1px solid #e5e5e5; font-size: var(--fs-2); }
 .cd-reset { padding: 0; border: 0; background: none; color: #000; font: inherit; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 .cd-foot a { color: #000; text-underline-offset: 3px; }
 @media (max-width: 900px) { .chi-disp-panel { left: 12px; right: 12px; bottom: 12px; width: auto; } }
@@ -387,14 +402,14 @@ html[data-motion="reduced"] *, html[data-motion="reduced"] *::before, html[data-
 .acc-icons { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px; margin: 0; padding: 0; list-style: none; vertical-align: middle; position: relative; z-index: 1; }
 .acc-icons li { position: relative; display: grid; place-items: center; width: 26px; height: 26px; border: 1px solid color-mix(in srgb, currentColor 30%, transparent); color: inherit; }
 .acc-icons li svg { width: 16px; height: 16px; display: block; }
-.acc-icons li::after { content: attr(data-tip); position: absolute; left: 50%; bottom: calc(100% + 6px); z-index: 30; transform: translate(-50%, 3px); padding: 5px 8px; color: #fff; background: #000; font: 400 12px/1.2 var(--sans); letter-spacing: 0; text-transform: none; white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity .12s, transform .12s; }
+.acc-icons li::after { content: attr(data-tip); position: absolute; left: 50%; bottom: calc(100% + 6px); z-index: 30; transform: translate(-50%, 3px); padding: 5px 8px; color: #fff; background: #000; font: 400 var(--fs-2)/1.2 var(--sans); letter-spacing: 0; text-transform: none; white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity .12s, transform .12s; }
 .acc-icons li:hover::after { opacity: 1; transform: translate(-50%, 0); }
 .acc-details { display: grid; gap: 8px; margin: 4px 0 6px; padding: 0; list-style: none; }
-.acc-details li { display: flex; align-items: center; gap: 8px; font-size: 14px; }
+.acc-details li { display: flex; align-items: center; gap: 8px; font-size: var(--fs-3); }
 .acc-details li svg { flex: none; }
 .acc-details li.is-off { color: #6b6b6b; }
 .acc-details li.is-off svg { opacity: .45; }
-.acc-sample { display: block; color: #6b6b6b; font-size: 12px; }
+.acc-sample { display: block; color: #6b6b6b; font-size: var(--fs-2); }
 .acc-icons li.is-match { border: 2px solid currentColor; }
 
 /* No one-word last lines in body text */
@@ -409,12 +424,12 @@ p, li, dd, small { text-wrap: pretty; }
   html body.chi-shell-body { height: auto !important; min-height: 100%; }
   .chi-tabbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 94; display: block; padding-bottom: env(safe-area-inset-bottom); border-top: 1px solid #e5e5e5; background: #fff; }
   .chi-tabbar ul { display: grid; grid-template-columns: repeat(5, 1fr); margin: 0; padding: 0; list-style: none; }
-  .chi-tabbar a { position: relative; display: grid; justify-items: center; align-content: center; gap: 3px; height: 64px; padding: 0 1px; min-width: 0; color: #6b6b6b; font: 500 11px/1.1 var(--sans); text-align: center; text-decoration: none; }
+  .chi-tabbar a { position: relative; display: grid; justify-items: center; align-content: center; gap: 3px; height: 64px; padding: 0 1px; min-width: 0; color: #6b6b6b; font: 500 var(--fs-1)/1.1 var(--sans); text-align: center; text-decoration: none; }
   .chi-tabbar a svg { width: 22px; height: 22px; }
   .chi-tabbar a span:not(.chi-badge) { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .chi-tabbar a[aria-current="page"] { color: #000; }
   .chi-tabbar a[aria-current="page"]::before { content: ""; position: absolute; top: -1px; left: 22%; right: 22%; height: 2px; background: #000; }
-  .chi-tabbar .chi-badge { position: absolute; top: 8px; left: calc(50% + 8px); min-width: 18px; height: 18px; padding: 0 5px; color: #fff; background: #000; font: 600 10px/18px var(--sans); text-align: center; }
+  .chi-tabbar .chi-badge { position: absolute; top: 8px; left: calc(50% + 8px); min-width: 18px; height: 18px; padding: 0 5px; color: #fff; background: #000; font: 600 var(--fs-1)/18px var(--sans); text-align: center; }
   .chi-tabbar a:focus-visible { outline: 2px solid #000; outline-offset: -4px; }
   /* Drawer: no shadow peeking in from the left while it is closed */
   .chi-side { box-shadow: none; visibility: hidden; transition: transform .25s ease, visibility 0s linear .25s; bottom: 0; }
@@ -426,8 +441,8 @@ p, li, dd, small { text-wrap: pretty; }
   .chi-toast { bottom: calc(80px + env(safe-area-inset-bottom)); }
   .chi-disp-panel { bottom: calc(76px + env(safe-area-inset-bottom)); max-height: calc(100vh - 160px); }
   /* Phone type scale: page title 40, detail title 30, section 24 */
-  body.chi-shell-body .detail-hero h1 { font-size: 30px !important; line-height: 1.1 !important; }
-  body.chi-shell-body .t-section, body.chi-shell-body #dc-root h2 { font-size: 24px !important; }
+  body.chi-shell-body .detail-hero h1 { font-size: var(--fs-7) !important; line-height: 1.1 !important; }
+  body.chi-shell-body .t-section, body.chi-shell-body #dc-root h2 { font-size: var(--fs-6) !important; }
   /* No zoom-on-focus on iOS */
   .chi-shell-body input, .chi-shell-body select, .chi-shell-body textarea { font-size: 16px !important; }
 }
