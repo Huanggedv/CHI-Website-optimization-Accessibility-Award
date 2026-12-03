@@ -78,7 +78,7 @@ React, React DOM, TypeScript, Vite, @vitejs/plugin-react. Fonts: Geist, Geist Mo
 
 ## Data and licences
 
-- Code: MIT, see [LICENSE](LICENSE).
+- Code: MIT, see [LICENSE](LICENSE). Third-party material: [NOTICE.md](NOTICE.md).
 - Awards list and Accessibility FAQ are adapted from CHI 2026 material, © ACM CHI 2026, CC BY-NC-SA 4.0.
 - Session photos: Unsplash, under the Unsplash License.
 - All other programme content is fictional sample data made for this prototype.
