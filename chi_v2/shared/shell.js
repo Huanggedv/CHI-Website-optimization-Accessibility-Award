@@ -127,6 +127,11 @@
     function date(s) {
       var m;
       if ((m = s.match(/^(Mon|Tue|Wed|Thu|Fri|Sat|Sun)$/))) return fmt(new Date(2027, 4, 9 + WD[m[1]]), { weekday: 'short' });
+      if ((m = s.match(/^May (\d{1,2})–(\d{1,2})$/))) {
+        var a = new Date(2027, 4, +m[1]), b = new Date(2027, 4, +m[2]);
+        if (/^(ja|ko|zh)/.test(code)) return fmt(a, { month: 'long', day: 'numeric' }) + '–' + fmt(b, { day: 'numeric' });   // 5月10日–14日 (Intl gives 05/10～05/14 here)
+        try { return new Intl.DateTimeFormat(LOC[code] || code, { month: 'long', day: 'numeric' }).formatRange(a, b); } catch (e) { return null; }
+      }
       if ((m = s.match(/^(Mon|Tue|Wed|Thu|Fri|Sat|Sun) (\d{1,2}) May (\d{1,2}:\d\d(?: [AP]M)?(?:–\d{1,2}:\d\d(?: [AP]M)?)?)$/))) { var dd = fmt(new Date(2027, 4, +m[2]), { weekday: 'short', month: 'short', day: 'numeric' }); return dd && dd + ' ' + m[3]; }
       if ((m = s.match(/^(Mon|Tue|Wed|Thu|Fri|Sat|Sun) (\d{1,2}:\d\d(?: [AP]M)?)$/))) { var w = fmt(new Date(2027, 4, 9 + WD[m[1]]), { weekday: 'short' }); return w && w + ' ' + m[2]; }
       if ((m = s.match(/^May (\d{1,2})$/))) return fmt(new Date(2027, 4, +m[1]), { month: 'short', day: 'numeric' });
@@ -157,11 +162,18 @@
       if (m2 && (m2[1] || m2[3])) { var c = tr(m2[2], depth + 1); if (c != null) return (m2[1] || '') + c + (m2[3] || ''); }
       return null;
     }
+    // "1:30 PM" → the reader's own clock style (13:30, 下午1:30, 오후 1:30 …)
+    function localTimes(s) {
+      return s.replace(/\b(\d{1,2}):(\d\d)\s?(AM|PM)\b/g, function (all, h, mn, ap) {
+        var H = (+h % 12) + (ap === 'PM' ? 12 : 0);
+        return fmt(new Date(2027, 4, 10, H, +mn), { hour: 'numeric', minute: '2-digit' }) || all;
+      });
+    }
     function text(en) {   // keeps the original spacing around a phrase
       if (code === 'en' || !DICT) return en;
       var m = en.match(/^(\s*)([\s\S]*?)(\s*)$/); if (!m[2] || !/[A-Za-z]/.test(m[2])) return en;
       var core = m[2].replace(/\s+/g, ' '), t = tr(core, 0);
-      return t == null ? en : m[1] + t + m[3];
+      return localTimes(t == null ? en : m[1] + t + m[3]);
     }
     function skip(el) { return !el || SKIP[el.tagName] || (el.closest && el.closest('[translate="no"], .notranslate, [contenteditable="true"]')); }
     function doText(n) {
