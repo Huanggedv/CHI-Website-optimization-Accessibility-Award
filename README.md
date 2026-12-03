@@ -11,7 +11,7 @@ No sign-in is needed. Open the link, pick a language and go through the short we
 
 | Page | What it does |
 | --- | --- |
-| Welcome | Three-step setup: role, interests, access needs. Everything after it is tailored to these answers. |
+| Welcome | Four-step setup: name and language, role, interests, access needs. Everything after it is tailored to these answers. |
 | Program | Full schedule in two layouts (Day timeline / Classic list), search, filters, session and paper details, add to plan. Includes **Ask CHI**, a site-aware assistant. |
 | Map | Floor plans for every level of the venue, room search, quiet rooms, accessible restrooms, elevators, prayer and lactation rooms, step-free routes and crowding. |
 | People | Speakers and authors, with recommendations matched to your interests. Save people to meet. |
@@ -26,7 +26,7 @@ No sign-in is needed. Open the link, pick a language and go through the short we
 - **16 languages**: English, 简体中文, 繁體中文, Español, Français, Deutsch, 日本語, 한국어, Português, Italiano, Русский, العربية, हिन्दी, Tiếng Việt, Türkçe, Bahasa Indonesia. The whole interface follows the chosen language, including dates and times in local format. Paper titles and names stay in English.
 - **Keyboard and screen reader**: skip link, visible focus, real buttons and links, labelled controls, keyboard-operable menus and dialogs.
 - **Access-aware map**: quiet rooms, accessible restrooms, elevators, step-free routes and crowding, shown with icons and labels rather than colour alone.
-- **Access needs in the welcome flow**: answers shape what the Program, Map and Accessibility pages highlight.
+- **Access needs from the welcome flow**: access icons that concern your needs are filled black on Program, Map, My and Recommended (Recommended shows only those); adding a session that works against your needs shows a one-line heads-up; the Accessibility FAQ opens filtered to your needs; My lists your needs and lengthens travel time between rooms for step-free routes or extra time.
 - **Responsive**: checked from 320 px phones to wide desktop screens; respects `prefers-reduced-motion`.
 - **Calm visual design**: black and white, one small accent colour, a fixed type scale and no decoration that carries meaning on its own.
 

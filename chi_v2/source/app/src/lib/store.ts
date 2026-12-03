@@ -1,5 +1,7 @@
 import { useSyncExternalStore } from 'react'
 import { defaultPlannedSessionIds, defaultSavedContentIds } from '../data/mine'
+import { sessions } from '../data/sessions'
+import { needConflicts } from './access'
 
 /**
  * One localStorage-backed store shared by every page of the site (Program, Map, People, Awards, My).
@@ -59,7 +61,20 @@ export function setInterests(list: string[]) {
 export const normalizeInterest = (value: string) => value.replace(/–/g, '-').trim()
 
 const toggleIn = (list: string[], id: string) => (list.includes(id) ? list.filter((item) => item !== id) : [...list, id])
-export const togglePlan = (id: string) => write(KEYS.plan, toggleIn(getPlan(), id))
+export const togglePlan = (id: string) => {
+  const adding = !getPlan().includes(id)
+  write(KEYS.plan, toggleIn(getPlan(), id))
+  if (adding) warnNeeds(id)
+}
+
+/** Adding a session that works against the visitor's access needs: one short toast naming what. */
+function warnNeeds(id: string) {
+  const session = sessions.find((item) => item.id === id)
+  const shell = (window as unknown as { CHIShell?: { toast: (m: string) => void } }).CHIShell
+  if (!session || !shell) return
+  const conflicts = needConflicts(session)
+  if (conflicts.length) shell.toast(['Heads-up', ...conflicts].join(' · '))
+}
 export const toggleSavedPaper = (id: string) => write(KEYS.papers, toggleIn(getSavedPapers(), id))
 
 export const usePlan = () => useSyncExternalStore(subscribe, getPlan)

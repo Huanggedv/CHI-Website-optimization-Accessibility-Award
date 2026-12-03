@@ -410,7 +410,13 @@ html[data-motion="reduced"] *, html[data-motion="reduced"] *::before, html[data-
 .acc-details li.is-off { color: #6b6b6b; }
 .acc-details li.is-off svg { opacity: .45; }
 .acc-sample { display: block; color: #6b6b6b; font-size: var(--fs-2); }
-.acc-icons li.is-match { border: 2px solid currentColor; }
+/* Icons that concern the visitor's own access needs are filled: black on light, white on photos. */
+.acc-icons li.is-match { color: #fff; background: #000; border-color: #000; }
+.card-cover .acc-icons li.is-match, .next-main .acc-icons li.is-match, .slot-card.has-cover .acc-icons li.is-match { color: #000; background: #fff; border-color: #fff; }
+.acc-details li.is-match { font-weight: 500; }
+.acc-details li.is-match .acc-glyph { display: grid; place-items: center; width: 26px; height: 26px; margin: -4px 0; color: #fff; background: #000; }
+.acc-details li.is-match .acc-glyph svg { width: 16px; height: 16px; }
+.room-notes li.is-match { color: #fff; background: #000; border-color: #000; }
 
 /* No one-word last lines in body text */
 p, li, dd, small { text-wrap: pretty; }

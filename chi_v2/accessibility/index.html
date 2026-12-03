@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <title>Accessibility · CHI 2027</title>
 <link rel="icon" href="../shared/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../shared/site.css?v=mx7agnjn">
+<link rel="stylesheet" href="../shared/site.css?v=mx7wyz5d">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 </head>
 <body data-page="accessibility">
-<script src="../shared/shell.js?v=mx7agnjn"></script>
+<script src="../shared/shell.js?v=mx7wyz5d"></script>
 <template id="dc-template">
 <helmet>
 <style>
@@ -217,6 +217,12 @@ class Component extends DCLogic {
     super(props);
     var need = new URLSearchParams(location.search).get('need'), sel = {};
     if (/^(mob|hear|vis|sens|food|fam|anim|pres|health)$/.test(need || '')) sel[need] = true;
+    else {
+      // No ?need= in the link: start from the access needs chosen at sign-up.
+      var MAP = { stepfree: 'mob', time: 'mob', captions: 'hear', asl: 'hear', sensory: 'sens' }, mine = [];
+      try { mine = (JSON.parse(localStorage.getItem('chi-profile') || 'null') || {}).needs || []; } catch (e) { /* ignore */ }
+      mine.forEach(function (n) { if (MAP[n]) sel[MAP[n]] = true; });
+    }
     this.state = { sel: sel, open: {}, ncol: this.colCount() };
     var self = this;
     window.addEventListener('resize', function () { var n = self.colCount(); if (n !== self.state.ncol) self.setState({ ncol: n }); });
@@ -322,7 +328,7 @@ class Component extends DCLogic {
   }
 }
 </script>
-<script src="../shared/dc-lite.js?v=mx7agnjn"></script>
+<script src="../shared/dc-lite.js?v=mx7wyz5d"></script>
 <script>
 // FAQ cards: closed cards in the same row share one height, so the grid looks even;
 // an opened card grows and only pushes down its own column.

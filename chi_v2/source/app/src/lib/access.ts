@@ -59,6 +59,15 @@ export function getAccessIcons(session: { id: string; room: string }): (AccessIc
   return out.map((i) => ({ ...i, match: needs.includes(NEED_OF[i.key]) }))
 }
 
+/** A matched icon is either something you asked for (captions, ASL) or something you asked to avoid. */
+export const isWanted = (key: string) => key === 'captions' || key === 'asl'
+export const matchNote = (key: string) => (isWanted(key) ? 'You asked for this' : 'You asked to avoid this')
+
+/** Matched warnings for a session — shown once when it is added to the plan. */
+export function needConflicts(session: { id: string; room: string }): string[] {
+  return getAccessIcons(session).filter((i) => i.match && !isWanted(i.key)).map((i) => i.label)
+}
+
 /** How well a session fits the user's needs: + for captions/ASL they asked for, − for rooms that work against them. */
 export function needsFit(session: { id: string; room: string }): number {
   const needs = userNeeds(); if (!needs.length) return 0
@@ -66,7 +75,7 @@ export function needsFit(session: { id: string; room: string }): number {
 }
 
 /** Full text list for the session page. */
-export function getAccessDetails(session: { id: string; room: string }): { key: AccessKey | 'recorded' | 'none'; label: string; off?: boolean }[] {
+export function getAccessDetails(session: { id: string; room: string }): { key: AccessKey | 'recorded' | 'none'; label: string; off?: boolean; match?: boolean }[] {
   const a = accessOf(session.id)
   const rows: { key: AccessKey | 'recorded' | 'none'; label: string; off?: boolean }[] = [
     a.captions ? { key: 'captions', label: 'Live captions on screen' } : { key: 'captions', label: 'No live captions', off: true },
@@ -75,7 +84,8 @@ export function getAccessDetails(session: { id: string; room: string }): { key: 
   ]
   if (a.sensory.includes('loud')) rows.push({ key: 'sensory', label: 'Loud sound during demos' })
   if (a.sensory.includes('flashing')) rows.push({ key: 'flashing', label: 'Flashing lights' })
-  return rows
+  const needs = userNeeds()
+  return rows.map((r) => ({ ...r, match: !r.off && r.key !== 'recorded' && r.key !== 'none' && needs.includes(NEED_OF[r.key as AccessKey]) }))
 }
 
 /** Static pages (Map, My, Awards) get the same icons as HTML via window.CHI.accessIconsHTML. */
@@ -92,11 +102,14 @@ export const ACCESS_ICON_SVG: Record<AccessKey | 'recorded', string> = {
 const svg = (key: AccessKey | 'recorded', size = 16) =>
   `<svg viewBox="0 0 24 24" width="${size}" height="${size}" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${ACCESS_ICON_SVG[key]}</svg>`
 
-export function accessIconsHTML(sessionId: string, room: string): string {
-  const icons = getAccessIcons({ id: sessionId, room })
+/** onlyMatch: show just the icons that concern the visitor's own access needs (Recommendations). */
+export function accessIconsHTML(sessionId: string, room: string, onlyMatch = false): string {
+  const icons = getAccessIcons({ id: sessionId, room }).filter((i) => !onlyMatch || i.match)
   if (!icons.length) return ''
-  return '<ul class="acc-icons" aria-label="Access">' + icons.map((i) =>
-    `<li class="acc-${i.key}${i.match ? ' is-match' : ''}" data-tip="${i.label}"><span class="sr-only">${i.label}</span>${svg(i.key)}</li>`).join('') + '</ul>'
+  return '<ul class="acc-icons" aria-label="Access">' + icons.map((i) => {
+    const tip = i.match ? `${i.label} · ${matchNote(i.key)}` : i.label
+    return `<li class="acc-${i.key}${i.match ? ' is-match' : ''}" data-tip="${tip}"><span class="sr-only">${tip}</span>${svg(i.key)}</li>`
+  }).join('') + '</ul>'
 }
 export const accessIconSVG = svg
 export function accessLabels(sessionId: string, room: string): string[] { return getAccessIcons({ id: sessionId, room }).map((i) => i.label) }

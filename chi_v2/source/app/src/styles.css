@@ -455,6 +455,7 @@ button.saved-link:hover .saved-title { text-decoration: underline; }
 .start-page .next-up .room-notes { animation: rise .9s .2s cubic-bezier(.2,.7,.2,1) both; }
 .start-page .next-up .room-notes li { border-color: rgba(255,255,255,.28); color: var(--cream); }
 .start-page .next-up .room-notes .note-crowded, .start-page .next-up .room-notes .note-loud { color: #cccccc; border-color: rgba(204,204,204,.5); }
+.start-page .next-up .room-notes li.is-match, .start-page .slot-card.has-cover .room-notes li.is-match { color: #000; background: #fff; border-color: #fff; }
 .next-map { display: grid; gap: 12px; justify-items: start; padding: 18px; border: 1px solid rgba(255,255,255,.18); border-radius: 0; color: var(--cream); background: rgba(255,255,255,.05); font: inherit; font-size: var(--fs-2); font-weight: 600; cursor: pointer; backdrop-filter: blur(6px); transition: transform .35s cubic-bezier(.2,.7,.2,1), background .35s ease; }
 .next-map:hover { transform: translateY(-4px) rotate(-1deg); background: rgba(255,255,255,.1); }
 .next-map .room-map { width: clamp(150px, 20vw, 240px); height: auto; }

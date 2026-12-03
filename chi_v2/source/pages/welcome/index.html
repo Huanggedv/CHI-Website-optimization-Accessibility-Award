@@ -142,7 +142,7 @@ input[type=text]:focus, input[type=email]:focus { outline: none; border-color: v
   var NEEDS = [['stepfree', 'Step-free routes', 'Elevators only, no stairs'], ['captions', 'Live captions', 'Sessions with captions first'],
     ['asl', 'Sign language (ASL)', 'Sessions with interpreters first'], ['sensory', 'Low sensory', 'Avoid loud, crowded or flashing rooms'],
     ['time', 'Extra time between rooms', 'Warn me when the next room is far'], ['none', 'None', 'No changes']];
-  var step = 1;
+  var step = EDIT && params.get('step') === 'needs' ? 4 : 1;
 
   var STUDENT = [['undergrad', 'Undergraduate', 'Bachelor’s student'], ['masters', 'Master’s', 'MS, MDes, MA, MPhil'], ['phd', 'PhD', 'Doctoral student or candidate']];
   var OTHER = [['academic', 'Academic', 'Faculty, lecturer, postdoc, researcher'], ['industry', 'Industry', 'Designer, UX researcher, engineer, PM'], ['other', 'Other', 'Journalist, policy, educator, curious']];

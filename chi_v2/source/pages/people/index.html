@@ -251,7 +251,7 @@ body.chi-shell-body #recommendation-catalog-title.page-hero-title {
 .content-recommendation-card.selected { border: 2px solid var(--green); padding: 15px 47px 15px 15px; }
 .select-content { position: absolute; top: 16px; right: 16px; width: 32px; height: 32px; border: 1px solid var(--line); border-radius: 0; background: #fff; cursor: pointer; }
 .content-recommendation-card.selected .select-content { color: #fff; border-color: var(--green); background: var(--green); }
-.content-recommendation-card .content-type-row { padding-right: 42px; }
+.content-recommendation-card .content-type-row { padding-right: 42px; justify-content: flex-start; gap: 8px; }
 .content-type-row { display: flex; justify-content: space-between; gap: 12px; align-items: center; }
 .content-type { width: 72px; box-sizing: border-box; padding: 6px 8px; color: #fff; background: var(--purple); font-size: var(--fs-1); font-weight: 500; letter-spacing: .08em; text-align: center; }
 .content-type.session { background: var(--green); }
@@ -1846,7 +1846,7 @@ function contentRecommendationCard(item) {
   return `
     <article class="content-recommendation-card ${isSelected ? "selected" : ""}" data-recommendation-id="content:${item.id}" data-content-id="${item.id}">
       <button class="select-content" type="button" aria-label="${isSelected ? "Deselect" : "Select"} ${escapeHtml(item.title)}" aria-pressed="${isSelected}" data-tip="${isSelected ? "Deselect" : "Select to add to My Plan"}">${isSelected ? "✓" : "+"}</button>
-      <div class="content-type-row"><span class="content-type ${item.type.toLowerCase()}">${item.type.toUpperCase()}</span></div>
+      <div class="content-type-row"><span class="content-type ${item.type.toLowerCase()}">${item.type.toUpperCase()}</span>${item.sessionId && CHI.accessIconsHTML ? CHI.accessIconsHTML(item.sessionId, item.room, true) : ""}</div>
       <h3><button class="content-title-button" type="button">${escapeHtml(item.title)}</button></h3>
       <p class="content-authors">${escapeHtml(item.authors)}</p>
       <p class="affiliation">${escapeHtml(item.meta.replace(/^[^·]+·\s*/, ""))}</p>
@@ -1864,7 +1864,7 @@ function renderContentDetail(item) {
     const open = state.activeSession === sessionKey;
     const sessionSaved = state.scheduleSaves.has(`session:${sessionKey}`);
     // One flat row: the card opens the session in Program; the room opens the Map.
-    return `<a class="detail-session-card" href="${programHref(session.id)}"><span class="session-day">${escapeHtml(session.time.split(" · ")[0])}</span><span><b>${escapeHtml(session.title)}</b><small>${escapeHtml(session.time)} · <span class="room-link" role="link" tabindex="0" data-href="${mapHref(session.room)}">${escapeHtml(session.location)}</span></small></span></a>`;
+    return `<a class="detail-session-card" href="${programHref(session.id)}"><span class="session-day">${escapeHtml(session.time.split(" · ")[0])}</span><span><b>${escapeHtml(session.title)}</b><small>${escapeHtml(session.time)} · <span class="room-link" role="link" tabindex="0" data-href="${mapHref(session.room)}">${escapeHtml(session.location)}</span></small>${CHI.accessIconsHTML ? CHI.accessIconsHTML(session.id, session.room, true) : ""}</span></a>`;
   }).join("");
   $("#contentDetail").innerHTML = `
     <button id="backToRecommendations" class="detail-back" type="button">← Back to Recommendations</button>
@@ -1875,14 +1875,14 @@ function renderContentDetail(item) {
     <section class="research-materials" aria-labelledby="materials-title"><div class="detail-section-heading"><h2 id="materials-title">Research materials</h2></div><div class="material-row"><button class="material-action primary-button" type="button" ${item.paperAvailable ? "" : "disabled"}>${item.paperAvailable ? "Read Full Paper" : "Paper unavailable"}</button><button class="material-action secondary-button" type="button" ${item.videoAvailable ? "" : "disabled"}>${item.videoAvailable ? `Watch Presentation · ${escapeHtml(item.videoDuration)}` : "Video unavailable"}</button></div></section>`;
   $("#backToRecommendations").addEventListener("click", () => history.state && history.state.recDetail ? history.back() : setView("recommendations"));
   const toggleSave = () => { state.contentSaves.has(item.id) ? state.contentSaves.delete(item.id) : state.contentSaves.add(item.id); persistRecommendationFeedback(); renderRecommendations(); renderContentDetail(item); showToast(state.contentSaves.has(item.id) ? "Paper saved." : "Paper removed."); };
-  const toggleSchedule = () => { state.scheduleSaves.has(item.id) ? state.scheduleSaves.delete(item.id) : state.scheduleSaves.add(item.id); persistRecommendationFeedback(); renderRecommendations(); renderContentDetail(item); showToast(state.scheduleSaves.has(item.id) ? "Added to My plan." : "Removed from My plan."); };
+  const toggleSchedule = () => { state.scheduleSaves.has(item.id) ? state.scheduleSaves.delete(item.id) : state.scheduleSaves.add(item.id); persistRecommendationFeedback(); renderRecommendations(); renderContentDetail(item); showToast(state.scheduleSaves.has(item.id) ? (needsToast([item.id]) || "Added to My plan.") : "Removed from My plan."); };
   $("#detailSave").addEventListener("click", toggleSave); $("#detailSchedule").addEventListener("click", toggleSchedule);
   $$(".detail-session-card .room-link").forEach(link => {
     const go = event => { event.preventDefault(); event.stopPropagation(); location.href = link.dataset.href; };
     link.addEventListener("click", go);
     link.addEventListener("keydown", event => { if (event.key === "Enter") go(event); });
   });
-  $$(".session-specific-schedule").forEach(button => button.addEventListener("click", () => { const key = `session:${button.dataset.sessionKey}`; state.scheduleSaves.has(key) ? state.scheduleSaves.delete(key) : state.scheduleSaves.add(key); persistRecommendationFeedback(); renderContentDetail(item); showToast(state.scheduleSaves.has(key) ? "Session added to My plan." : "Session removed from My plan."); }));
+  $$(".session-specific-schedule").forEach(button => button.addEventListener("click", () => { const key = `session:${button.dataset.sessionKey}`; state.scheduleSaves.has(key) ? state.scheduleSaves.delete(key) : state.scheduleSaves.add(key); persistRecommendationFeedback(); renderContentDetail(item); showToast(state.scheduleSaves.has(key) ? (needsToast([key]) || "Session added to My plan.") : "Session removed from My plan."); }));
   $$(".material-action:not([disabled])").forEach(button => button.addEventListener("click", () => showToast("Not available yet.")));
   $$(".related-person").forEach(button => button.addEventListener("click", () => openDrawer(people.find(person => person.id === button.dataset.personId))));
 }
@@ -2042,6 +2042,13 @@ function setView(view, updateHash = true) {
 }
 
 let toastTimer;
+// Program session ids behind recommendation keys → one "Heads-up · …" toast when they work against the visitor's access needs.
+function needsToast(keys) {
+  if (!CHI.needConflicts) return "";
+  const labels = [...new Set(keys.map(sessionKey).filter(Boolean).flatMap(id => CHI.needConflicts(id)))];
+  return labels.length ? ["Heads-up", ...labels].join(" · ") : "";
+}
+
 function showToast(message) {
   const toast = $("#toast"); toast.textContent = message; toast.classList.add("show");
   clearTimeout(toastTimer); toastTimer = setTimeout(() => toast.classList.remove("show"), 2600);
@@ -2126,7 +2133,7 @@ $("#bulkPlanForm").addEventListener("submit", event => {
   if (state.view === "recommendations-content") renderRecommendationCatalog();
   updateContentPlanBar();
   if (window.CHIShell) window.CHIShell.refreshCount();
-  showToast(`${selected.length} ${selected.length === 1 ? "item" : "items"} added to My Plan.`);
+  showToast(needsToast(selected.map(item => item.id)) || `${selected.length} ${selected.length === 1 ? "item" : "items"} added to My Plan.`);
 });
 $("#bulkSaveForm").addEventListener("submit", event => {
   event.preventDefault();

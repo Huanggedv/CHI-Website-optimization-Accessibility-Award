@@ -1,5 +1,5 @@
 import type { ReactElement } from 'react'
-import { getRoomNotes, type RoomNoteKey } from '../lib/access'
+import { getRoomNotes, matchNote, userNeeds, type RoomNoteKey } from '../lib/access'
 
 export type IconKind = RoomNoteKey | 'planned' | 'conflict' | 'saved'
 
@@ -43,14 +43,20 @@ export function NoteIcon({ kind, size = 16 }: { kind: IconKind; size?: number })
 export function RoomNotes({ room, labeled = false }: { room: string; labeled?: boolean }) {
   const notes = getRoomNotes(room)
   if (notes.length === 0) return null
+  const needs = userNeeds()
+  const NEED: Partial<Record<RoomNoteKey, string>> = { crowded: 'sensory', loud: 'sensory', 'no-step-free': 'stepfree' }
   return (
     <ul className={`room-notes ${labeled ? 'is-labeled' : ''}`}>
-      {notes.map((note) => (
-        <li key={note.key} className={`note-${note.key}`} title={note.label} aria-label={labeled ? undefined : note.label}>
-          <NoteIcon kind={note.key} />
-          {labeled && <span>{note.label}</span>}
-        </li>
-      ))}
+      {notes.map((note) => {
+        const match = !!NEED[note.key] && needs.includes(NEED[note.key] as never)
+        const label = match ? `${note.label} · ${matchNote(note.key)}` : note.label
+        return (
+          <li key={note.key} className={`note-${note.key}${match ? ' is-match' : ''}`} title={label} aria-label={labeled ? undefined : label}>
+            <NoteIcon kind={note.key} />
+            {labeled && <span>{note.label}{match && <span className="sr-only"> · {matchNote(note.key)}</span>}</span>}
+          </li>
+        )
+      })}
     </ul>
   )
 }

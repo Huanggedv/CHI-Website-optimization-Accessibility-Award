@@ -7,7 +7,7 @@ import { rooms } from './data/rooms'
 import { capacity, floors, roomLabel, roomTitle, venueRooms } from './data/venue'
 import { availableInterests } from './data/interests'
 import { defaultPlannedSessionIds, defaultSavedContentIds } from './data/mine'
-import { accessIconsHTML, accessLabels, accessOf, getRoomNotes } from './lib/access'
+import { accessIconsHTML, accessLabels, accessOf, getRoomNotes, needConflicts } from './lib/access'
 import { DEFAULT_INTERESTS, KEYS } from './lib/store'
 import { NOW } from './data/now'
 
@@ -29,6 +29,8 @@ window.CHI = {
   accessOf,
   accessIconsHTML,
   accessLabels,
+  /** Warnings that work against the visitor's access needs, for a Program session id. */
+  needConflicts: (sessionId: string) => { const s = sessions.find((x) => x.id === sessionId); return s ? needConflicts(s) : [] },
   availableInterests,
   defaults: { plan: defaultPlannedSessionIds, papers: defaultSavedContentIds, interests: DEFAULT_INTERESTS },
   keys: KEYS,

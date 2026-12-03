@@ -217,6 +217,12 @@ class Component extends DCLogic {
     super(props);
     var need = new URLSearchParams(location.search).get('need'), sel = {};
     if (/^(mob|hear|vis|sens|food|fam|anim|pres|health)$/.test(need || '')) sel[need] = true;
+    else {
+      // No ?need= in the link: start from the access needs chosen at sign-up.
+      var MAP = { stepfree: 'mob', time: 'mob', captions: 'hear', asl: 'hear', sensory: 'sens' }, mine = [];
+      try { mine = (JSON.parse(localStorage.getItem('chi-profile') || 'null') || {}).needs || []; } catch (e) { /* ignore */ }
+      mine.forEach(function (n) { if (MAP[n]) sel[MAP[n]] = true; });
+    }
     this.state = { sel: sel, open: {}, ncol: this.colCount() };
     var self = this;
     window.addEventListener('resize', function () { var n = self.colCount(); if (n !== self.state.ncol) self.setState({ ncol: n }); });
