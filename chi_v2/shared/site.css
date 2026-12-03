@@ -434,3 +434,18 @@ p, li, dd, small { text-wrap: pretty; }
 
 /* no grey flash when tapping buttons and links on phones */
 button, a, [role="button"], summary, label { -webkit-tap-highlight-color: transparent; }
+
+/* ---- Accent: one small lime green, used only as dots ----
+   Meaning 1: "happening now" (live sessions, today).  Meaning 2: how many things you saved (My badge).
+   Never for text, never for large areas — the site stays black and white. */
+:root { --dot: #D8FE5C; }
+.live-dot, .status-badge.live::before, .badge.now::before, .live::before {
+  content: ""; display: inline-block; width: 6px; height: 6px; margin-right: 6px; border-radius: 50%;
+  background: var(--dot); vertical-align: 1px; flex: none;
+}
+.badge.now::before { box-shadow: 0 0 0 1px #000; }
+.now-clock i, .now-live em i { background: var(--dot) !important; }
+.date-slider .today-dot, .date-slider .date-tab.is-active .today-dot { background: var(--dot) !important; box-shadow: 0 0 0 1px #000; }
+.row.is-live .dot::after { background: var(--dot) !important; }
+.chi-tabbar .chi-badge, .chi-nav .chi-badge, .chi-nav a[aria-current="page"] .chi-badge { color: #000 !important; background: var(--dot) !important; }
+html[data-contrast="high"] .chi-tabbar .chi-badge, html[data-contrast="high"] .chi-nav .chi-badge { color: #fff !important; background: #000 !important; }
