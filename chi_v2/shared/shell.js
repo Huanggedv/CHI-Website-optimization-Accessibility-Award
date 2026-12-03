@@ -173,6 +173,11 @@
       if (code === 'en' || !DICT) return en;
       var m = en.match(/^(\s*)([\s\S]*?)(\s*)$/); if (!m[2] || !/[A-Za-z]/.test(m[2])) return en;
       var core = m[2].replace(/\s+/g, ' '), t = tr(core, 0);
+      if (t == null && /[.?!]\s+[A-Z“"]/.test(core)) {            // a paragraph: translate sentence by sentence (abstracts share their closing sentences)
+        var parts = core.split(/(?<=[.?!])\s+(?=[A-Z“"])/), outp = [];
+        for (var i = 0; i < parts.length; i++) { var p = tr(parts[i], 0); if (p == null) { outp = null; break; } outp.push(p); }
+        if (outp) t = outp.join(/^(ja|zh)/.test(code) ? '' : ' ');
+      }
       return localTimes(t == null ? en : m[1] + t + m[3]);
     }
     function skip(el) { return !el || SKIP[el.tagName] || (el.closest && el.closest('[translate="no"], .notranslate, [contenteditable="true"]')); }
