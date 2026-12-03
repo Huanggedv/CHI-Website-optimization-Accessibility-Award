@@ -61,7 +61,7 @@ export function getAccessIcons(session: { id: string; room: string }): (AccessIc
 
 /** A matched icon is either something you asked for (captions, ASL) or something you asked to avoid. */
 export const isWanted = (key: string) => key === 'captions' || key === 'asl'
-export const matchNote = (key: string) => (isWanted(key) ? 'You asked for this' : 'You asked to avoid this')
+export const matchNote = (key: string, request = false) => (request ? 'Request it in advance' : isWanted(key) ? 'You asked for this' : 'You asked to avoid this')
 
 /** Matched warnings for a session — shown once when it is added to the plan. */
 export function needConflicts(session: { id: string; room: string }): string[] {
@@ -75,11 +75,13 @@ export function needsFit(session: { id: string; room: string }): number {
 }
 
 /** Full text list for the session page. */
-export function getAccessDetails(session: { id: string; room: string }): { key: AccessKey | 'recorded' | 'none'; label: string; off?: boolean; match?: boolean }[] {
+/** Grey (off) = this session does not have it. `request` = available if asked for in advance (black, not grey). */
+type DetailRow = { key: AccessKey | 'recorded' | 'none'; label: string; off?: boolean; request?: boolean; match?: boolean }
+export function getAccessDetails(session: { id: string; room: string }): DetailRow[] {
   const a = accessOf(session.id)
-  const rows: { key: AccessKey | 'recorded' | 'none'; label: string; off?: boolean }[] = [
+  const rows: DetailRow[] = [
     a.captions ? { key: 'captions', label: 'Live captions on screen' } : { key: 'captions', label: 'No live captions', off: true },
-    a.asl ? { key: 'asl', label: 'ASL interpreters booked' } : { key: 'asl', label: 'ASL on request (by March 12)', off: true },
+    a.asl ? { key: 'asl', label: 'ASL interpreters booked' } : { key: 'asl', label: 'ASL on request (by March 12)', request: true },
     a.recorded ? { key: 'recorded', label: 'Recorded, with captions afterwards' } : { key: 'recorded', label: 'Not recorded', off: true },
   ]
   if (a.sensory.includes('loud')) rows.push({ key: 'sensory', label: 'Loud sound during demos' })

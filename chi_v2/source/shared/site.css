@@ -483,4 +483,6 @@ html[data-contrast="high"] .chi-tabbar .chi-badge, html[data-contrast="high"] .c
 .room-notes.is-labeled { display: grid !important; gap: 8px; margin: 10px 0 0 !important; }
 .room-notes.is-labeled li { display: flex !important; align-items: center; gap: 8px !important; padding: 0 !important; border: 0 !important; background: transparent !important; color: #000; font-size: var(--fs-3) !important; }
 .room-notes.is-labeled li > svg { box-sizing: content-box; flex: none; width: 18px; height: 18px; padding: 0 1px; }
-.room-notes.is-labeled .note-warm, .room-notes.is-labeled .note-cool, .room-notes.is-labeled .note-unknown { color: #6b6b6b; }
+/* grey only means "not available": room details we do not have */
+.room-notes.is-labeled .note-unknown { color: #6b6b6b; }
+.room-notes.is-labeled .note-warm, .room-notes.is-labeled .note-cool { color: #000; }
