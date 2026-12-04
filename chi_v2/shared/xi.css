@@ -61,3 +61,12 @@ body[data-page="welcome"] .check input { margin: 0; }
 body[data-page="welcome"] .skip { text-decoration: none; }
 body[data-page="welcome"] .skip:hover, body[data-page="welcome"] .skip:focus-visible,
 body[data-page="welcome"] .xi-back:hover, body[data-page="welcome"] .xi-back:focus-visible { text-decoration: underline; text-underline-offset: 3px; }
+
+/* Welcome header: "Skip for now" lines up with the form's right edge, so Back and
+   Skip frame the same 620px column as the form and the white space on both sides
+   of it is equal. (Same math as the form: 48px side padding, then centred 620px.)
+   inset-inline-end keeps it on the correct side in right-to-left languages. */
+body[data-page="welcome"] .skip { position: absolute; top: 37px; inset-inline-end: calc(48px + max(0px, (100% - 96px - 620px) / 2)); }
+@media (max-width: 900px) {
+  body[data-page="welcome"] .skip { position: static; }
+}
