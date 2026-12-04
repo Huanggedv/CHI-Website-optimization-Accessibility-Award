@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Profile · CHI for All</title>
 <link rel="icon" href="../shared/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../shared/site.css?v=mx9m2ris">
-<script src="../shared/data.js?v=mx9m2ris"></script>
+<link rel="stylesheet" href="../shared/site.css?v=mx9m455l">
+<script src="../shared/data.js?v=mx9m455l"></script>
 <style>
 * { box-sizing: border-box; }
 .pf { width: min(var(--shell), calc(100% - 2 * var(--g))); margin: 0 auto; padding: 44px 0 120px; }
@@ -70,10 +70,10 @@
 }
 </style>
 <!-- Xi's edits, loaded last: see shared/xi.css -->
-<link rel="stylesheet" href="../shared/xi.css?v=mx9m2ris">
+<link rel="stylesheet" href="../shared/xi.css?v=mx9m455l">
 </head>
 <body data-page="my">
-<script src="../shared/shell.js?v=mx9m2ris"></script>
+<script src="../shared/shell.js?v=mx9m455l"></script>
 <main class="pf" id="main" tabindex="-1">
   <h1>Profile</h1>
   <form id="f" novalidate></form>
@@ -109,7 +109,7 @@
         ROLES.map(function (r) { return '<label class="opt"><input type="radio" name="role" value="' + r[0] + '"' + (d.role === r[0] ? ' checked' : '') + '><b>' + esc(r[1]) + '</b></label>'; }).join('') + '</div>' +
         '<div class="checks"><label class="check"><input type="checkbox" id="first"' + (d.firstTime ? ' checked' : '') + '>This is my first CHI</label>' +
         '<label class="check"><input type="checkbox" id="pres"' + (d.presenting ? ' checked' : '') + '>I’m presenting at CHI 2027</label></div></section>' +
-      '<section aria-labelledby="h-int"><h2 id="h-int">Interests</h2><p class="pf-hint">Pick up to 4.</p><div class="chips" role="group" aria-labelledby="h-int">' +
+      '<section id="interests" aria-labelledby="h-int"><h2 id="h-int">Interests</h2><p class="pf-hint">Pick up to 4.</p><div class="chips" role="group" aria-labelledby="h-int">' +
         (window.CHI && CHI.availableInterests || []).map(function (t) { return '<button class="chip" type="button" data-int="' + esc(t) + '">' + esc(t) + '</button>'; }).join('') + '</div></section>' +
       '<section id="needs" aria-labelledby="h-needs"><h2 id="h-needs">Access needs</h2><div class="opts" role="group" aria-labelledby="h-needs">' +
         NEEDS.map(function (n) { return '<label class="opt"><input type="checkbox" name="need" value="' + n[0] + '"' + (d.needs.indexOf(n[0]) >= 0 ? ' checked' : '') + '><b>' + esc(n[1]) + '</b><small>' + esc(n[2]) + '</small></label>'; }).join('') + '</div></section>' +
@@ -157,10 +157,10 @@
     SHELL.toast('Saved');
   });
   render();
-  if (location.hash === '#needs') setTimeout(function () { var n = document.getElementById('needs'); if (n) n.scrollIntoView({ block: 'start' }); }, 60);
+  if (location.hash === '#needs' || location.hash === '#interests') setTimeout(function () { var n = document.getElementById(location.hash.slice(1)); if (n) window.scrollTo({ top: n.getBoundingClientRect().top + window.scrollY - (innerWidth <= 900 ? 78 : 20) }); }, 60);
 })();
 </script>
 <!-- Xi's edits, loaded last: see shared/xi.js -->
-<script src="../shared/xi.js?v=mx9m2ris"></script>
+<script src="../shared/xi.js?v=mx9m455l"></script>
 </body>
 </html>

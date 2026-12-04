@@ -377,6 +377,13 @@ svg.ov{width:100%;height:auto;max-height:100%;display:block}
 .plan .sub{font-size:calc(10px / var(--k, 2.5))!important;font-weight:500!important;letter-spacing:.04em}
 .nextchip,.pill,.lyr,.floorbar button,.facts-key,.seg button{font-size: var(--fs-2)!important}
 .srow .st .acc-icons{display:flex;margin-top:6px}.srow .st .acc-icons li{width:22px;height:22px}.srow .st .acc-icons li svg{width:14px;height:14px}
+
+/* Phones: no big "Map" title (added by shared/xi.js); it stays for screen readers */
+@media (max-width: 900px) {
+  body[data-page="map"] .xi-page-title {
+    position: absolute !important; width: 1px !important; height: 1px !important; margin: -1px !important; padding: 0 !important; overflow: hidden !important; clip: rect(0 0 0 0) !important; white-space: nowrap !important; border: 0 !important;
+  }
+}
 </style>
 <!-- Xi's edits, loaded last: see shared/xi.css -->
 <link rel="stylesheet" href="../shared/xi.css">

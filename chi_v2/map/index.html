@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Map · CHI for All</title>
 <link rel="icon" href="../shared/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../shared/site.css?v=mx9m2ris">
-<script src="../shared/data.js?v=mx9m2ris"></script>
-<script src="../shared/awards-data.js?v=mx9m2ris"></script>
+<link rel="stylesheet" href="../shared/site.css?v=mx9m455l">
+<script src="../shared/data.js?v=mx9m455l"></script>
+<script src="../shared/awards-data.js?v=mx9m455l"></script>
 <style>
 :root{
   --bg:var(--paper); --surface:var(--card); --surface-2:var(--soft); --ink-2:#444444; --line-2:#cccccc;
@@ -377,12 +377,19 @@ svg.ov{width:100%;height:auto;max-height:100%;display:block}
 .plan .sub{font-size:calc(10px / var(--k, 2.5))!important;font-weight:500!important;letter-spacing:.04em}
 .nextchip,.pill,.lyr,.floorbar button,.facts-key,.seg button{font-size: var(--fs-2)!important}
 .srow .st .acc-icons{display:flex;margin-top:6px}.srow .st .acc-icons li{width:22px;height:22px}.srow .st .acc-icons li svg{width:14px;height:14px}
+
+/* Phones: no big "Map" title (added by shared/xi.js); it stays for screen readers */
+@media (max-width: 900px) {
+  body[data-page="map"] .xi-page-title {
+    position: absolute !important; width: 1px !important; height: 1px !important; margin: -1px !important; padding: 0 !important; overflow: hidden !important; clip: rect(0 0 0 0) !important; white-space: nowrap !important; border: 0 !important;
+  }
+}
 </style>
 <!-- Xi's edits, loaded last: see shared/xi.css -->
-<link rel="stylesheet" href="../shared/xi.css?v=mx9m2ris">
+<link rel="stylesheet" href="../shared/xi.css?v=mx9m455l">
 </head>
 <body data-page="map">
-<script src="../shared/shell.js?v=mx9m2ris"></script>
+<script src="../shared/shell.js?v=mx9m455l"></script>
 <div class="app">
   <div class="main">
     <header class="topbar">
@@ -983,6 +990,6 @@ var _fit=fitPlanText; fitPlanText=function(){ _fit(); declutterLabels(); drawRou
 addEventListener('resize', fitPlanText); fitPlanText();
 </script>
 <!-- Xi's edits, loaded last: see shared/xi.js -->
-<script src="../shared/xi.js?v=mx9m2ris"></script>
+<script src="../shared/xi.js?v=mx9m455l"></script>
 </body>
 </html>

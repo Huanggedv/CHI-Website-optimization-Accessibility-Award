@@ -150,7 +150,7 @@ export function StartPage({ interests, selectedDate, onSelectDate, onOpenInteres
       <div className="date-nav-wrap date-row shell">
         <DateNavigation days={conferenceDays} selectedDate={selectedDate} onSelect={onSelectDate} />
         <button type="button" className="interest-button" onClick={onOpenInterests}>
-          <span aria-hidden="true">◎</span> Interests <span className="interest-count">{interests.length}</span>
+          <span aria-hidden="true">◎</span> <span className="interest-label">Interests</span> <span className="interest-count">{interests.length}</span>
         </button>
       </div>
 

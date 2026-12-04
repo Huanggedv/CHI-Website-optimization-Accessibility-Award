@@ -955,7 +955,16 @@ body:has(.detail-hero.has-cover) .layout-switch button.is-active { color: #000; 
 [dir="rtl"] .date-thumb { left: auto; right: 0; transform: translateX(calc(var(--index) * -100%)); }
 [dir="rtl"] .next-my:hover span, [dir="rtl"] .next-map:hover .next-map-arrow { transform: translateX(-3px); }
 
-/* Phones: no Day/Classic switch on Program or on a session page (phones always use Day) */
+/* Phones: Interests is a small grey link at the right (◎ Interests 4), not a full-width box */
 @media (max-width: 900px) {
-  .layout-switch-nav, .layout-switch { display: none !important; }
+  .interest-button, .start-page .interest-button {
+    justify-content: flex-end; align-self: flex-end; width: auto !important; min-height: 36px; margin-left: auto; padding: 0 4px; gap: 6px;
+    border: 0; color: var(--muted); background: transparent; font-weight: 400;
+  }
+  .interest-button .interest-label { text-decoration: underline; text-underline-offset: 3px; }
+  .interest-button .interest-count { width: 22px; height: 22px; border-radius: 0; color: var(--muted); background: #f2f2f2; }
+  .interest-button:hover { color: var(--ink); background: transparent; }
+  .interest-button:hover .interest-count { background: #f2f2f2; }
+  .date-row { row-gap: 4px; }
+  .gallery-heading .experiment-tools { display: flex; justify-content: flex-end; }
 }

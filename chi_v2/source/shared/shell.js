@@ -751,8 +751,9 @@
     return [
       { sel: '.slot-card||.slot-open', title: 'Open a session', body: 'See its papers, then add it to My plan. What’s on now is always at the top.' },
       { sel: '.room-link', title: 'Find the room', body: 'Room names open the Map with that room highlighted.' },
-      { sel: '.chi-side [data-nav="people"]||.chi-menu', title: 'Meet people', body: peopleLine(p.role) + ' Recommendations follow your interests.' + (innerWidth <= 900 ? ' People is in the menu.' : '') },
-      { sel: '.chi-side [data-nav="my"]||.chi-menu', title: 'Everything you save', body: 'Sessions, papers and people you save all land in My.' + (innerWidth <= 900 ? ' Find it in the menu.' : ' The number counts them.') },
+      // Phones: People and My are in the bottom tab bar (the sidebar is closed), so the spotlight goes there.
+      { sel: '.chi-side [data-nav="people"]||.chi-tabbar [data-nav="people"]||.chi-menu', title: 'Meet people', body: peopleLine(p.role) + ' Recommendations follow your interests.' },
+      { sel: '.chi-side [data-nav="my"]||.chi-tabbar [data-nav="my"]||.chi-menu', title: 'Everything you save', body: 'Sessions, papers and people you save all land in My. The number counts them.' },
       { sel: '.chat-launcher', title: 'Ask CHI', body: p.firstTime ? 'First CHI? Ask anything, like “Where do I get my badge?” or “Is there a quiet room?”' : 'Ask about sessions, rooms or access, like “Is there a quiet room?”' }
     ];
   }

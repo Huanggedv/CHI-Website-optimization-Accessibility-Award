@@ -655,6 +655,33 @@ main { padding-bottom: 96px; }
   dialog { z-index: 310; }
   .save-dialog, .bulk-save-dialog { width: calc(100% - 20px) !important; max-height: calc(100dvh - 20px); overflow-y: auto; padding: 20px 16px !important; }
 }
+
+/* Phones: no big People / Recommendations title (still read by screen readers); "Related people" keeps its title */
+@media (max-width: 900px) {
+  body:not(.people-related-view) #page-title, #recommendations-title {
+    position: absolute !important; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+  }
+}
+
+/* Phones: People's Interests button sits at the right end of the People / Affiliations tabs (moved there by script) */
+.directory-tabs-row { display: contents; }
+@media (max-width: 900px) {
+  .directory-tabs-row { display: flex; align-items: center; gap: 12px; margin: 0 0 12px; border-bottom: 1px solid var(--line); }
+  .directory-tabs-row .directory-tabs { flex: 1; min-width: 0; margin: 0 !important; border-bottom: 0; }
+  .directory-tabs-row .interest-bar { flex: none; }
+  body:not(.people-related-view) #peopleView .hero { padding-top: 12px; padding-bottom: 0; }
+  /* Every Interests button: a small grey link at the right (◎ Interests 4), not a box */
+  .recommendation-hero { padding: 12px 0 8px !important; }
+  .recommendation-hero-grid { justify-content: flex-end !important; }
+  .interest-bar, .directory-tabs-row .interest-bar {
+    width: auto !important; min-width: 0; min-height: 36px; padding: 0 4px; gap: 6px;
+    border: 0; color: var(--muted); background: transparent;
+  }
+  .interest-bar > strong { font-weight: 400; text-decoration: underline; text-underline-offset: 3px; }
+  .interest-bar > em { min-width: 22px; height: 22px; color: var(--muted); background: #f2f2f2; font-weight: 400; }
+  .interest-bar:hover { color: var(--ink); border: 0; background: transparent; }
+  #editCatalogInterests { justify-self: end; align-self: end; margin-left: auto; }
+}
 </style>
   <!-- Xi's edits, loaded last: see shared/xi.css -->
 <link rel="stylesheet" href="../shared/xi.css">
@@ -685,9 +712,11 @@ main { padding-bottom: 96px; }
         </section>
 
         <section class="directory" aria-labelledby="directory-title">
+          <div class="directory-tabs-row" id="directoryTabsRow">
           <div class="directory-tabs" role="tablist" aria-label="Directory type">
             <button id="peopleTab" class="directory-tab active" role="tab" aria-selected="true" type="button">People</button>
             <button id="affiliationsTab" class="directory-tab" role="tab" aria-selected="false" type="button">Affiliations</button>
+          </div>
           </div>
 
           <h2 id="directory-title" class="sr-only">People</h2>
@@ -2068,6 +2097,7 @@ function setView(view, updateHash = true) {
   $("#contentDetailView").hidden = true;
   $("#backToDiscoverFromPeople").hidden = view !== "people-related";
   $("#page-title").textContent = view === "people-related" ? "Related people" : "People";
+  document.body.classList.toggle("people-related-view", view === "people-related");
   if (updateHash) history.replaceState(null, "", view === "recommendations-content" ? "#recommendations-content" : (view === "recommendations-people" ? "#recommendations-people" : (view === "people-related" ? "#people-related" : (view === "recommendations" ? "#recommendations" : "#people"))));
   if (peopleVisible) { setTab(state.tab); updateCompareBar(); }
   if (view === "recommendations") { renderRecommendations(); updateContentPlanBar(); }
@@ -2250,6 +2280,13 @@ window.addEventListener("scroll", requestAlphabetUpdate, {passive:true});
 createFilters($("#topicFilters"), topicOptions, "topic");
 createFilters($("#relationFilters"), relationOptions, "relation");
 renderInterestSummary(); updateSavedCounts(); renderSaved(); renderPeople(); renderAffiliations(); renderRecommendations(); updateCompareBar(); setView(state.view, false);
+// Phones: move People's Interests button next to the People / Affiliations tabs; put it back in the header on wider screens.
+(function () {
+  const button = document.getElementById("editInterests"), header = button.parentNode, row = document.getElementById("directoryTabsRow");
+  const phone = window.matchMedia("(max-width: 900px)");
+  const place = () => { if (phone.matches) row.appendChild(button); else header.appendChild(button); };
+  place(); phone.addEventListener("change", place);
+})();
 requestAlphabetUpdate(); window.addEventListener("resize", requestAlphabetUpdate); window.addEventListener("hashchange", () => setTimeout(requestAlphabetUpdate, 50));
 
 // Any author in the Program can be opened here (?person=Name). Curated people open their profile;
