@@ -108,10 +108,12 @@
     bar.parentNode.insertBefore(h, bar);
     head(bar, h);
   }
-  /* Title row: "Map" on the left; on the right the time, a search button and
-     the Map / List switch (moved here from the bar below). The search button
-     turns the bar under the title into one full-width search field; Close or
-     Escape folds it away again and clears the search. */
+  /* Title row: "Map" on the left; on the right Map / List (moved here from the
+     bar below) and a search button at the far right. Pressing search turns
+     that part of the row into the search field (Map / List step aside) and the
+     button becomes Close; Close or Escape clears the search and folds it away. */
+  var ICON_SEARCH = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>';
+  var ICON_CLOSE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>';
   function head(bar, h) {
     var row = document.createElement('div');
     row.className = 'xi-map-head';
@@ -120,45 +122,33 @@
     var tools = document.createElement('div');
     tools.className = 'xi-map-tools';
     row.appendChild(tools);
-    var now = document.getElementById('nowChip'), seg = document.getElementById('viewseg');
+    var seg = document.getElementById('viewseg');
     var input = document.getElementById('q');
     var label = bar.querySelector('label.search');
-    if (now) tools.appendChild(now);
+    if (label) { label.id = 'xi-map-search'; tools.appendChild(label); }
+    if (seg) tools.appendChild(seg);
     var btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'xi-map-searchbtn';
-    btn.setAttribute('aria-label', 'Search');
-    btn.setAttribute('aria-expanded', 'false');
-    btn.setAttribute('aria-controls', 'xi-map-searchbar');
-    btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>';
+    btn.setAttribute('aria-controls', 'xi-map-search');
     tools.appendChild(btn);
-    if (seg) tools.appendChild(seg);
-    bar.id = 'xi-map-searchbar';
-    var close = document.createElement('button');
-    close.type = 'button';
-    close.className = 'xi-map-searchclose';
-    close.setAttribute('aria-label', 'Close');
-    close.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>';
-    if (label) label.insertAdjacentElement('afterend', close); else bar.appendChild(close);
+    function isOpen() { return document.body.classList.contains('xi-map-searching'); }
     function setOpen(open, focus) {
       document.body.classList.toggle('xi-map-searching', open);
       btn.setAttribute('aria-expanded', String(open));
+      btn.setAttribute('aria-label', open ? 'Close' : 'Search');
+      btn.innerHTML = open ? ICON_CLOSE : ICON_SEARCH;
       if (open && focus && input) input.focus();
     }
-    btn.addEventListener('click', function () {
-      var open = !document.body.classList.contains('xi-map-searching');
-      if (!open && input && input.value) { input.value = ''; input.dispatchEvent(new Event('input', { bubbles: true })); }
-      setOpen(open, true);
-      if (!open) btn.focus();
-    });
     function shut() {
       if (input && input.value) { input.value = ''; input.dispatchEvent(new Event('input', { bubbles: true })); }
       setOpen(false); btn.focus();
     }
-    close.addEventListener('click', shut);
-    bar.addEventListener('keydown', function (e) { if (e.key === 'Escape') { e.preventDefault(); shut(); } });
+    btn.addEventListener('click', function () { if (isOpen()) shut(); else setOpen(true, true); });
+    tools.addEventListener('keydown', function (e) { if (e.key === 'Escape' && isOpen()) { e.preventDefault(); shut(); } });
+    setOpen(false);
     /* a search set from the address bar or a link keeps the field open */
-    function sync() { if (input && input.value && !document.body.classList.contains('xi-map-searching')) setOpen(true); }
+    function sync() { if (input && input.value && !isOpen()) setOpen(true); }
     var main = document.getElementById('main');
     if (main) new MutationObserver(sync).observe(main, { childList: true });
     sync();
