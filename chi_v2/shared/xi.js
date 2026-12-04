@@ -79,12 +79,12 @@
   apply();
 })();
 
-/* Awards: the full session title as the tooltip of the card link, since
-   long titles are cut to one line with "…" (shared/xi.css). */
+/* Awards: the full title as the tooltip of the card link, since long titles
+   are cut short with "…" (sessions: one line, papers: three lines; shared/xi.css). */
 (function () {
   if (document.body.getAttribute('data-page') !== 'awards') return;
   function apply() {
-    [].forEach.call(document.querySelectorAll('.aw-session'), function (card) {
+    [].forEach.call(document.querySelectorAll('.aw-session, .aw-card, .aw-row'), function (card) {
       var t = card.querySelector('.aw-title'), go = card.querySelector('.aw-go');
       if (t && go && go.title !== t.textContent) go.title = t.textContent;
     });

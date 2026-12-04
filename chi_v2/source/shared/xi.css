@@ -149,3 +149,9 @@ body[data-page="awards"] .aw-card:not(.aw-session) .aw-meta::after, body[data-pa
 body[data-page="awards"] .aw-card:not(.aw-session):hover .aw-meta::after, body[data-page="awards"] .aw-card:not(.aw-session):focus-within .aw-meta::after,
 body[data-page="awards"] .aw-row:hover .aw-meta::after, body[data-page="awards"] .aw-row:focus-within .aw-meta::after { transform: none; }
 @media (hover: none) { body[data-page="awards"] .aw-card:not(.aw-session) .aw-meta::after, body[data-page="awards"] .aw-row .aw-meta::after { transform: none; } }
+
+/* Awards: paper titles stop at three lines; longer ones end in "…" on the third.
+   The full title is the card's tooltip (shared/xi.js) and stays in the link's
+   screen-reader label ("Read on ACM: …"). */
+body[data-page="awards"] .aw-card:not(.aw-session) .aw-title, body[data-page="awards"] .aw-row .aw-title {
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden; }
