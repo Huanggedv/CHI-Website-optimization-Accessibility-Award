@@ -22,6 +22,7 @@ const programHtml = join(dist, 'program', 'index.html')
 let html = readFileSync(programHtml, 'utf8')
 html = html.replace('</title>', '</title>\n    <link rel="icon" href="../shared/favicon.svg" type="image/svg+xml" />\n    <link rel="stylesheet" href="../shared/site.css" />')
 html = html.replace('</head>', '  <link rel="stylesheet" href="../shared/xi.css" />\n  </head>')   // Xi's edits, loaded last (shared/xi.css)
+html = html.replace('</body>', '  <script src="../shared/xi.js"></script>\n  </body>')   // Xi's edits, loaded last (shared/xi.js)
 html = html.replace('<body data-page="program">', '<body data-page="program">\n    <script src="../shared/shell.js"></script>')
 writeFileSync(programHtml, html)
 

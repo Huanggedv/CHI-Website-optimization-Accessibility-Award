@@ -11,11 +11,15 @@ jobs:
         run: |
           diff chi_v2/source/shared/xi.css chi_v2/shared/xi.css
           diff chi_v2/source/shared/xi.js chi_v2/shared/xi.js
-      - name: Pages still load xi.css (and the welcome page xi.js)
+      - name: Pages still load xi.css and xi.js
         run: |
-          for f in chi_v2/source/pages/welcome/index.html chi_v2/welcome/index.html; do
-            grep -q 'src="../shared/xi.js' "$f" || { echo "$f no longer loads shared/xi.js"; exit 1; }
+          for p in welcome accessibility awards map my people profile; do
+            for f in chi_v2/source/pages/$p/index.html chi_v2/$p/index.html; do
+              grep -q 'src="../shared/xi.js' "$f" || { echo "$f no longer loads shared/xi.js"; exit 1; }
+            done
           done
+          grep -q 'src="../shared/xi.js' chi_v2/program/index.html || { echo "program/index.html no longer loads shared/xi.js"; exit 1; }
+          grep -q 'shared/xi.js' chi_v2/source/scripts/assemble.mjs || { echo "assemble.mjs no longer adds xi.js to Program"; exit 1; }
           for p in welcome accessibility awards map my people profile; do
             for f in chi_v2/source/pages/$p/index.html chi_v2/$p/index.html; do
               grep -q 'href="../shared/xi.css' "$f" || { echo "$f no longer loads shared/xi.css"; exit 1; }
