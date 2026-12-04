@@ -304,3 +304,9 @@ body[data-page="people"] .directory-tabs { margin-top: 0; }
 @media (min-width: 901px) {
   body[data-page="people"] .recommendation-controls { margin-top: -4px; }
 }
+
+/* Accessibility: no deadline panel (12 March is still in "How to request").
+   The title gets the full width; the request process starts 48px under the photo. */
+body[data-page="accessibility"] section[aria-labelledby="access-title"] aside { display: none !important; }
+body[data-page="accessibility"] #access-title { padding-inline-end: 0 !important; }
+body[data-page="accessibility"] #steps-h { margin-top: calc(var(--xi-hero-pb) + 48px - 40px) !important; }
