@@ -668,18 +668,18 @@ main { padding-bottom: 96px; }
 @media (max-width: 900px) {
   .directory-tabs-row { display: flex; align-items: center; gap: 12px; margin: 0 0 12px; border-bottom: 1px solid var(--line); }
   .directory-tabs-row .directory-tabs { flex: 1; min-width: 0; margin: 0 !important; border-bottom: 0; }
-  .directory-tabs-row .interest-bar { flex: none; width: auto !important; min-height: 36px; padding: 0 10px; }
+  .directory-tabs-row .interest-bar { flex: none; }
   body:not(.people-related-view) #peopleView .hero { padding-top: 12px; padding-bottom: 0; }
-  /* Recommended: Interests is a small, quiet control at the right, not a full-width box */
+  /* Every Interests button: a small grey link at the right (◎ Interests 4), not a box */
   .recommendation-hero { padding: 12px 0 8px !important; }
   .recommendation-hero-grid { justify-content: flex-end !important; }
-  #editRecommendationInterests, #editCatalogInterests {
+  .interest-bar, .directory-tabs-row .interest-bar {
     width: auto !important; min-width: 0; min-height: 36px; padding: 0 4px; gap: 6px;
     border: 0; color: var(--muted); background: transparent;
   }
-  #editRecommendationInterests > strong, #editCatalogInterests > strong { font-weight: 400; text-decoration: underline; text-underline-offset: 3px; }
-  #editRecommendationInterests > em, #editCatalogInterests > em { color: var(--muted); background: #f2f2f2; font-weight: 400; }
-  #editRecommendationInterests:hover, #editCatalogInterests:hover { color: var(--ink); background: transparent; }
+  .interest-bar > strong { font-weight: 400; text-decoration: underline; text-underline-offset: 3px; }
+  .interest-bar > em { min-width: 22px; height: 22px; color: var(--muted); background: #f2f2f2; font-weight: 400; }
+  .interest-bar:hover { color: var(--ink); border: 0; background: transparent; }
   #editCatalogInterests { justify-self: end; align-self: end; margin-left: auto; }
 }
 </style>

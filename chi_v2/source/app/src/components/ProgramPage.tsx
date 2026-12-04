@@ -97,7 +97,7 @@ export function ProgramPage(props: Props) {
               <h2>{currentDay.longDate}{isToday && <span className="today-tag">Today</span>}</h2>
               <div className="experiment-tools">
                 <button type="button" className="interest-button" onClick={props.onOpenInterests}>
-                  <span aria-hidden="true">◎</span> Interests <span className="interest-count">{props.interests.length}</span>
+                  <span aria-hidden="true">◎</span> <span className="interest-label">Interests</span> <span className="interest-count">{props.interests.length}</span>
                 </button>
               </div>
             </div>
