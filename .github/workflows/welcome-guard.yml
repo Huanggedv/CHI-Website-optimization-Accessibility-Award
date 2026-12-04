@@ -1,0 +1,19 @@
+name: Welcome page guard
+# Fails if a change undoes the welcome sidebar alignment (Xi),
+# or edits the built page without its source (the next build would wipe that edit).
+on: [push, pull_request]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Built page matches its source
+        run: diff <(sed 's/?v=[a-z0-9]*//g' chi_v2/source/pages/welcome/index.html) <(sed 's/?v=[a-z0-9]*//g' chi_v2/welcome/index.html)
+      - name: Sidebar alignment rules are still there
+        run: |
+          for f in chi_v2/source/pages/welcome/index.html chi_v2/welcome/index.html; do
+            grep -q -- '--wel-head: 112px; --wel-gap:' "$f"
+            grep -q -- '.side h2 { margin: calc(var(--wel-gap) + var(--wel-eyebrow))' "$f"
+            grep -q -- 'padding: var(--wel-gap) 48px 64px' "$f"
+            grep -q -- 'height: var(--wel-head); padding: 0 48px;' "$f"
+          done
