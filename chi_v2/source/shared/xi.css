@@ -141,3 +141,11 @@ body[data-page="awards"] .aw-row .aw-meta::after {
 body[data-page="awards"] .aw-row:hover .aw-meta::after, body[data-page="awards"] .aw-row:focus-within .aw-meta::after { opacity: 1; transform: none; }
 @media (hover: none) { body[data-page="awards"] .aw-row .aw-meta::after { opacity: 1; transform: none; } }
 body[data-page="awards"] .aw-row .aw-add { top: 16px; margin-top: 0; }
+
+/* Awards: every card and row uses the same thin chevron (Xi's choice), so the
+   hover icon looks the same everywhere on the page. */
+body[data-page="awards"] .aw-card:not(.aw-session) .aw-meta::after, body[data-page="awards"] .aw-row .aw-meta::after {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%271.7%27%20stroke-linecap%3D%27square%27%3E%3Cpath%20d%3D%27M9%205l7%207-7%207%27/%3E%3C/svg%3E"); mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%271.7%27%20stroke-linecap%3D%27square%27%3E%3Cpath%20d%3D%27M9%205l7%207-7%207%27/%3E%3C/svg%3E"); transform: translateX(-4px); }
+body[data-page="awards"] .aw-card:not(.aw-session):hover .aw-meta::after, body[data-page="awards"] .aw-card:not(.aw-session):focus-within .aw-meta::after,
+body[data-page="awards"] .aw-row:hover .aw-meta::after, body[data-page="awards"] .aw-row:focus-within .aw-meta::after { transform: none; }
+@media (hover: none) { body[data-page="awards"] .aw-card:not(.aw-session) .aw-meta::after, body[data-page="awards"] .aw-row .aw-meta::after { transform: none; } }
