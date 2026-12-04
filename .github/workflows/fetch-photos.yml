@@ -9,13 +9,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Download Unsplash photos used by the site
+      - name: Download the new cover photos from Unsplash
         run: |
           mkdir -p photos
-          for id in photo-1540575467063-178a50c2df87 photo-1795062705940-051dab1d1ac5 photo-1773828755374-0ee802d9f44b; do
-            curl -fsSL "https://images.unsplash.com/$id?w=2000&q=72&fm=jpg&fit=crop" -o "photos/$id.jpg"
-          done
-          for id in photo-1422246358533-95dcd3d48961 photo-1509062522246-3755977927d7 photo-1522542550221-31fd19575a2d photo-1529229504105-4ea795dcbf59 photo-1682159672286-40790338349b photo-1732194439368-4655fd0ea955 photo-1771707397168-028abef1d651; do
+          for id in photo-1694903110330-cc64b7e1d21d photo-1633098272154-b97f6e147b00 photo-1675101337462-a19b63af8b1b photo-1573497491208-6b1acb260507 photo-1585577517704-f3d6f8023665 photo-1581291518633-83b4ebd1d83e photo-1717538855595-c2025a0755bb photo-1522202176988-66273c2fd55f photo-1517120026326-d87759a7b63b photo-1607273685680-6bd976c5a5ce photo-1461685265823-f8d5d0b08b9b photo-1779673246764-a55712743cb0 photo-1617494532490-297fc0eb515e photo-1611879531844-24b7ddf40b26 photo-1623652554515-91c833e3080e; do
             curl -fsSL "https://images.unsplash.com/$id?w=1400&q=72&fm=jpg&fit=crop" -o "photos/$id.jpg"
           done
           ls -la photos
@@ -23,4 +20,4 @@ jobs:
         run: |
           git config user.name github-actions
           git config user.email github-actions@users.noreply.github.com
-          git add photos && git commit -m "Photos fetched from Unsplash" && git push
+          git add photos && git commit -m "Cover photos fetched from Unsplash" && git push
