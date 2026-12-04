@@ -278,3 +278,15 @@ body[data-page="accessibility"] section[aria-labelledby="access-title"] .glass {
 /* Program hero, nothing in My plan yet: the button is hidden but keeps its row,
    so the title doesn't move (visibility also takes it out of the tab order). */
 body[data-page="program"] .next-up .next-my.xi-hidden { visibility: hidden; }
+
+/* My: "Edit profile" sits top-right like People's Interests button (same
+   outlined 47px button, top on the 36px line, right edge on the content edge).
+   Phones keep it under the title. */
+@media (min-width: 901px) {
+  body[data-page="my"] main.my { position: relative; }
+  body[data-page="my"] main.my .my-lede { position: absolute; top: 36px; right: 0; margin: 0; }
+  body[data-page="my"] main.my .my-lede a { display: inline-flex; align-items: center; height: 47px; box-sizing: border-box; padding: 0 15px; border: 1px solid #000; color: #000; background: transparent; font: 500 var(--fs-3)/1 var(--sans); text-decoration: none; }
+  body[data-page="my"] main.my .my-lede a:hover { background: #f2f2f2; }
+  /* the row it left: keep People's 28px between the title and what follows */
+  body[data-page="my"] main.my > h1 { margin-bottom: 20px !important; }
+}
