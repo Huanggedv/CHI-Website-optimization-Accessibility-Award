@@ -290,3 +290,14 @@ body[data-page="program"] .next-up .next-my.xi-hidden { visibility: hidden; }
   /* the row it left: keep People's 28px between the title and what follows */
   body[data-page="my"] main.my > h1 { margin-bottom: 20px !important; }
 }
+
+/* People + Recommendations: no light box around the directory and the filters,
+   at every width (phones already had none). The content now starts on the
+   title's left edge and ends on the Interests button's right edge. */
+body[data-page="people"] .directory,
+body[data-page="people"] .recommendation-controls { padding: 0 !important; border: 0 !important; background: transparent; }
+body[data-page="people"] .directory-tabs { margin-top: 0; }
+/* the filters start 28px under the title, the same as People's tabs */
+@media (min-width: 901px) {
+  body[data-page="people"] .recommendation-controls { margin-top: -4px; }
+}
