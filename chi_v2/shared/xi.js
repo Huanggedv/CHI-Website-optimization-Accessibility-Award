@@ -55,3 +55,26 @@
     } catch (err) { /* storage blocked: keep the samples */ }
   }, true);
 })();
+
+/* Sidebar (every page): the role under the name uses the short words people
+   picked on the welcome page (Master's, PhD, Undergraduate...), so it fits on
+   one line next to the Aa and EN buttons. These words are already in every
+   language file, so the site's translator still translates them. The full role
+   stays available as a tooltip. Re-applied whenever the sidebar redraws it. */
+(function () {
+  var me = document.getElementById('chiMe');
+  if (!me) return;
+  var SHORT = { undergrad: 'Undergraduate', masters: 'Master’s', phd: 'PhD', academic: 'Academic', industry: 'Industry', other: 'Other' };
+  function apply() {
+    var small = me.querySelector('a small');
+    if (!small) return;
+    var p = null;
+    try { p = JSON.parse(localStorage.getItem('chi-profile')); } catch (e) { /* ignore */ }
+    if (!p || !SHORT[p.role] || small.getAttribute('data-xi-role') === p.role) return;
+    small.setAttribute('data-xi-role', p.role);
+    small.title = small.textContent;
+    small.textContent = SHORT[p.role];
+  }
+  new MutationObserver(apply).observe(me, { childList: true, subtree: true });
+  apply();
+})();

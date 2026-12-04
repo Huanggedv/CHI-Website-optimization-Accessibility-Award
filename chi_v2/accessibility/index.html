@@ -373,5 +373,7 @@ class Component extends DCLogic {
 // #statement (linked from the Display panel) only exists after dc-lite renders, so scroll to it once it does.
 (function () { if (location.hash !== '#statement') return; var n = 0, t = setInterval(function () { var el = document.getElementById('statement'); if (el || ++n > 40) { clearInterval(t); if (el) el.scrollIntoView(); } }, 50); })();
 </script>
+<!-- Xi's edits, loaded last: see shared/xi.js -->
+<script src="../shared/xi.js?v=mx9dsq7h"></script>
 </body>
 </html>

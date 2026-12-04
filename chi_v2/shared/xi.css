@@ -77,10 +77,13 @@ body[data-page="welcome"] .skip { position: absolute; top: 37px; inset-inline-en
    Both divider lines span the full row width (14px to the row's right edge). */
 .chi-side > .chi-brand { margin-left: 12px; margin-right: 12px; }
 .chi-sep { margin-left: 0; margin-right: 0; }
-/* Profile on its own row (name and role each one line), the Display (Aa) and
-   Language (EN) buttons on a second row, sharing the row width equally. */
-.chi-me { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 12px 12px 0; }
-.chi-me > a { grid-column: 1 / -1; margin: 0 -12px; padding: 8px 12px; }
+/* Profile and the Display (Aa) / Language (EN) buttons share one row.
+   The avatar starts on the 26px edge; the buttons end on the same edge as the
+   My count (12px in from the row). The role is shown short (the words people
+   picked on the welcome page, set by shared/xi.js) so it fits on one line. */
+.chi-me { gap: 4px; padding-right: 12px; }
+.chi-me > a { gap: 6px; padding: 8px 4px 8px 12px; }
+.chi-me-initials { width: 28px; height: 28px; }
 .chi-me small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.chi-me .chi-disp, .chi-me .chi-lang { width: auto; height: 36px; }
-.chi-me-signup ~ .chi-disp { grid-column: 1 / -1; }
+.chi-me > a > span:last-child { flex: 1; }
+.chi-me .chi-disp, .chi-me .chi-lang { width: 30px; min-width: 30px; height: 32px; padding: 0; }
