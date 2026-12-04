@@ -36,7 +36,7 @@ interface ApiReply {
 }
 
 const suggestions = [
-  'What is on Monday at 9 AM?',
+  'What is on Monday at 9:00?',
   'Which interests fit elderly care?',
   'Where can I find a quiet, step-free room?',
   'Which papers is Mina Patel on?',

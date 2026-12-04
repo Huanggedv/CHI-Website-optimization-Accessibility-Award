@@ -162,15 +162,15 @@
       if (m2 && (m2[1] || m2[3])) { var c = tr(m2[2], depth + 1); if (c != null) return (m2[1] || '') + c + (m2[3] || ''); }
       return null;
     }
-    // "1:30 PM" → the reader's own clock style (13:30, 下午1:30, 오후 1:30 …)
+    // "1:30 PM" → "13:30" in every language, English included: plain 24-hour numbers, no AM/PM words.
     function localTimes(s) {
       return s.replace(/\b(\d{1,2}):(\d\d)\s?(AM|PM)\b/g, function (all, h, mn, ap) {
-        var H = (+h % 12) + (ap === 'PM' ? 12 : 0);
-        return fmt(new Date(2027, 4, 10, H, +mn), { hour: 'numeric', minute: '2-digit' }) || all;
+        return ((+h % 12) + (ap === 'PM' ? 12 : 0)) + ':' + mn;
       });
     }
     function text(en) {   // keeps the original spacing around a phrase
-      if (code === 'en' || !DICT) return en;
+      if (!DICT) return en;
+      if (code === 'en') return localTimes(en);
       var m = en.match(/^(\s*)([\s\S]*?)(\s*)$/); if (!m[2] || !/[A-Za-z]/.test(m[2])) return en;
       var core = m[2].replace(/\s+/g, ' '), t = tr(core, 0);
       if (t == null && /[.?!]\s+[A-Z“"]/.test(core)) {            // a paragraph: translate sentence by sentence (abstracts share their closing sentences)
@@ -219,7 +219,7 @@
       walk(document.documentElement);
       if (observer) return;
       observer = new MutationObserver(function (list) {
-        if (code === 'en' || !DICT) return;
+        if (!DICT) return;
         for (var i = 0; i < list.length; i++) {
           var r = list[i];
           if (r.type === 'characterData') doText(r.target);
@@ -233,9 +233,9 @@
     function use(next) {
       next = langInfo(next)[0];
       document.documentElement.lang = next;
-      if (code !== 'en') resetAll();
+      resetAll();
       code = next; DICT = null; PATS = [];
-      if (next === 'en') { reveal(); return; }
+      if (next === 'en') { DICT = {}; if (document.body) start(); else document.addEventListener('DOMContentLoaded', start); reveal(); return; }   // English: only the 24-hour clock
       document.documentElement.classList.add('chi-i18n-wait');
       setTimeout(reveal, 1500);
       var load = function () {
