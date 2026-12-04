@@ -2,15 +2,16 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
     <meta
       name="description"
       content="A CHI 2027 people-discovery prototype focused on meaningful conference connections."
     />
     <title>People · CHI for All</title>
     <link rel="icon" href="../shared/favicon.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="../shared/site.css?v=xi428612" />
-    <script src="../shared/data.js?v=xi428612"></script>
+    <link rel="stylesheet" href="../shared/site.css?v=xi428677" />
+    <script src="../shared/data.js?v=xi428677"></script>
     <style>
 :root {
   /* aliases onto the shared site palette (shared/site.css) */
@@ -49,8 +50,8 @@ a { color: inherit; }
 button { color: inherit; }
 :focus-visible { outline: 3px solid rgba(0,0,0, .45); outline-offset: 3px; }
 
-.app-shell { min-height: 100vh; }
-.main-content { min-height: 100vh; }
+.app-shell { min-height: 100vh; min-height: 100dvh; }
+.main-content { min-height: 100vh; min-height: 100dvh; }
 .topbar { display: none; }
 .topbar p { margin: 0; color: var(--muted); font-size: var(--fs-2); }
 .topbar-actions { display: flex; align-items: center; gap: 14px; }
@@ -370,7 +371,7 @@ footer a { color: var(--purple-strong); font-weight: 500; }
 .saved-note { padding: 10px; margin-top: 10px; background: #f5f5f5; color: #454653; font-size: var(--fs-2); line-height: 1.5; }
 .saved-empty { padding: 32px 20px; margin-top: 24px; border: 1px dashed #bdbeca; text-align: center; color: var(--muted); }
 
-.save-dialog { width: min(640px, calc(100% - 28px)); max-height: calc(100vh - 28px); padding: 0; border: 0; color: var(--ink); box-shadow: var(--shadow); }
+.save-dialog { width: min(640px, calc(100% - 28px)); max-height: calc(100vh - 28px); max-height: calc(100dvh - 28px); padding: 0; border: 0; color: var(--ink); box-shadow: var(--shadow); }
 .save-dialog::backdrop { background: rgba(0,0,0,.55); backdrop-filter: blur(3px); }
 .save-dialog form { position: relative; padding: 34px; }
 .save-dialog .close-button { position: absolute; top: 24px; right: 24px; }
@@ -416,7 +417,7 @@ footer a { color: var(--purple-strong); font-weight: 500; }
 #saveDialog form, #saveDialog form * { font-size: var(--fs-3); }
 .dialog-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 24px; }
 
-.interest-dialog { width: min(650px, calc(100% - 28px)); max-height: calc(100vh - 40px); overflow-y: auto; }
+.interest-dialog { width: min(650px, calc(100% - 28px)); max-height: calc(100vh - 40px); max-height: calc(100dvh - 40px); overflow-y: auto; }
 .interest-dialog form { padding: 30px; }
 .interest-dialog h2 { margin: 0 58px 20px 0; font-size: var(--fs-6); line-height: 1.15; letter-spacing: -.04em; }
 .interest-search { position: relative; margin: 0 0 14px; }
@@ -684,10 +685,10 @@ main { padding-bottom: 96px; }
 }
 </style>
   <!-- Xi's edits, loaded last: see shared/xi.css -->
-<link rel="stylesheet" href="../shared/xi.css?v=xi428612">
+<link rel="stylesheet" href="../shared/xi.css?v=xi428677">
 </head>
   <body data-page="people">
-    <script src="../shared/shell.js?v=xi428612"></script>
+    <script src="../shared/shell.js?v=xi428677"></script>
     <div class="app-shell">
 
       <main class="main-content" id="main" tabindex="-1">
@@ -2341,6 +2342,6 @@ window.addEventListener("chi-store", () => {
 
 </script>
   <!-- Xi's edits, loaded last: see shared/xi.js -->
-<script src="../shared/xi.js?v=xi428612"></script>
+<script src="../shared/xi.js?v=xi428677"></script>
 </body>
 </html>
