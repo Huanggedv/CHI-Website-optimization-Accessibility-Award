@@ -1,4 +1,4 @@
-import { useState, type CSSProperties } from 'react'
+import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import type { Interest } from '../data/interests'
 import { conferenceDays, sessions, sessionsByDate } from '../data/sessions'
 import { minutes, needsFit, overlapsPlan } from '../lib/access'
@@ -59,6 +59,23 @@ function SlotCard({ session, variant, onGo }: { session: Session; variant: Varia
 // The day as a timeline: each slot is one decision. Planned sessions anchor it, clashes are flagged,
 // free slots are filled with sessions that have a reason to matter to you.
 export function StartPage({ interests, selectedDate, onSelectDate, onOpenInterests, onGo }: Props) {
+  // Phones: the time column is as wide as the longest time in this language (no wasted gap, no wrapped "AM").
+  const timelineRef = useRef<HTMLOListElement>(null)
+  useEffect(() => {
+    const list = timelineRef.current
+    if (!list) return
+    const fit = () => {
+      if (window.innerWidth > 640) { list.style.removeProperty('--time-w'); return }
+      const widths = [...list.querySelectorAll<HTMLElement>('.timeline-slot .slot-time')].map((el) => el.scrollWidth)
+      if (widths.length) list.style.setProperty('--time-w', `${Math.max(40, ...widths)}px`)
+    }
+    fit()
+    const watch = new MutationObserver(() => requestAnimationFrame(fit))
+    watch.observe(list, { subtree: true, characterData: true, childList: true })
+    window.addEventListener('resize', fit)
+    return () => { watch.disconnect(); window.removeEventListener('resize', fit) }
+  })
+
   const plannedSessionIds = usePlan()
   const savedContentIds = useSavedPapers()
   const day = [...sessionsByDate(selectedDate)].sort((a, b) => minutes(a.startTime) - minutes(b.startTime))
@@ -137,7 +154,7 @@ export function StartPage({ interests, selectedDate, onSelectDate, onOpenInteres
       <div className="start-body shell">
         <h2 className="sr-only">{longDate}</h2>
 
-        <ol className="timeline" key={selectedDate}>
+        <ol className="timeline" key={selectedDate} ref={timelineRef}>
           {pastSlots.length > 0 && (
             <li className="timeline-fold">
               <span className="slot-time" />

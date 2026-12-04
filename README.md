@@ -1,6 +1,6 @@
-# CHI 2027 Attendee App — accessibility first
+# CHI for All — an accessible CHI 2027 attendee app
 
-A conference companion for CHI 2027 (Pittsburgh), built for the CHI 2027 Digital Experience Competition.
+A conference companion for CHI 2027 (Pittsburgh), built by team **Allways** for the CHI 2027 Digital Experience Competition.
 It helps attendees plan their days, find rooms, meet people and read the work, and every page is designed to be usable with different access needs.
 
 **Live site:** https://huanggedv.github.io/CHI-Website-optimization-Accessibility-Award/chi_v2/

@@ -500,8 +500,9 @@ button.saved-link:hover .saved-title { text-decoration: underline; }
 @media (max-width: 820px) {
   .start-page .next-up { grid-template-columns: 1fr; align-items: start; border-radius: 0; }
   .start-page .next-up h1 { max-width: none; }
-  .start-page .timeline { --time-w: 64px; --gap: 14px; --node-w: 18px; }
-  .start-page .slot-time { font-size: var(--fs-3); }
+  .start-page .timeline { --time-w: 64px; --gap: 10px; --node-w: 18px; }
+  .start-page .slot-time { font-size: var(--fs-3); white-space: nowrap; }
+  .start-page .timeline-slot .slot-time { width: max-content; }
 }
 @media (prefers-reduced-motion: reduce) {
   .start-page, .section-page, .detail-page, .start-page *, .start-page *::before, .start-page *::after { animation: none !important; transition: none !important; }
