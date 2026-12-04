@@ -123,6 +123,19 @@ button.title { padding: 0; border: 0; background: none; color: inherit; text-ali
   .row .remove { grid-column: 3; grid-row: 1 / span 2; }
   .avatar { width: 36px; height: 36px; }
 }
+
+/* Phones: with a profile, the big "My" title becomes your avatar, name and details (h1 stays for screen readers) */
+.my-me { display: none; }
+@media (max-width: 900px) {
+  main.my.has-me > h1 { position: absolute !important; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+  main.my.has-me .my-lede { display: none; }
+  main.my.has-me .my-me { display: grid; grid-template-columns: 64px minmax(0, 1fr); column-gap: 14px; align-items: center; margin: 0 0 24px; }
+  .my-me-av { display: grid; place-items: center; width: 64px; height: 64px; overflow: hidden; border-radius: 50%; color: #fff; background: #000; font: 600 var(--fs-5)/1 var(--sans); }
+  .my-me-av svg { display: block; width: 100%; height: 100%; }
+  .my-me-name { margin: 0; overflow-wrap: anywhere; font: 500 var(--fs-6)/1.1 var(--serif); letter-spacing: -.03em; }
+  .my-me-info { margin: 4px 0 0; color: var(--muted); font-size: var(--fs-2); line-height: 1.4; overflow-wrap: anywhere; }
+  .my-me-edit { display: inline-block; margin-top: 6px; color: var(--ink); font-size: var(--fs-2); font-weight: 500; text-decoration: underline; text-underline-offset: 3px; }
+}
 </style>
 <!-- Xi's edits, loaded last: see shared/xi.css -->
 <link rel="stylesheet" href="../shared/xi.css">
@@ -132,6 +145,7 @@ button.title { padding: 0; border: 0; background: none; color: inherit; text-ali
 <main class="my" id="main" tabindex="-1">
   <h1>My</h1>
   <p class="my-lede" id="lede"><a href="../welcome/?next=my%2F">Create your profile</a></p>
+  <section class="my-me" id="myMe" aria-label="Your profile"></section>
   <div id="app"></div>
 </main>
 <script>
@@ -225,6 +239,19 @@ button.title { padding: 0; border: 0; background: none; color: inherit; text-ali
     return i === next ? 'next' : '';
   }
 
+  // Phones: avatar (initials unless one was picked on Profile), name, role and email from the welcome / profile answers.
+  function renderMe(me) {
+    var box = document.getElementById('myMe'), main = document.getElementById('main'), SHELL = window.CHIShell;
+    main.classList.toggle('has-me', !!me);
+    if (!me) { box.innerHTML = ''; return; }
+    var av = me.avatar && SHELL ? SHELL.avatarSVG(me.avatar) : esc(SHELL ? SHELL.initials(me.name) : '');
+    var info = STORE.profileLabel ? STORE.profileLabel(me) : '';
+    box.innerHTML = '<span class="my-me-av" aria-hidden="true">' + av + '</span><div>' +
+      '<p class="my-me-name">' + esc(me.name) + '</p>' +
+      (info ? '<p class="my-me-info">' + esc(info) + '</p>' : '') +
+      (me.email ? '<p class="my-me-info">' + esc(me.email) + '</p>' : '') +
+      '<a class="my-me-edit" href="../profile/">Edit profile</a></div>';
+  }
   function render() {
     var plan = planItems();
     var papers = STORE.read('papers').filter(function (id) { return PAPERS[id]; });
@@ -236,6 +263,7 @@ button.title { padding: 0; border: 0; background: none; color: inherit; text-ali
     lede.innerHTML = me
       ? '<a href="../profile/">Edit profile</a>'
       : '<a href="../welcome/?next=my%2F">Create your profile</a>';
+    renderMe(me);
     var html = '';
 
     if (next) {

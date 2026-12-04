@@ -655,6 +655,13 @@ main { padding-bottom: 96px; }
   dialog { z-index: 310; }
   .save-dialog, .bulk-save-dialog { width: calc(100% - 20px) !important; max-height: calc(100dvh - 20px); overflow-y: auto; padding: 20px 16px !important; }
 }
+
+/* Phones: no big People / Recommendations title (still read by screen readers); "Related people" keeps its title */
+@media (max-width: 900px) {
+  body:not(.people-related-view) #page-title, #recommendations-title {
+    position: absolute !important; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+  }
+}
 </style>
   <!-- Xi's edits, loaded last: see shared/xi.css -->
 <link rel="stylesheet" href="../shared/xi.css">
@@ -2068,6 +2075,7 @@ function setView(view, updateHash = true) {
   $("#contentDetailView").hidden = true;
   $("#backToDiscoverFromPeople").hidden = view !== "people-related";
   $("#page-title").textContent = view === "people-related" ? "Related people" : "People";
+  document.body.classList.toggle("people-related-view", view === "people-related");
   if (updateHash) history.replaceState(null, "", view === "recommendations-content" ? "#recommendations-content" : (view === "recommendations-people" ? "#recommendations-people" : (view === "people-related" ? "#people-related" : (view === "recommendations" ? "#recommendations" : "#people"))));
   if (peopleVisible) { setTab(state.tab); updateCompareBar(); }
   if (view === "recommendations") { renderRecommendations(); updateContentPlanBar(); }
