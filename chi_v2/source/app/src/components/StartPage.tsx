@@ -34,6 +34,7 @@ function SlotCard({ session, variant, onGo }: { session: Session; variant: Varia
   return (
     <article
       className={`slot-card is-${variant} ${image ? 'has-cover' : ''}`}
+      data-vt-session={session.id}
       style={image ? ({ '--cover': `url("${image}")` } as CSSProperties) : undefined}
       // Click anywhere on the card opens the session; its own buttons and links keep their job.
       onClick={(event) => { if (!(event.target as HTMLElement).closest('button, a, input, label')) onGo({ view: 'session', id: session.id }) }}

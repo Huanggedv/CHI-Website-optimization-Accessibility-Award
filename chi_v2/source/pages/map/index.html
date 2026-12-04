@@ -965,7 +965,21 @@ function declutterLabels(){ document.querySelectorAll('svg.plan').forEach(functi
   boxes.sort(function(a,b){ return (b.sel-a.sel) || (a.x1-b.x1); });
   var shown=[]; boxes.forEach(function(b){ var hit=shown.some(function(o){ return b.x1<o.x2 && b.x2>o.x1 && b.y1<o.y2 && b.y2>o.y1; }); if(hit && !b.sel) b.t.style.visibility='hidden'; else shown.push(b); });
 }); }
-var _fit=fitPlanText; fitPlanText=function(){ _fit(); declutterLabels(); planMO.takeRecords(); };
+// A new step-free route draws itself from "you are here" to the room (a mask over the dashed line).
+var drawnRoute='';
+function drawRoute(){
+  var r=document.querySelector('svg.plan .route'); if(!r){ drawnRoute=''; return; }
+  var key=r.getAttribute('points'); if(key===drawnRoute) return; drawnRoute=key;
+  if(!(window.CHIShell && CHIShell.motionOK && CHIShell.motionOK()) || !r.getTotalLength) return;
+  var svg=r.ownerSVGElement, L=r.getTotalLength(), NS='http://www.w3.org/2000/svg';
+  var m=document.createElementNS(NS,'mask'); m.id='routeMask'; m.setAttribute('maskUnits','userSpaceOnUse');
+  var line=document.createElementNS(NS,'polyline'); line.setAttribute('points',key);
+  line.setAttribute('style','fill:none;stroke:#fff;stroke-width:14;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:'+L+';stroke-dashoffset:'+L);
+  m.appendChild(line); svg.appendChild(m); r.setAttribute('mask','url(#routeMask)');
+  var a=line.animate([{strokeDashoffset:L},{strokeDashoffset:0}],{duration:Math.min(1200,400+L*1.5),easing:'cubic-bezier(.4,0,.2,1)',fill:'forwards'});
+  a.onfinish=function(){ r.removeAttribute('mask'); m.remove(); };
+}
+var _fit=fitPlanText; fitPlanText=function(){ _fit(); declutterLabels(); drawRoute(); planMO.takeRecords(); };
 addEventListener('resize', fitPlanText); fitPlanText();
 </script>
 <!-- Xi's edits, loaded last: see shared/xi.js -->

@@ -1,3 +1,4 @@
+import { flushSync } from 'react-dom'
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { conferenceDays, getSessionById } from './data/sessions'
 import { InterestSelector } from './components/InterestSelector'
@@ -62,6 +63,17 @@ function App() {
     if (next.view === 'session') setVisited((list) => (list.includes(next.id) ? list : [...list, next.id]))
     window.history.replaceState({ ...window.history.state, scroll: here.scroll }, '')
     window.history.pushState({ nav: true }, '', routeToSearch(next))
+    // Opening a session: the card's photo grows into the session page (where the browser supports it).
+    const shell = (window as unknown as { CHIShell?: { motionOK?: () => boolean } }).CHIShell
+    const doc = document as Document & { startViewTransition?: (cb: () => void) => { finished: Promise<void> } }
+    if (next.view === 'session' && doc.startViewTransition && shell?.motionOK?.()) {
+      const card = [...document.querySelectorAll<HTMLElement>(`[data-vt-session="${CSS.escape(next.id)}"]`)]
+        .find((el) => { const r = el.getBoundingClientRect(); return r.bottom > 0 && r.top < window.innerHeight })
+      if (card) card.style.viewTransitionName = 'session-cover'
+      doc.startViewTransition(() => { flushSync(() => setRoute(next)); window.scrollTo(0, 0) })
+        .finished.finally(() => { if (card) card.style.viewTransitionName = '' })
+      return
+    }
     setRoute(next)
   }
 
