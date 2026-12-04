@@ -1736,19 +1736,29 @@ function selectedRecommendationContent() {
   return contentRecommendations.filter(item => state.selectedContent.has(item.id));
 }
 
-function updateContentPlanBar() {
-  const count = state.selectedContent.size;
-  $("#selectedContentCount").textContent = count;
-  $("#contentPlanBar").hidden = count === 0;
+// One tap on a card's + adds it to My plan (a paper is also saved); tap ✓ again to take it out. No extra bar or dialog.
+function updateContentPlanBar() { $("#contentPlanBar").hidden = true; }
+
+function contentInPlan(item) {
+  return item.contentId ? state.contentSaves.has(item.id) : state.scheduleSaves.has(item.id);
 }
 
 function toggleContentSelection(id) {
-  state.selected.clear();
-  updateCompareBar();
-  state.selectedContent.has(id) ? state.selectedContent.delete(id) : state.selectedContent.add(id);
+  const item = recById(id); if (!item) return;
+  const added = !contentInPlan(item);
+  if (added) {
+    state.scheduleSaves.add(id);
+    if (item.contentId) state.contentSaves.add(id);
+  } else {
+    if (item.contentId) state.contentSaves.delete(id);
+    // Keep the session in the plan while another saved paper still belongs to it.
+    const s = sessionKey(id), stillUsed = contentRecommendations.some(o => o.id !== id && o.contentId && sessionKey(o.id) === s && state.contentSaves.has(o.id));
+    if (!stillUsed) state.scheduleSaves.delete(id);
+  }
   renderRecommendations();
   if (state.view === "recommendations-content") renderRecommendationCatalog();
-  updateContentPlanBar();
+  if (window.CHIShell) window.CHIShell.refreshCount();
+  showToast(added ? (needsToast([id]) || "Added to My plan.") : "Removed from My plan.");
 }
 
 function openBulkPlanDialog() {
@@ -1901,10 +1911,10 @@ function recommendationPersonCard(person) {
 }
 
 function contentRecommendationCard(item) {
-  const isSelected = state.selectedContent.has(item.id);
+  const isSelected = contentInPlan(item);
   return `
     <article class="content-recommendation-card ${isSelected ? "selected" : ""}" data-recommendation-id="content:${item.id}" data-content-id="${item.id}">
-      <button class="select-content" type="button" aria-label="${isSelected ? "Deselect" : "Select"} ${escapeHtml(item.title)}" aria-pressed="${isSelected}" data-tip="${isSelected ? "Deselect" : "Select to add to My Plan"}">${isSelected ? "✓" : "+"}</button>
+      <button class="select-content" type="button" aria-label="${isSelected ? "Remove from My plan" : "Add to My plan"} · ${escapeHtml(item.title)}" aria-pressed="${isSelected}" data-tip="${isSelected ? "Remove from My plan" : "Add to My plan"}">${isSelected ? "✓" : "+"}</button>
       <div class="content-type-row"><span class="content-type ${item.type.toLowerCase()}">${item.type.toUpperCase()}</span>${item.sessionId && CHI.accessIconsHTML ? CHI.accessIconsHTML(item.sessionId, item.room, true) : ""}</div>
       <h3><button class="content-title-button" type="button">${escapeHtml(item.title)}</button></h3>
       <p class="content-authors">${escapeHtml(item.authors)}</p>
