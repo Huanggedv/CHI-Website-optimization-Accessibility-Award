@@ -34,3 +34,15 @@ body[data-page="welcome"] .eyebrow { line-height: 17px; }
 /* Welcome step 1: hide "Please enter your name." as soon as the name field has text
    (the field is required, so it becomes :valid once it is not empty). */
 body[data-page="welcome"] form:has(#name:valid) #nameErr { display: none; }
+
+/* Welcome: "← Back" sits above "Step 2 of 4" (moved there by shared/xi.js).
+   Its text starts on the content's left edge; the click area is 44px tall.
+   The negative top margin keeps the step title on the same line as step 1. */
+body[data-page="welcome"] .xi-back { display: flex; align-items: center; gap: 6px; min-height: 44px; margin: -60px 0 16px; padding: 0 8px 0 0; color: var(--ink); }
+body[data-page="welcome"] .actions { justify-content: flex-end; }
+@media (max-width: 900px) {
+  body[data-page="welcome"] .xi-back { margin: -12px 0 8px; }
+}
+
+/* Welcome step 2: checkboxes start on the content's left edge (drop the browser's default margin). */
+body[data-page="welcome"] .check input { margin: 0; }
