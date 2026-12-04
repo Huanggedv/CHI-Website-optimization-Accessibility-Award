@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>My · CHI for All</title>
 <link rel="icon" href="../shared/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../shared/site.css?v=mx9lhasl">
-<script src="../shared/data.js?v=mx9lhasl"></script>
-<script src="../shared/awards-data.js?v=mx9lhasl"></script>
+<link rel="stylesheet" href="../shared/site.css?v=mx9lnpcb">
+<script src="../shared/data.js?v=mx9lnpcb"></script>
+<script src="../shared/awards-data.js?v=mx9lnpcb"></script>
 <style>
 * { box-sizing: border-box; }
 .my { width: min(var(--shell), calc(100% - 2 * var(--g))); margin: 0 auto; padding: 44px 0 96px; }
@@ -136,12 +136,21 @@ button.title { padding: 0; border: 0; background: none; color: inherit; text-ali
   .my-me-info { margin: 4px 0 0; color: var(--muted); font-size: var(--fs-2); line-height: 1.4; overflow-wrap: anywhere; }
   .my-me-edit { display: inline-block; margin-top: 6px; color: var(--ink); font-size: var(--fs-2); font-weight: 500; text-decoration: underline; text-underline-offset: 3px; }
 }
+
+/* Interests link on My: ◎ Interests 4, small and grey */
+.my-lede { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 20px; }
+.my-int { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; color: var(--muted) !important; font-size: var(--fs-2); font-weight: 400 !important; text-decoration: none !important; }
+.my-int-label { text-decoration: underline; text-underline-offset: 3px; }
+.my-int-count { display: inline-grid; place-items: center; min-width: 22px; height: 22px; padding: 0 4px; color: var(--muted); background: #f2f2f2; font-size: var(--fs-1); }
+.my-int:hover { color: var(--ink) !important; }
+.my-me-links { display: flex; flex-wrap: wrap; align-items: center; gap: 0 18px; margin-top: 2px; }
+.my-me-links .my-me-edit { margin-top: 0; }
 </style>
 <!-- Xi's edits, loaded last: see shared/xi.css -->
-<link rel="stylesheet" href="../shared/xi.css?v=mx9lhasl">
+<link rel="stylesheet" href="../shared/xi.css?v=mx9lnpcb">
 </head>
 <body data-page="my">
-<script src="../shared/shell.js?v=mx9lhasl"></script>
+<script src="../shared/shell.js?v=mx9lnpcb"></script>
 <main class="my" id="main" tabindex="-1">
   <h1>My</h1>
   <p class="my-lede" id="lede"><a href="../welcome/?next=my%2F">Create your profile</a></p>
@@ -240,6 +249,11 @@ button.title { padding: 0; border: 0; background: none; color: inherit; text-ali
   }
 
   // Phones: avatar (initials unless one was picked on Profile), name, role and email from the welcome / profile answers.
+  // ◎ Interests 4 — opens the Interests section of Profile.
+  function interestsLink() {
+    var n = STORE.interests ? STORE.interests().length : 0;
+    return '<a class="my-int" href="../profile/#interests" aria-label="Edit interests, ' + n + ' selected"><span aria-hidden="true">◎</span><span class="my-int-label">Interests</span><span class="my-int-count" aria-hidden="true">' + n + '</span></a>';
+  }
   function renderMe(me) {
     var box = document.getElementById('myMe'), main = document.getElementById('main'), SHELL = window.CHIShell;
     main.classList.toggle('has-me', !!me);
@@ -250,7 +264,7 @@ button.title { padding: 0; border: 0; background: none; color: inherit; text-ali
       '<p class="my-me-name">' + esc(me.name) + '</p>' +
       (info ? '<p class="my-me-info">' + esc(info) + '</p>' : '') +
       (me.email ? '<p class="my-me-info">' + esc(me.email) + '</p>' : '') +
-      '<a class="my-me-edit" href="../profile/">Edit profile</a></div>';
+      '<div class="my-me-links"><a class="my-me-edit" href="../profile/">Edit profile</a>' + interestsLink() + '</div></div>';
   }
   function render() {
     var plan = planItems();
@@ -260,9 +274,9 @@ button.title { padding: 0; border: 0; background: none; color: inherit; text-ali
     var now = CHI.now.date + CHI.now.time;
     var next = plan.filter(function (i) { return i.date + i.start >= now && i.date !== '9999'; })[0];
     var me = STORE.profile(), lede = document.getElementById('lede');
-    lede.innerHTML = me
+    lede.innerHTML = (me
       ? '<a href="../profile/">Edit profile</a>'
-      : '<a href="../welcome/?next=my%2F">Create your profile</a>';
+      : '<a href="../welcome/?next=my%2F">Create your profile</a>') + interestsLink();
     renderMe(me);
     var html = '';
 
@@ -400,6 +414,6 @@ document.addEventListener('click', function (e) {
 });
 </script>
 <!-- Xi's edits, loaded last: see shared/xi.js -->
-<script src="../shared/xi.js?v=mx9lhasl"></script>
+<script src="../shared/xi.js?v=mx9lnpcb"></script>
 </body>
 </html>
