@@ -34,3 +34,24 @@
   new MutationObserver(sync).observe(view, { childList: true });
   sync();
 })();
+
+/* Welcome: someone who finishes onboarding starts with an empty My (count 0).
+   Until a person saves something, the site shows sample saves (2 sessions and
+   5 papers, DEFAULTS in shell.js) so the demo is never empty. Those samples are
+   not theirs, so when they press "Finish" we store empty lists, but only for
+   lists they have never written; anything they really saved is kept.
+   People who skip onboarding still see the samples. Runs in the capture phase,
+   before the page saves and leaves. */
+(function () {
+  if (document.body.getAttribute('data-page') !== 'welcome') return;
+  var EMPTY = { 'chi-plan': [], 'chi-saved-papers': [], 'chi-award-plan': [] };
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest && e.target.closest('#finish');
+    if (!t) return;
+    try {
+      Object.keys(EMPTY).forEach(function (k) {
+        if (localStorage.getItem(k) === null) localStorage.setItem(k, JSON.stringify(EMPTY[k]));
+      });
+    } catch (err) { /* storage blocked: keep the samples */ }
+  }, true);
+})();
