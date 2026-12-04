@@ -59,14 +59,15 @@ function SlotCard({ session, variant, onGo }: { session: Session; variant: Varia
 // The day as a timeline: each slot is one decision. Planned sessions anchor it, clashes are flagged,
 // free slots are filled with sessions that have a reason to matter to you.
 export function StartPage({ interests, selectedDate, onSelectDate, onOpenInterests, onGo }: Props) {
-  // Phones: the time column is as wide as the longest time in this language (no wasted gap, no wrapped "AM").
+  // Phones: the time column is only as wide as the widest clock time (AM/PM, where used, sits on the next line),
+  // so the line and the cards move left and the cards get the space.
   const timelineRef = useRef<HTMLOListElement>(null)
   useEffect(() => {
     const list = timelineRef.current
     if (!list) return
     const fit = () => {
       if (window.innerWidth > 640) { list.style.removeProperty('--time-w'); return }
-      const widths = [...list.querySelectorAll<HTMLElement>('.timeline-slot .slot-time')].map((el) => el.scrollWidth)
+      const widths = [...list.querySelectorAll<HTMLElement>('.timeline-slot .slot-time')].map((el) => Math.ceil(el.getBoundingClientRect().width))
       if (widths.length) list.style.setProperty('--time-w', `${Math.max(40, ...widths)}px`)
     }
     fit()
