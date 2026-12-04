@@ -181,3 +181,21 @@ body[data-page="my"] main.my { --xi-in: 32px; width: min(var(--shell), calc(100%
   body[data-page="my"] main.my { --xi-in: 16px; padding-top: 20px; }
   body[data-page="map"] .xi-page-title { padding: 20px 16px 8px; }
 }
+
+/* Program hero title: same size as the Awards and Accessibility hero titles
+   (56px on desktop, 40px on phones; same line height and letter spacing). */
+body[data-page="program"] .start-page .next-up h2 { font-size: var(--fs-8); line-height: 1.02; letter-spacing: -0.04em; }
+
+/* One top line at 36px on desktop: the sidebar's CHI logo, the page title's
+   letters (People, Recommendations, Map, My) and the Interests button all start
+   there. Logo was at 22px, title letters at 44px (the 56px type carries space
+   above its capitals, so the title box moves up 8px), Interests already at 36px. */
+@media (min-width: 901px) {
+  .chi-side { padding-top: 36px !important; }
+  body[data-page="map"] .chi-side { padding-top: 34px !important; }
+  body[data-page="people"] .page-hero-title, body[data-page="my"] main.my > h1, body[data-page="map"] .xi-page-title { position: relative; top: -8px; }
+}
+
+/* Awards: no underline on card titles on hover (the grey card and the chevron
+   already show it is clickable). */
+body[data-page="awards"] .aw-session:hover .aw-title, body[data-page="awards"] .aw-card:hover .aw-title, body[data-page="awards"] .aw-row:hover .aw-title { text-decoration: none; }
