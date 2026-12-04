@@ -92,3 +92,26 @@
   new MutationObserver(apply).observe(document.body, { childList: true, subtree: true, characterData: true });
   apply();
 })();
+
+/* Map: a page title like People, Recommendations and My ("Map", same size and
+   place), above the search bar. "All levels" (the floor name) becomes a level-2
+   heading so the page keeps a single main heading. Styles in shared/xi.css. */
+(function () {
+  if (document.body.getAttribute('data-page') !== 'map') return;
+  function add() {
+    var bar = document.querySelector('.main > header.topbar');
+    if (!bar || document.getElementById('xi-map-title')) return;
+    var h = document.createElement('h1');
+    h.id = 'xi-map-title';
+    h.className = 'xi-page-title';
+    h.textContent = 'Map';
+    bar.parentNode.insertBefore(h, bar);
+  }
+  function demote() {
+    [].forEach.call(document.querySelectorAll('#main h1'), function (h) {
+      if (h.getAttribute('role') !== 'heading') { h.setAttribute('role', 'heading'); h.setAttribute('aria-level', '2'); }
+    });
+  }
+  new MutationObserver(function () { add(); demote(); }).observe(document.body, { childList: true, subtree: true });
+  add(); demote();
+})();
