@@ -165,3 +165,19 @@ body[data-page="accessibility"] section[aria-labelledby="access-title"] aside[ar
 body[data-page="accessibility"] section[aria-labelledby="access-title"] .glass {
   background: rgba(0,0,0,.55) !important; border-color: rgba(255,255,255,.18) !important;
   -webkit-backdrop-filter: blur(6px) !important; backdrop-filter: blur(6px) !important; }
+
+/* Page titles: Map gets the same title as People / Recommendations / My
+   (56px Geist, -0.04em, 36px from the top, on the content's left edge).
+   My's title moves up 8px to the same line as the others. */
+body[data-page="map"] .xi-page-title { flex: none; margin: 0; padding: 36px 32px 8px; font: 400 var(--fs-8)/1.02 Geist, system-ui, sans-serif; letter-spacing: -0.04em; color: #000; }
+@media (min-width: 901px) { body[data-page="my"] main.my { padding-top: 36px; } }
+/* My uses the same side insets as People (32px, or 16px up to 760px wide)
+   instead of the site gutter, so its title and content line up with People's
+   at every width. Vertical position: 36px down at every width (88 / 72 on
+   phones and tablets, after the top bar), like People. */
+body[data-page="my"] main.my { --xi-in: 32px; width: min(var(--shell), calc(100% - 2 * var(--xi-in))); }
+@media (min-width: 761px) and (max-width: 900px) { body[data-page="my"] main.my { padding-top: 36px; } }
+@media (max-width: 760px) {
+  body[data-page="my"] main.my { --xi-in: 16px; padding-top: 20px; }
+  body[data-page="map"] .xi-page-title { padding: 20px 16px 8px; }
+}
