@@ -8,8 +8,11 @@
 /* ---------- Welcome: sidebar title lines up with the form title ----------
    Both columns share one vertical grid: the same header height (--wel-head),
    the same gap below it (--wel-gap), plus the height of the "Step 1 of 4"
-   line (--wel-eyebrow) so the two titles start at the same height. */
-body[data-page="welcome"] .shell { --wel-head: 112px; --wel-gap: clamp(32px, 10vh, 120px); --wel-eyebrow: 25px; }
+   line (--wel-eyebrow) so the two titles start at the same height.
+   --wel-gap centres the step 1 form (about 440px tall, --wel-form) in the space
+   under the header. Steps 2-4 keep the same top, so nothing jumps between steps.
+   Never less than 40px (short windows) or more than 280px (very tall windows). */
+body[data-page="welcome"] .shell { --wel-head: 112px; --wel-form: 440px; --wel-gap: clamp(40px, calc((100vh - var(--wel-head) - var(--wel-form)) / 2), 280px); --wel-eyebrow: 25px; }
 body[data-page="welcome"] .side { padding: 0 36px 36px; }
 body[data-page="welcome"] .side > .brand { min-height: var(--wel-head); }
 body[data-page="welcome"] .side h2 { margin: calc(var(--wel-gap) + var(--wel-eyebrow)) 0 24px; }
