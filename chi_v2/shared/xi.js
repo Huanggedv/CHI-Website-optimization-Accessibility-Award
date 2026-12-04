@@ -116,50 +116,23 @@
   add(); demote();
 })();
 
-/* Program hero, nothing in My plan yet: "Open My plan" would open an empty page,
-   so the button becomes "Browse Program →" and scrolls to today's schedule just below
-   (focus moves to the selected day, for keyboard users). Uses a phrase that is
-   already in every language file. Once anything is in the plan (any day), the
-   button is the app's own "Open My plan" again.
-   The app's own button stays; we add a label inside it and take over its click
-   only in the empty state. */
+/* Program hero, nothing in My plan yet: no button ("Open My plan" would open an
+   empty page). The button's row keeps its space (shared/xi.css), so the title
+   stays on the same line as the Awards and Accessibility titles. Once anything
+   is in the plan, on any day, the app's own "Open My plan" shows again. */
 (function () {
   if (document.body.getAttribute('data-page') !== 'program') return;
-  var PHRASE = 'Browse Program →';
   function planIsEmpty() {
     try { return window.CHIStore.read('plan').length === 0; } catch (e) { return false; }
   }
-  function target() {
-    return planIsEmpty() ? document.querySelector('.start-page .next-up.is-empty .next-my') : null;
-  }
   function sync() {
-    var btn = document.querySelector('.start-page .next-up .next-my.xi-browse');
-    if (btn && !planIsEmpty()) { btn.classList.remove('xi-browse'); btn.removeAttribute('aria-label'); var l = btn.querySelector('.xi-label'); if (l) l.remove(); }
-    btn = target();
-    if (!btn) return;
-    var label = btn.querySelector('.xi-label');
-    if (!label) {
-      label = document.createElement('span');
-      label.className = 'xi-label';
-      label.textContent = PHRASE;
-      btn.appendChild(label);
-      btn.classList.add('xi-browse');
-    }
-    var name = label.textContent.replace(/\s*[→↓]\s*$/, '');
-    if (btn.getAttribute('aria-label') !== name) btn.setAttribute('aria-label', name);
+    var empty = planIsEmpty();
+    [].forEach.call(document.querySelectorAll('.start-page .next-up .next-my'), function (btn) {
+      var hide = empty && !!btn.closest('.next-up.is-empty');
+      if (btn.classList.contains('xi-hidden') !== hide) btn.classList.toggle('xi-hidden', hide);
+    });
   }
-  document.addEventListener('click', function (e) {
-    var btn = e.target.closest && e.target.closest('.start-page .next-up.is-empty .next-my');
-    if (!btn || !planIsEmpty()) return;
-    e.preventDefault(); e.stopImmediatePropagation();
-    var target = document.querySelector('.start-page .date-row');
-    if (!target) return;
-    var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-    target.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' });
-    var day = target.querySelector('[aria-selected="true"], [aria-pressed="true"], button');
-    if (day) day.focus({ preventScroll: true });
-  }, true);
-  new MutationObserver(sync).observe(document.body, { childList: true, subtree: true, characterData: true });
+  new MutationObserver(sync).observe(document.body, { childList: true, subtree: true });
   window.addEventListener('chi-store', sync);
   sync();
 })();
