@@ -2,20 +2,35 @@
    Xi's edits: scripts. Styles live in shared/xi.css.
    ============================================================ */
 
-/* Welcome: "← Back" moves from the bottom of the form to the top, above
-   "Step 2 of 4" (GOV.UK back-link pattern). It moves in the page itself,
-   not only on screen, so keyboard and screen-reader order match what you see.
-   The page's own click handler still works: it listens on #view for [data-back]. */
+/* Welcome: "← Back" lives in the header row, before <main> (GOV.UK back-link
+   pattern), across from "Skip for now". Its left edge lines up with the form.
+   The page still renders its own Back button inside the form; we hide that one
+   and show a copy in the header. Clicking the copy clicks the original, so the
+   page's own step logic runs unchanged. */
 (function () {
   if (document.body.getAttribute('data-page') !== 'welcome') return;
   var view = document.getElementById('view');
-  if (!view) return;
-  function moveBack() {
-    var back = view.querySelector('.actions [data-back]');
-    if (!back) return;
-    back.classList.add('xi-back');
-    view.insertBefore(back, view.firstChild);
+  var skip = document.getElementById('skip');
+  if (!view || !skip) return;
+  var bar = document.createElement('div');
+  bar.className = 'xi-backbar';
+  var slot = document.createElement('div');
+  slot.className = 'xi-backslot';
+  bar.appendChild(slot);
+  skip.parentNode.insertBefore(bar, skip);   // header order: logo, Back, Skip
+
+  function sync() {
+    slot.textContent = '';
+    var original = view.querySelector('.actions [data-back]');
+    if (!original) return;                   // step 1 has no Back
+    original.hidden = true;
+    var copy = document.createElement('button');
+    copy.type = 'button';
+    copy.className = 'ghost xi-back';
+    copy.textContent = original.textContent;
+    copy.addEventListener('click', function () { original.click(); });
+    slot.appendChild(copy);
   }
-  new MutationObserver(moveBack).observe(view, { childList: true });
-  moveBack();
+  new MutationObserver(sync).observe(view, { childList: true });
+  sync();
 })();
