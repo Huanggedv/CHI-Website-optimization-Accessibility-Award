@@ -115,3 +115,29 @@ body[data-page="awards"] .aw-session:hover .aw-title, body[data-page="awards"] .
    The full title is the card's tooltip (shared/xi.js) and is read out by
    screen readers through the card link's label. */
 body[data-page="awards"] .aw-session .aw-title { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* Awards cards: the hover icon sits on the card's last info line (date / room),
+   in the same right-hand column as the + button, so it never needs a row of its
+   own. Same position on session cards (chevron) and paper cards (up-right arrow).
+   Paper cards also drop the 200px minimum height. List view rows do
+   the same, and their + button moves to the top-right corner like the cards. */
+body[data-page="awards"] .aw-session .aw-go::before, body[data-page="awards"] .aw-card:not(.aw-session) .aw-go::before { content: none; }
+body[data-page="awards"] .aw-card:not(.aw-session) { min-height: 0 !important; }
+body[data-page="awards"] .aw-session .aw-meta, body[data-page="awards"] .aw-card:not(.aw-session) .aw-meta { position: relative; }
+body[data-page="awards"] .aw-session .aw-meta::after, body[data-page="awards"] .aw-card:not(.aw-session) .aw-meta::after {
+  content: ""; position: absolute; right: -34px; bottom: calc((1.45em - 20px) / 2); width: 20px; height: 20px; background: #000; pointer-events: none;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%271.7%27%20stroke-linecap%3D%27square%27%3E%3Cpath%20d%3D%27M9%205l7%207-7%207%27/%3E%3C/svg%3E") center/contain no-repeat; mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%271.7%27%20stroke-linecap%3D%27square%27%3E%3Cpath%20d%3D%27M9%205l7%207-7%207%27/%3E%3C/svg%3E") center/contain no-repeat;
+  opacity: 0; transform: translateX(-4px); transition: opacity .15s, transform .15s; }
+body[data-page="awards"] .aw-card:not(.aw-session) .aw-meta::after { -webkit-mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%271.7%27%20stroke-linecap%3D%27square%27%3E%3Cpath%20d%3D%27M7%2017L17%207M9%207h8v8%27/%3E%3C/svg%3E"); mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%271.7%27%20stroke-linecap%3D%27square%27%3E%3Cpath%20d%3D%27M7%2017L17%207M9%207h8v8%27/%3E%3C/svg%3E"); transform: translate(-3px, 3px); }
+body[data-page="awards"] .aw-session:hover .aw-meta::after, body[data-page="awards"] .aw-session:focus-within .aw-meta::after, body[data-page="awards"] .aw-card:not(.aw-session):hover .aw-meta::after, body[data-page="awards"] .aw-card:not(.aw-session):focus-within .aw-meta::after { opacity: 1; transform: none; }
+@media (hover: none) { body[data-page="awards"] .aw-session .aw-meta::after, body[data-page="awards"] .aw-card:not(.aw-session) .aw-meta::after { opacity: 1; transform: none; } }
+body[data-page="awards"] .aw-row .aw-go::before { content: none; }
+body[data-page="awards"] .aw-row .aw-body { flex: 1; min-width: 0; }
+body[data-page="awards"] .aw-row .aw-meta { position: relative; }
+body[data-page="awards"] .aw-row .aw-meta::after {
+  content: ""; position: absolute; right: -42px; bottom: calc((1.45em - 20px) / 2); width: 20px; height: 20px; background: #000; pointer-events: none;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%271.7%27%20stroke-linecap%3D%27square%27%3E%3Cpath%20d%3D%27M7%2017L17%207M9%207h8v8%27/%3E%3C/svg%3E") center/contain no-repeat; mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%271.7%27%20stroke-linecap%3D%27square%27%3E%3Cpath%20d%3D%27M7%2017L17%207M9%207h8v8%27/%3E%3C/svg%3E") center/contain no-repeat;
+  opacity: 0; transform: translate(-3px, 3px); transition: opacity .15s, transform .15s; }
+body[data-page="awards"] .aw-row:hover .aw-meta::after, body[data-page="awards"] .aw-row:focus-within .aw-meta::after { opacity: 1; transform: none; }
+@media (hover: none) { body[data-page="awards"] .aw-row .aw-meta::after { opacity: 1; transform: none; } }
+body[data-page="awards"] .aw-row .aw-add { top: 16px; margin-top: 0; }
