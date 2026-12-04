@@ -9,8 +9,6 @@ const KEY = 'chi-layout'
 
 export function loadLayout(): Layout {
   try {
-    // Phones have no Day/Classic switch, so they always get Day.
-    if (window.matchMedia('(max-width: 900px)').matches) return 'day'
     // Day is the default; Classic only when the visitor picked it.
     return window.localStorage.getItem(KEY) === 'classic' ? 'classic' : 'day'
   } catch {
