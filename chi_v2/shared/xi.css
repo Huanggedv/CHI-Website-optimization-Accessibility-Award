@@ -310,3 +310,13 @@ body[data-page="people"] .directory-tabs { margin-top: 0; }
 body[data-page="accessibility"] section[aria-labelledby="access-title"] aside { display: none !important; }
 body[data-page="accessibility"] #access-title { padding-inline-end: 0 !important; }
 body[data-page="accessibility"] #steps-h { margin-top: calc(var(--xi-hero-pb) + 48px - 40px) !important; }
+
+/* Recommendations: no "Papers, talks & sessions" heading row (and its More
+   button). The heading stays for screen readers so the section keeps its name;
+   the first topic label starts 40px under the filters. */
+body[data-page="people"] .recommendation-content-section .recommendation-section-head > div {
+  position: absolute !important; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+body[data-page="people"] .recommendation-content-section .recommendation-section-head > #moreRecommendationContent { display: none !important; }
+body[data-page="people"] .recommendation-content-section .recommendation-section-head { margin: 0 !important; padding: 0 !important; min-height: 0 !important; border: 0 !important; }
+body[data-page="people"] .recommendation-section.recommendation-content-section { padding-top: 40px !important; }
+body[data-page="people"] .recommendation-content-section .interest-rows { margin-top: 0 !important; }
