@@ -70,3 +70,17 @@ body[data-page="welcome"] .skip { position: absolute; top: 37px; inset-inline-en
 @media (max-width: 900px) {
   body[data-page="welcome"] .skip { position: static; }
 }
+
+/* ---------- Sidebar (every page): one left edge, one block for "me" ----------
+   Rows in the sidebar are 14px from its edge with 12px inner padding, so their
+   content starts at 26px. The logo, nav icons and the avatar all start there.
+   Both divider lines span the full row width (14px to the row's right edge). */
+.chi-side > .chi-brand { margin-left: 12px; margin-right: 12px; }
+.chi-sep { margin-left: 0; margin-right: 0; }
+/* Profile on its own row (name and role each one line), the Display (Aa) and
+   Language (EN) buttons on a second row, sharing the row width equally. */
+.chi-me { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 12px 12px 0; }
+.chi-me > a { grid-column: 1 / -1; margin: 0 -12px; padding: 8px 12px; }
+.chi-me small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.chi-me .chi-disp, .chi-me .chi-lang { width: auto; height: 36px; }
+.chi-me-signup ~ .chi-disp { grid-column: 1 / -1; }
