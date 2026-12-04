@@ -1989,7 +1989,12 @@ function bindContentCardEvents(root) {
     const item = contentRecommendations.find(content => content.id === card.dataset.contentId);
     $(".select-content", card).addEventListener("click", () => toggleContentSelection(item.id));
     // The whole card opens the detail; the title button is the keyboard / screen-reader target.
-    card.addEventListener("click", event => { if (event.target.closest(".select-content, a")) return; openContentDetail(item); });
+    card.addEventListener("click", event => {
+      if (event.target.closest(".select-content, a")) return;
+      // Phones: a session or talk opens the same session page as Program, not the paper-style detail.
+      if (!item.contentId && window.matchMedia("(max-width: 900px)").matches) { location.href = `${programHref(item.sessionId)}&from=recommendations`; return; }
+      openContentDetail(item);
+    });
   });
 }
 

@@ -954,3 +954,8 @@ body:has(.detail-hero.has-cover) .layout-switch button.is-active { color: #000; 
 [dir="rtl"] .start-page .timeline::before { left: auto; right: calc(var(--time-w) + var(--gap) + var(--node-w) / 2 - 1px); }
 [dir="rtl"] .date-thumb { left: auto; right: 0; transform: translateX(calc(var(--index) * -100%)); }
 [dir="rtl"] .next-my:hover span, [dir="rtl"] .next-map:hover .next-map-arrow { transform: translateX(-3px); }
+
+/* Phones: no Day/Classic switch on Program or on a session page (phones always use Day) */
+@media (max-width: 900px) {
+  .layout-switch-nav, .layout-switch { display: none !important; }
+}

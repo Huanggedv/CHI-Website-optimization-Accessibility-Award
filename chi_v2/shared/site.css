@@ -258,6 +258,8 @@ body.chi-shell-body .std-hero-card a:hover { text-decoration: underline; text-un
 @media (max-width: 900px) {
   .chi-topbar { color: #000; background: #fff; border-bottom: 1px solid #e5e5e5; }
   .chi-menu { color: #000; border-color: #000; border-radius: 0; font-family: var(--mono); font-weight: 400; }
+  .chi-menu { justify-content: center; width: 44px; min-height: 44px; padding: 0; border: 0; }
+  .chi-menu svg { width: 26px; height: 26px; }
   .chi-scrim { background: rgba(0,0,0,.35); }
 }
 body.chi-shell-body h1, body.chi-shell-body h2 { font-weight: 400 !important; }
