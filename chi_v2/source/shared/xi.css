@@ -9,10 +9,12 @@
    Both columns share one vertical grid: the same header height (--wel-head),
    the same gap below it (--wel-gap), plus the height of the "Step 1 of 4"
    line (--wel-eyebrow) so the two titles start at the same height.
-   --wel-gap centres the step 1 form (about 440px tall, --wel-form) in the space
-   under the header. Steps 2-4 keep the same top, so nothing jumps between steps.
-   Never less than 40px (short windows) or more than 280px (very tall windows). */
-body[data-page="welcome"] .shell { --wel-head: 112px; --wel-form: 440px; --wel-gap: clamp(40px, calc((100vh - var(--wel-head) - var(--wel-form)) / 2), 280px); --wel-eyebrow: 25px; }
+   Every step starts on one fixed line (--wel-top, measured from the top of the
+   window), so the title never moves between steps or when an error appears.
+   The line sits in the upper part of the window: 22% of its height, never
+   higher than 144px or lower than 224px. Step 1 then sits a little above the
+   window's centre (the optical centre), and longer steps still fit below it. */
+body[data-page="welcome"] .shell { --wel-head: 112px; --wel-top: clamp(144px, 22vh, 224px); --wel-gap: calc(var(--wel-top) - var(--wel-head)); --wel-eyebrow: 25px; }
 body[data-page="welcome"] .side { padding: 0 36px 36px; }
 body[data-page="welcome"] .side > .brand { min-height: var(--wel-head); }
 body[data-page="welcome"] .side h2 { margin: calc(var(--wel-gap) + var(--wel-eyebrow)) 0 24px; }
@@ -28,3 +30,7 @@ body[data-page="welcome"] .eyebrow { line-height: 17px; }
   body[data-page="welcome"] .top { align-items: center; height: auto; padding: 24px var(--g) 0; }
   body[data-page="welcome"] main { padding: 32px var(--g) 64px; }
 }
+
+/* Welcome step 1: hide "Please enter your name." as soon as the name field has text
+   (the field is required, so it becomes :valid once it is not empty). */
+body[data-page="welcome"] form:has(#name:valid) #nameErr { display: none; }
