@@ -24,7 +24,7 @@ No sign-in is needed. Open the link, pick a language and go through the short we
 ## Accessibility features
 
 - **Display panel on every page**: text size (100–150%), font (Standard, Atkinson Hyperlegible, Lexend, OpenDyslexic), high contrast, wide text spacing, reduced motion and greyscale photos. Five one-tap presets: Default, Larger text, High contrast, Easy reading, Calm.
-- **16 languages**: English, 简体中文, 繁體中文, Español, Français, Deutsch, 日本語, 한국어, Português, Italiano, Русский, العربية, हिन्दी, Tiếng Việt, Türkçe, Bahasa Indonesia. The whole interface follows the chosen language, including dates and times in local format. Paper titles and names stay in English.
+- **16 languages**: English, 简体中文, 繁體中文, Español, Français, Deutsch, 日本語, 한국어, Português, Italiano, Русский, العربية, हिन्दी, Tiếng Việt, Türkçe, Bahasa Indonesia. The whole interface follows the chosen language, with local dates and 24-hour times. Arabic switches the whole layout to right-to-left. Paper titles and names stay in English.
 - **Keyboard and screen reader**: skip link, visible focus, real buttons and links, labelled controls, keyboard-operable menus and dialogs.
 - **Access-aware map**: quiet rooms, accessible restrooms, elevators, step-free routes and crowding, shown with icons and labels rather than colour alone.
 - **Access needs from the welcome flow**: access icons that concern your needs are filled black on Program, Map, My and Recommended (Recommended shows only those); on a session page they get a small mark after the words, a lime tick for what you asked for and a black ! for what you asked to avoid; adding a session that works against your needs shows a one-line heads-up; the Accessibility FAQ opens filtered to your needs; My lengthens travel time between rooms for step-free routes or extra time; change them any time on Profile.
@@ -46,7 +46,7 @@ Mocked: the CHI 2027 programme, papers, people and comments are fictional sample
 
 ## Privacy
 
-There is no account and no server. Profile answers, language, display settings, plan and saved items stay in your browser's `localStorage` and can be cleared at any time.
+There is no account and no server. Profile answers, language, display settings, plan and saved items stay in your browser's `localStorage` and can be cleared at any time. Fonts and photos are served from this repository, so the site sends no request to any third party.
 
 ## Repository layout
 
@@ -81,5 +81,5 @@ React, React DOM, TypeScript, Vite, @vitejs/plugin-react. Fonts: Geist, Geist Mo
 
 - Code: MIT, see [LICENSE](LICENSE). Third-party material: [NOTICE.md](NOTICE.md).
 - Awards list and Accessibility FAQ are adapted from CHI 2026 material, © ACM CHI 2026, CC BY-NC-SA 4.0.
-- Session photos: Unsplash, under the Unsplash License.
+- Photos: Unsplash, under the Unsplash License, saved in `chi_v2/shared/photos`.
 - All other programme content is fictional sample data made for this prototype.

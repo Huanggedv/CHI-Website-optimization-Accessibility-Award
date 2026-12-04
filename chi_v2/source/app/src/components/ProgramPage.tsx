@@ -1,3 +1,4 @@
+import { photoUrl } from '../data/images'
 import { useEffect, useMemo, useState, type CSSProperties } from 'react'
 import type { Interest } from '../data/interests'
 import { conferenceDays, sessions, sessionsByDate } from '../data/sessions'
@@ -10,7 +11,7 @@ import { DateNavigation } from './DateNavigation'
 import { SessionGallery } from './SessionGallery'
 
 // Photo behind the Classic header (free Unsplash licence), same as the Day banner's default.
-const PROGRAM_HERO = 'https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=2000&q=70&auto=format&fit=crop'
+const PROGRAM_HERO = photoUrl('photo-1540575467063-178a50c2df87')
 
 interface Props {
   selectedDate: string

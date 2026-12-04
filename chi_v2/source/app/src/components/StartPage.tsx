@@ -9,7 +9,7 @@ import { DateNavigation } from './DateNavigation'
 import { NoteIcon } from './RoomNotes'
 import { AccessIcons } from './AccessIcons'
 import { usePlan, useSavedPapers } from '../lib/store'
-import { sessionImage } from '../data/images'
+import { photoUrl, sessionImage } from '../data/images'
 import { roomLabel } from '../data/venue'
 import { NOW, sessionStatus, statusLabel } from '../data/now'
 
@@ -24,7 +24,7 @@ interface Props {
 type Variant = 'planned' | 'conflict' | 'suggest'
 
 // Photo behind the plan banner on a day with nothing planned (free Unsplash licence).
-const HERO_FALLBACK = 'https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=2000&q=70&auto=format&fit=crop'
+const HERO_FALLBACK = photoUrl('photo-1540575467063-178a50c2df87')
 
 const isReason = (entry: ForYouEntry) => entry.key.startsWith('saved') || entry.key.startsWith('match')
 
@@ -59,8 +59,8 @@ function SlotCard({ session, variant, onGo }: { session: Session; variant: Varia
 // The day as a timeline: each slot is one decision. Planned sessions anchor it, clashes are flagged,
 // free slots are filled with sessions that have a reason to matter to you.
 export function StartPage({ interests, selectedDate, onSelectDate, onOpenInterests, onGo }: Props) {
-  // Phones: the time column is only as wide as the widest clock time (AM/PM, where used, sits on the next line),
-  // so the line and the cards move left and the cards get the space.
+  // Phones: the time column is only as wide as the widest clock time, so the line and the cards move left
+  // and the cards get the space.
   const timelineRef = useRef<HTMLOListElement>(null)
   useEffect(() => {
     const list = timelineRef.current
@@ -97,7 +97,8 @@ export function StartPage({ interests, selectedDate, onSelectDate, onOpenInteres
   const pastSlots = slots.filter((slot) => isPast(slot.start))
   const [showPast, setShowPast] = useState(false)
 
-  const [clock, meridiem] = next ? next.startTime.split(' ') : ['', '']
+  // 24-hour clock everywhere ("13:30"), so the big hero time has no AM/PM either.
+  const clock = next ? (() => { const [hm, ap] = next.startTime.split(' '); const [h, m] = hm.split(':').map(Number); return `${(h % 12) + (ap === 'PM' ? 12 : 0)}:${String(m).padStart(2, '0')}` })() : ''
   // The rest of today's plan after the hero session: time + title only, at most three.
   const following = next ? slots.filter((slot) => slot.planned && minutes(slot.start) > minutes(next.startTime)).map((slot) => slot.planned!) : []
 
@@ -110,7 +111,7 @@ export function StartPage({ interests, selectedDate, onSelectDate, onOpenInteres
           <section className="next-up has-cover" key={`${selectedDate}-${next.id}`} aria-label="Next session" style={{ '--cover': `url("${sessionImage(next.id, 2000)}")` } as CSSProperties}>
             <div className="next-main">
               <span className="next-kicker">{selectedDate === NOW.date && sessionStatus(next) === 'live' && <i className="live-dot" aria-hidden="true" />}{selectedDate === NOW.date ? `Now ${NOW.time} · ${sessionStatus(next) === 'live' ? 'In progress' : 'Next in your plan'}` : 'First in your plan'}</span>
-              <button type="button" className="next-clock" onClick={() => onGo({ view: 'session', id: next.id })} aria-label={`${clock} ${meridiem} · ${next.title}`} title={next.title}>{clock}<small>{meridiem}</small></button>
+              <button type="button" className="next-clock" onClick={() => onGo({ view: 'session', id: next.id })} aria-label={`${clock} · ${next.title}`} title={next.title}>{clock}</button>
               <AccessIcons session={next} />
             </div>
             <div className="next-side">

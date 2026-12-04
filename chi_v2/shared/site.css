@@ -2,7 +2,9 @@
    CHI 2027 merged site — shared tokens + sidebar shell
    Black and white, after Figma Config: Geist + Geist Mono, thin grey or black rules, square corners.
    ========================================================================== */
-@import url('https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400;500&display=swap');
+/* Geist and Geist Mono are served from this site (shared/fonts, SIL OFL 1.1): no request goes to Google Fonts. */
+@font-face { font-family: 'Geist'; font-style: normal; font-weight: 100 900; font-display: swap; src: url('fonts/Geist-Variable.woff2') format('woff2'); }
+@font-face { font-family: 'Geist Mono'; font-style: normal; font-weight: 100 900; font-display: swap; src: url('fonts/GeistMono-Variable.woff2') format('woff2'); }
 
 :root {
   --ink: #000000;
@@ -486,3 +488,16 @@ html[data-contrast="high"] .chi-tabbar .chi-badge, html[data-contrast="high"] .c
 /* grey only means "not available": room details we do not have */
 .room-notes.is-labeled .note-unknown { color: #6b6b6b; }
 .room-notes.is-labeled .note-warm, .room-notes.is-labeled .note-cool { color: #000; }
+
+/* ---------- Arabic (right to left): drawings keep their own left-to-right coordinates ---------- */
+[dir="rtl"] svg { direction: ltr; }
+[dir="rtl"] .chi-shell-body { padding-left: 0; padding-right: var(--shell-w); }
+[dir="rtl"] .chi-side { inset: 0 0 0 auto; border-right: 0; border-left: 1px solid #e5e5e5; }
+@media (max-width: 900px) {
+  [dir="rtl"] .chi-shell-body { padding-right: 0; }
+  [dir="rtl"] .chi-side { inset: 58px 0 0 auto; transform: translateX(100%); }
+  [dir="rtl"] .chi-shell-body.chi-nav-open .chi-side { transform: none; box-shadow: -20px 0 60px rgba(0,0,0,.2); }
+}
+[dir="rtl"] .chi-ltr-run { direction: ltr; unicode-bidi: isolate; }
+[dir="rtl"] :is(div, dd, p, li, td, h1, h2, h3, h4).chi-ltr-run { text-align: right; }
+[dir="rtl"] .chi-me b { unicode-bidi: plaintext; text-align: right; }

@@ -949,3 +949,8 @@ body:has(.detail-hero.has-cover) .layout-switch button.is-active { color: #000; 
 
 /* Hero side links: same width, arrow at the right edge, so the two underlines line up */
 .start-page .next-side .next-map, .start-page .next-side .next-my { justify-self: stretch; width: 100% !important; justify-content: space-between; margin: 0; padding: 0 0 6px; border-bottom: 1px solid rgba(255,255,255,.45); font: 500 var(--fs-3)/1.3 var(--sans); }
+
+/* ---------- Arabic (right to left) ---------- */
+[dir="rtl"] .start-page .timeline::before { left: auto; right: calc(var(--time-w) + var(--gap) + var(--node-w) / 2 - 1px); }
+[dir="rtl"] .date-thumb { left: auto; right: 0; transform: translateX(calc(var(--index) * -100%)); }
+[dir="rtl"] .next-my:hover span, [dir="rtl"] .next-map:hover .next-map-arrow { transform: translateX(-3px); }

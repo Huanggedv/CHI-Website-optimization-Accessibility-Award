@@ -168,7 +168,16 @@
         return ((+h % 12) + (ap === 'PM' ? 12 : 0)) + ':' + mn;
       });
     }
-    function text(en) {   // keeps the original spacing around a phrase
+    // Arabic reads right to left: arrows point the other way, time ranges stay in clock order,
+    // and each " · " part is isolated so English titles and Arabic words don't scramble each other.
+    function rtlText(s) {
+      s = s.replace(/→/g, '←').replace(/↗/g, '↖').replace(/(\d)\s?([–-])\s?(\d)/g, '$1\u200E$2\u200E$3');
+      var lead = (s.match(/^\s*·\s+/) || [''])[0], body = s.slice(lead.length);   // "· P2 · Room 211" → the leading dot stays outside
+      if (body.indexOf(' · ') >= 0 && !/[\u2068\u2069]/.test(body)) s = lead + body.split(' · ').map(function (x) { return /\S/.test(x) ? '\u2068' + x + '\u2069' : x; }).join(' · ');
+      return s;
+    }
+    function text(en) { var out = textCore(en); return code === 'ar' ? rtlText(out) : out; }
+    function textCore(en) {   // keeps the original spacing around a phrase
       if (!DICT) return en;
       if (code === 'en') return localTimes(en);
       var m = en.match(/^(\s*)([\s\S]*?)(\s*)$/); if (!m[2] || !/[A-Za-z]/.test(m[2])) return en;
@@ -181,8 +190,12 @@
       return localTimes(t == null ? en : m[1] + t + m[3]);
     }
     function skip(el) { return !el || SKIP[el.tagName] || (el.closest && el.closest('[translate="no"], .notranslate, [contenteditable="true"]')); }
+    // Arabic: a time range built from several text nodes ("10:50", "–", "12:10") keeps clock order.
+    var RANGE = /^\s*\d{1,2}:\d\d\s*[–-]\s*\d{1,2}:\d\d\s*$/;
+    function markRange(el) { if (code === 'ar' && el && el.childNodes.length > 1 && RANGE.test(el.textContent)) el.classList.add('chi-ltr-run'); }
     function doText(n) {
       if (skip(n.parentElement)) return;
+      markRange(n.parentElement);
       var st = orig.get(n), cur = n.nodeValue;
       if (st && cur === st.out && st.code === code) return;          // our own value
       var en = st && cur === st.out ? st.en : cur; var out = text(en);
@@ -232,7 +245,7 @@
     function reveal() { document.documentElement.classList.remove('chi-i18n-wait'); }
     function use(next) {
       next = langInfo(next)[0];
-      document.documentElement.lang = next;
+      document.documentElement.lang = next; document.documentElement.dir = next === 'ar' ? 'rtl' : 'ltr';
       resetAll();
       code = next; DICT = null; PATS = [];
       if (next === 'en') { DICT = {}; if (document.body) start(); else document.addEventListener('DOMContentLoaded', start); reveal(); return; }   // English: only the 24-hour clock
@@ -505,7 +518,7 @@
   /* ---------------- language ---------------- */
   var NAV_ORDER = ['program', 'map', 'people', 'recommendations', 'awards', 'accessibility', 'my'];
   var NAV_EN = ['Program', 'Map', 'People', 'Recommendations', 'Awards', 'Accessibility', 'My'];
-  function applyLang() { document.documentElement.lang = lang(); }   // the labels themselves are translated by CHII18N
+  function applyLang() { document.documentElement.lang = lang(); document.documentElement.dir = lang() === 'ar' ? 'rtl' : 'ltr'; }   // the labels themselves are translated by CHII18N
   applyLang();
   window.addEventListener('chi-store', function (e) { if (!e.detail || e.detail.key === 'chi-lang') applyLang(); });
   function closeLang() {
