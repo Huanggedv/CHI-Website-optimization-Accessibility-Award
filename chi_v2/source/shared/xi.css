@@ -54,3 +54,10 @@ body[data-page="welcome"] .actions { justify-content: flex-end; }
 
 /* Welcome step 2: checkboxes start on the content's left edge (drop the browser's default margin). */
 body[data-page="welcome"] .check input { margin: 0; }
+
+/* Welcome header: "← Back" and "Skip for now" are the same kind of thing (header
+   navigation buttons), so they look alike: no underline at rest, underline on
+   hover and on keyboard focus. Back is black, Skip stays grey (secondary). */
+body[data-page="welcome"] .skip { text-decoration: none; }
+body[data-page="welcome"] .skip:hover, body[data-page="welcome"] .skip:focus-visible,
+body[data-page="welcome"] .xi-back:hover, body[data-page="welcome"] .xi-back:focus-visible { text-decoration: underline; text-underline-offset: 3px; }
