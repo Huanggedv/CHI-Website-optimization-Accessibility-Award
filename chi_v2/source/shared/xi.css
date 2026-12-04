@@ -160,7 +160,7 @@ body[data-page="awards"] .aw-card:not(.aw-session) .aw-title, body[data-page="aw
    photo's warm tint into the panels. They are now black and white like the rest
    of the site: 55% black, a thin 18% white border, light 6px blur, no saturation
    boost. White text inside keeps at least 4.5:1 contrast over the photo. */
-body[data-page="accessibility"] section[aria-labelledby="access-title"] aside[aria-label="Request deadline"],
+body[data-page="accessibility"] section[aria-labelledby="access-title"] aside,
 body[data-page="accessibility"] section[aria-labelledby="access-title"] .glass {
   background: rgba(0,0,0,.55) !important; border-color: rgba(255,255,255,.18) !important;
   -webkit-backdrop-filter: blur(6px) !important; backdrop-filter: blur(6px) !important; }
@@ -249,7 +249,7 @@ body[data-page="accessibility"] section[aria-labelledby="access-title"] > div:no
 body[data-page="accessibility"] #access-title { align-self: end; }
 body[data-page="accessibility"] section[aria-labelledby="access-title"] > div:not([aria-hidden]) > div:first-child { display: contents !important; }
 body[data-page="accessibility"] #access-title { line-height: 1.02 !important; max-width: none !important; }
-body[data-page="accessibility"] section[aria-labelledby="access-title"] aside[aria-label="Request deadline"] {
+body[data-page="accessibility"] section[aria-labelledby="access-title"] aside {
   justify-self: start; margin-top: calc(var(--xi-hero-pb) + 48px - 40px) !important; background: #000 !important; border-color: #000 !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
 body[data-page="accessibility"] #steps-h { color: #000 !important; }
 body[data-page="accessibility"] section[aria-labelledby="access-title"] .glass { background: #000 !important; border-color: #000 !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
@@ -258,4 +258,19 @@ body[data-page="accessibility"] section[aria-labelledby="access-title"] .glass {
 @media (max-width: 600px) {
   body[data-page="accessibility"] #dc-root section[aria-labelledby="access-title"] { padding-top: 0 !important; }
   body[data-page="accessibility"] #dc-root > section:first-child > div:nth-of-type(2) { padding: 0 var(--xi-hero-x) 28px !important; gap: 28px !important; }
+}
+
+/* Accessibility hero, wide screens: the deadline panel sits on the photo at the
+   right, its bottom on the title's bottom line (like the Awards numbers). On the
+   photo it uses the dark panel style (55% black, 18% white hairline). The title keeps
+   320px clear on that side and wraps to two lines if a translation is long.
+   Narrower than 1200px the panel stays below the photo. */
+@media (min-width: 1200px) {
+  body[data-page="accessibility"] section[aria-labelledby="access-title"] aside {
+    grid-row: 1; grid-column: 1; justify-self: end; align-self: end; margin-top: 0 !important;
+    background: rgba(0,0,0,.55) !important; border-color: rgba(255,255,255,.18) !important;
+    -webkit-backdrop-filter: blur(6px) !important; backdrop-filter: blur(6px) !important; }
+  body[data-page="accessibility"] #access-title { grid-row: 1; grid-column: 1; padding-inline-end: 320px; }
+  body[data-page="accessibility"] section[aria-labelledby="access-title"] aside { box-sizing: border-box; width: 280px; min-width: 0 !important; }
+  body[data-page="accessibility"] #steps-h { margin-top: calc(var(--xi-hero-pb) + 48px - 40px) !important; }
 }
