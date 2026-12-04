@@ -1,0 +1,26 @@
+name: fetch-photos
+on:
+  push:
+    branches: [fetch-photos]
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download Unsplash photos used by the site
+        run: |
+          mkdir -p photos
+          for id in photo-1540575467063-178a50c2df87 photo-1795062705940-051dab1d1ac5 photo-1773828755374-0ee802d9f44b; do
+            curl -fsSL "https://images.unsplash.com/$id?w=2000&q=72&fm=jpg&fit=crop" -o "photos/$id.jpg"
+          done
+          for id in photo-1422246358533-95dcd3d48961 photo-1509062522246-3755977927d7 photo-1522542550221-31fd19575a2d photo-1529229504105-4ea795dcbf59 photo-1682159672286-40790338349b photo-1732194439368-4655fd0ea955 photo-1771707397168-028abef1d651; do
+            curl -fsSL "https://images.unsplash.com/$id?w=1400&q=72&fm=jpg&fit=crop" -o "photos/$id.jpg"
+          done
+          ls -la photos
+      - name: Commit
+        run: |
+          git config user.name github-actions
+          git config user.email github-actions@users.noreply.github.com
+          git add photos && git commit -m "Photos fetched from Unsplash" && git push
