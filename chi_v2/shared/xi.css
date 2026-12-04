@@ -320,3 +320,42 @@ body[data-page="people"] .recommendation-content-section .recommendation-section
 body[data-page="people"] .recommendation-content-section .recommendation-section-head { margin: 0 !important; padding: 0 !important; min-height: 0 !important; border: 0 !important; }
 body[data-page="people"] .recommendation-section.recommendation-content-section { padding-top: 40px !important; }
 body[data-page="people"] .recommendation-content-section .interest-rows { margin-top: 0 !important; }
+
+/* Map: title row with the tools on the right (time, search button, Map / List),
+   top on the 36px line and right edge on the content edge, like People's
+   Interests button. The search bar under it is folded away until the search
+   button is pressed; then it is one full-width field with a close button. */
+body[data-page="map"] .xi-map-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding: 36px 32px 20px; border-bottom: 1px solid var(--line); background: var(--surface, #fff); }
+body[data-page="map"] .xi-map-head .xi-page-title { padding: 0 !important; }
+body[data-page="map"] .xi-map-tools { display: flex; align-items: center; gap: 12px; }
+body[data-page="map"] .xi-map-tools .now-chip { margin: 0 4px 0 0 !important; }
+body[data-page="map"] .xi-map-tools .seg { box-sizing: border-box; height: 44px; }
+body[data-page="map"] .xi-map-tools .seg button { height: 100%; }
+body[data-page="map"] .xi-map-searchbtn,
+body[data-page="map"] .xi-map-searchclose { flex: none; display: grid; place-items: center; box-sizing: border-box; width: 44px; height: 44px; padding: 0; border: 1px solid #000; background: transparent; color: #000; cursor: pointer; }
+body[data-page="map"] .xi-map-searchbtn:hover, body[data-page="map"] .xi-map-searchclose:hover { background: #f2f2f2; }
+body[data-page="map"] .xi-map-searchbtn[aria-expanded="true"] { background: #000; color: #fff; }
+body[data-page="map"] .xi-map-searchbtn svg, body[data-page="map"] .xi-map-searchclose svg { width: 18px; height: 18px; }
+body[data-page="map"] .main > header.topbar { display: none !important; }
+body.xi-map-searching[data-page="map"] .xi-map-head { border-bottom: 0; padding-bottom: 16px; }
+body.xi-map-searching[data-page="map"] .main > header.topbar { display: flex !important; flex-wrap: nowrap !important; gap: 8px; padding: 0 32px 16px; }
+body.xi-map-searching[data-page="map"] .main > header.topbar .search { flex: 1; max-width: none; }
+/* Phones and tablets: the big title is hidden (the page's own rule), so the row
+   holds the time on the left and the search button and Map / List on the right. */
+@media (max-width: 900px) {
+  body[data-page="map"] .xi-map-head { padding: 16px var(--g, 32px); align-items: center; }
+  body[data-page="map"] .xi-map-tools { flex: 1; }
+  body[data-page="map"] .xi-map-tools .now-chip { margin-right: auto !important; }
+  body.xi-map-searching[data-page="map"] .xi-map-head { padding-bottom: 12px; }
+  body.xi-map-searching[data-page="map"] .main > header.topbar { padding: 0 var(--g, 32px) 16px; }
+}
+@media (min-width: 901px) {
+  body[data-page="map"] .xi-map-head .xi-page-title { top: -8px; }
+  body[data-page="map"] .xi-map-head { padding-bottom: 12px; }
+  body.xi-map-searching[data-page="map"] .xi-map-head { padding-bottom: 8px; }
+}
+/* one focus frame (black, on the field) instead of a ring inside a ring; the
+   browser's own clear "x" is hidden because the bar has its close button */
+body[data-page="map"] .main > header.topbar .search:focus-within { border-color: #000 !important; box-shadow: inset 0 0 0 1px #000 !important; background: #fff; }
+body[data-page="map"] .main > header.topbar .search input:focus, body[data-page="map"] .main > header.topbar .search input:focus-visible { outline: none !important; box-shadow: none !important; }
+body[data-page="map"] .main > header.topbar .search input::-webkit-search-cancel-button { -webkit-appearance: none; display: none; }

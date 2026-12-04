@@ -106,6 +106,62 @@
     h.className = 'xi-page-title';
     h.textContent = 'Map';
     bar.parentNode.insertBefore(h, bar);
+    head(bar, h);
+  }
+  /* Title row: "Map" on the left; on the right the time, a search button and
+     the Map / List switch (moved here from the bar below). The search button
+     turns the bar under the title into one full-width search field; Close or
+     Escape folds it away again and clears the search. */
+  function head(bar, h) {
+    var row = document.createElement('div');
+    row.className = 'xi-map-head';
+    h.parentNode.insertBefore(row, h);
+    row.appendChild(h);
+    var tools = document.createElement('div');
+    tools.className = 'xi-map-tools';
+    row.appendChild(tools);
+    var now = document.getElementById('nowChip'), seg = document.getElementById('viewseg');
+    var input = document.getElementById('q');
+    var label = bar.querySelector('label.search');
+    if (now) tools.appendChild(now);
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'xi-map-searchbtn';
+    btn.setAttribute('aria-label', 'Search');
+    btn.setAttribute('aria-expanded', 'false');
+    btn.setAttribute('aria-controls', 'xi-map-searchbar');
+    btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>';
+    tools.appendChild(btn);
+    if (seg) tools.appendChild(seg);
+    bar.id = 'xi-map-searchbar';
+    var close = document.createElement('button');
+    close.type = 'button';
+    close.className = 'xi-map-searchclose';
+    close.setAttribute('aria-label', 'Close');
+    close.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>';
+    if (label) label.insertAdjacentElement('afterend', close); else bar.appendChild(close);
+    function setOpen(open, focus) {
+      document.body.classList.toggle('xi-map-searching', open);
+      btn.setAttribute('aria-expanded', String(open));
+      if (open && focus && input) input.focus();
+    }
+    btn.addEventListener('click', function () {
+      var open = !document.body.classList.contains('xi-map-searching');
+      if (!open && input && input.value) { input.value = ''; input.dispatchEvent(new Event('input', { bubbles: true })); }
+      setOpen(open, true);
+      if (!open) btn.focus();
+    });
+    function shut() {
+      if (input && input.value) { input.value = ''; input.dispatchEvent(new Event('input', { bubbles: true })); }
+      setOpen(false); btn.focus();
+    }
+    close.addEventListener('click', shut);
+    bar.addEventListener('keydown', function (e) { if (e.key === 'Escape') { e.preventDefault(); shut(); } });
+    /* a search set from the address bar or a link keeps the field open */
+    function sync() { if (input && input.value && !document.body.classList.contains('xi-map-searching')) setOpen(true); }
+    var main = document.getElementById('main');
+    if (main) new MutationObserver(sync).observe(main, { childList: true });
+    sync();
   }
   function demote() {
     [].forEach.call(document.querySelectorAll('#main h1'), function (h) {
