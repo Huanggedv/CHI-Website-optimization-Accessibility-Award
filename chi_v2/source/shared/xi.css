@@ -35,13 +35,21 @@ body[data-page="welcome"] .eyebrow { line-height: 17px; }
    (the field is required, so it becomes :valid once it is not empty). */
 body[data-page="welcome"] form:has(#name:valid) #nameErr { display: none; }
 
-/* Welcome: "← Back" sits above "Step 2 of 4" (moved there by shared/xi.js).
-   Its text starts on the content's left edge; the click area is 44px tall.
-   The negative top margin keeps the step title on the same line as step 1. */
-body[data-page="welcome"] .xi-back { display: flex; align-items: center; gap: 6px; min-height: 44px; margin: -60px 0 16px; padding: 0 8px 0 0; color: var(--ink); }
+/* Welcome: "← Back" in the header row (placed there by shared/xi.js).
+   - Left edge: same as the form (the bar copies main's 48px side padding and
+     the form's 620px centred column).
+   - Vertical: same 37px top as "Skip for now", so its baseline sits on the
+     "CHI 2027" line. The 12px padding gives a 44px click area without moving the text.
+   On phones it drops to its own row under the logo. */
+body[data-page="welcome"] .top { position: relative; }
+body[data-page="welcome"] .xi-backbar { position: absolute; top: 37px; left: 48px; right: 48px; pointer-events: none; }
+body[data-page="welcome"] .xi-backslot { max-width: 620px; margin: 0 auto; }
+body[data-page="welcome"] .xi-back { display: inline-block; vertical-align: top; padding: 12px 8px 12px 0; margin: -12px 0; color: var(--ink); font: 500 var(--fs-3)/1 var(--sans); pointer-events: auto; }
 body[data-page="welcome"] .actions { justify-content: flex-end; }
 @media (max-width: 900px) {
-  body[data-page="welcome"] .xi-back { margin: -12px 0 8px; }
+  body[data-page="welcome"] .top { flex-wrap: wrap; }
+  body[data-page="welcome"] .xi-backbar { position: static; order: 3; flex-basis: 100%; margin-top: 16px; }
+  body[data-page="welcome"] .xi-back { margin: 0; padding: 12px 8px 12px 0; }
 }
 
 /* Welcome step 2: checkboxes start on the content's left edge (drop the browser's default margin). */
