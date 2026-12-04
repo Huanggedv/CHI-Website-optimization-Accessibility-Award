@@ -275,11 +275,6 @@ body[data-page="accessibility"] section[aria-labelledby="access-title"] .glass {
   body[data-page="accessibility"] #steps-h { margin-top: calc(var(--xi-hero-pb) + 48px - 40px) !important; }
 }
 
-/* Program hero, no plans today: show only the "Browse Program →" label added by
-   shared/xi.js (the app's own "Open My plan" text is hidden but kept). The day
-   row it scrolls to keeps clear of the phone top bar. */
-body[data-page="program"] .next-up.is-empty .next-my.xi-browse { font-size: 0 !important; gap: 0 !important; column-gap: 0 !important; }
-body[data-page="program"] .next-up.is-empty .next-my.xi-browse > :not(.xi-label) { display: none; }
-body[data-page="program"] .next-up.is-empty .next-my.xi-browse .xi-label { font-size: var(--fs-3); }
-body[data-page="program"] .start-page .date-row { scroll-margin-top: 16px; }
-@media (max-width: 900px) { body[data-page="program"] .start-page .date-row { scroll-margin-top: 74px; } }
+/* Program hero, nothing in My plan yet: the button is hidden but keeps its row,
+   so the title doesn't move (visibility also takes it out of the tab order). */
+body[data-page="program"] .next-up .next-my.xi-hidden { visibility: hidden; }
