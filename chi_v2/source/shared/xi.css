@@ -16,10 +16,15 @@ body[data-page="welcome"] .shell { --wel-head: 112px; --wel-form: 440px; --wel-g
 body[data-page="welcome"] .side { padding: 0 36px 36px; }
 body[data-page="welcome"] .side > .brand { min-height: var(--wel-head); }
 body[data-page="welcome"] .side h2 { margin: calc(var(--wel-gap) + var(--wel-eyebrow)) 0 24px; }
-body[data-page="welcome"] .top { align-items: center; height: var(--wel-head); padding: 0 48px; }
+/* Header: one 36px frame on every side. The CHI logo sits 36px from the top-left
+   corner, "Skip for now" 36px from the top-right corner, and its text baseline
+   sits on the same line as "CHI 2027" (37px top padding puts both baselines at 50px).
+   The 12px padding grows the click area to about 41px tall without moving the text. */
+body[data-page="welcome"] .top { align-items: flex-start; height: var(--wel-head); padding: 37px 36px 0; }
+body[data-page="welcome"] .skip { padding: 12px 0; margin: -12px 0; }
 body[data-page="welcome"] main { padding: var(--wel-gap) 48px 64px; }
 body[data-page="welcome"] .eyebrow { line-height: 17px; }
 @media (max-width: 900px) {
-  body[data-page="welcome"] .top { height: auto; padding: 24px var(--g) 0; }
+  body[data-page="welcome"] .top { align-items: center; height: auto; padding: 24px var(--g) 0; }
   body[data-page="welcome"] main { padding: 32px var(--g) 64px; }
 }
