@@ -29,6 +29,7 @@ No sign-in is needed. Open the link, pick a language and go through the short we
 - **Access-aware map**: quiet rooms, accessible restrooms, elevators, step-free routes and crowding, shown with icons and labels rather than colour alone.
 - **Access needs from the welcome flow**: access icons that concern your needs are filled black on Program, Map, My and Recommended (Recommended shows only those); on a session page they get a small mark after the words, a lime tick for what you asked for and a black ! for what you asked to avoid; adding a session that works against your needs shows a one-line heads-up; the Accessibility FAQ opens filtered to your needs; My lengthens travel time between rooms for step-free routes or extra time; change them any time on Profile.
 - **Responsive**: checked from 320 px phones to wide desktop screens; respects `prefers-reduced-motion`.
+- **Quiet motion**: short transitions (150–300 ms) that explain what changed — pages fade into each other while the header and tab bar stay put, a session card's photo grows into its page, tab underlines slide, buttons press in, the saved count rolls, a new route draws itself. All of it turns off with the system's reduce-motion setting or Display → Reduce motion.
 - **Calm visual design**: black and white, one small accent colour, a fixed type scale and no decoration that carries meaning on its own.
 
 ## AI

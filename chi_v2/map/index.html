@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Map · CHI for All</title>
 <link rel="icon" href="../shared/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../shared/site.css?v=mx9lzkm1">
-<script src="../shared/data.js?v=mx9lzkm1"></script>
-<script src="../shared/awards-data.js?v=mx9lzkm1"></script>
+<link rel="stylesheet" href="../shared/site.css?v=mx9m455l">
+<script src="../shared/data.js?v=mx9m455l"></script>
+<script src="../shared/awards-data.js?v=mx9m455l"></script>
 <style>
 :root{
   --bg:var(--paper); --surface:var(--card); --surface-2:var(--soft); --ink-2:#444444; --line-2:#cccccc;
@@ -386,10 +386,10 @@ svg.ov{width:100%;height:auto;max-height:100%;display:block}
 }
 </style>
 <!-- Xi's edits, loaded last: see shared/xi.css -->
-<link rel="stylesheet" href="../shared/xi.css?v=mx9lzkm1">
+<link rel="stylesheet" href="../shared/xi.css?v=mx9m455l">
 </head>
 <body data-page="map">
-<script src="../shared/shell.js?v=mx9lzkm1"></script>
+<script src="../shared/shell.js?v=mx9m455l"></script>
 <div class="app">
   <div class="main">
     <header class="topbar">
@@ -972,10 +972,24 @@ function declutterLabels(){ document.querySelectorAll('svg.plan').forEach(functi
   boxes.sort(function(a,b){ return (b.sel-a.sel) || (a.x1-b.x1); });
   var shown=[]; boxes.forEach(function(b){ var hit=shown.some(function(o){ return b.x1<o.x2 && b.x2>o.x1 && b.y1<o.y2 && b.y2>o.y1; }); if(hit && !b.sel) b.t.style.visibility='hidden'; else shown.push(b); });
 }); }
-var _fit=fitPlanText; fitPlanText=function(){ _fit(); declutterLabels(); planMO.takeRecords(); };
+// A new step-free route draws itself from "you are here" to the room (a mask over the dashed line).
+var drawnRoute='';
+function drawRoute(){
+  var r=document.querySelector('svg.plan .route'); if(!r){ drawnRoute=''; return; }
+  var key=r.getAttribute('points'); if(key===drawnRoute) return; drawnRoute=key;
+  if(!(window.CHIShell && CHIShell.motionOK && CHIShell.motionOK()) || !r.getTotalLength) return;
+  var svg=r.ownerSVGElement, L=r.getTotalLength(), NS='http://www.w3.org/2000/svg';
+  var m=document.createElementNS(NS,'mask'); m.id='routeMask'; m.setAttribute('maskUnits','userSpaceOnUse');
+  var line=document.createElementNS(NS,'polyline'); line.setAttribute('points',key);
+  line.setAttribute('style','fill:none;stroke:#fff;stroke-width:14;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:'+L+';stroke-dashoffset:'+L);
+  m.appendChild(line); svg.appendChild(m); r.setAttribute('mask','url(#routeMask)');
+  var a=line.animate([{strokeDashoffset:L},{strokeDashoffset:0}],{duration:Math.min(1200,400+L*1.5),easing:'cubic-bezier(.4,0,.2,1)',fill:'forwards'});
+  a.onfinish=function(){ r.removeAttribute('mask'); m.remove(); };
+}
+var _fit=fitPlanText; fitPlanText=function(){ _fit(); declutterLabels(); drawRoute(); planMO.takeRecords(); };
 addEventListener('resize', fitPlanText); fitPlanText();
 </script>
 <!-- Xi's edits, loaded last: see shared/xi.js -->
-<script src="../shared/xi.js?v=mx9lzkm1"></script>
+<script src="../shared/xi.js?v=mx9m455l"></script>
 </body>
 </html>

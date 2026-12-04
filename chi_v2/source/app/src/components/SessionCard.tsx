@@ -39,7 +39,7 @@ export function SessionCard({ session, topicState, onGo }: Props) {
           {planned ? '✓ In My plan' : '+ Add to My plan'}
         </button>
       </div>
-      <div className="card-cover" style={image ? ({ '--cover': `url("${image}")` } as CSSProperties) : undefined}>
+      <div className="card-cover" data-vt-session={session.id} style={image ? ({ '--cover': `url("${image}")` } as CSSProperties) : undefined}>
         {(status === 'live' || status === 'next' || status === 'ended') && <span className={`status-badge card-status ${status}`}>{statusLabel[status]}</span>}
         <h3>
           <button type="button" className="card-open" onClick={() => onGo({ view: 'session', id: session.id })}>{session.title}</button>

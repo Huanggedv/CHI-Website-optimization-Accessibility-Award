@@ -478,6 +478,10 @@
     [].slice.call(side.querySelectorAll('[data-nav]')).concat([].slice.call(tabbar.querySelectorAll('[data-nav]'))).forEach(function (a) {
       if (a.getAttribute('data-nav') === id) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
     });
+    // The tab bar's current-page line is its own element, so it can slide from page to page.
+    [].slice.call(tabbar.querySelectorAll('.chi-tab-ink')).forEach(function (n) { n.remove(); });
+    var cur = tabbar.querySelector('[aria-current="page"]');
+    if (cur) { var ink = document.createElement('i'); ink.className = 'chi-tab-ink'; ink.setAttribute('aria-hidden', 'true'); cur.appendChild(ink); }
   }
   setActive(page === 'people' && location.hash === '#recommendations' ? 'recommendations' : page);
   window.addEventListener('hashchange', function () { if (page === 'people') setActive(location.hash === '#recommendations' ? 'recommendations' : 'people'); });
@@ -640,10 +644,16 @@
 
   window.addEventListener('pageshow', refreshMe);
 
+  var lastCount = null;
   function refreshCount() {
     var n = myCount(), el = document.getElementById('chiMyCount'), tb = document.getElementById('chiMyCountTab');
     if (el) el.textContent = String(n);
     if (tb) { tb.textContent = String(n); tb.hidden = !n; }
+    // The number rolls up when something is added, down when something is removed.
+    if (lastCount !== null && n !== lastCount && motionOK()) [el, tb].forEach(function (b) {
+      if (b && !b.hidden && b.animate) b.animate([{ transform: 'translateY(' + (n > lastCount ? 70 : -70) + '%)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 240, easing: 'cubic-bezier(.2,.8,.2,1)' });
+    });
+    lastCount = n;
   }
   refreshCount();
   window.addEventListener('chi-store', refreshCount);
@@ -658,7 +668,72 @@
     clearTimeout(toastTimer); toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 2600);
   }
 
-  window.CHIShell = { root: ROOT, page: page, setActive: setActive, toast: toast, refreshCount: refreshCount, avatars: AVATARS, avatarSVG: avatarSVG, initials: initials };
+  /* ---------------- motion: short, quiet, and off when less motion is asked for ---------------- */
+  function motionOK() {
+    return !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) && document.documentElement.getAttribute('data-motion') !== 'reduced';
+  }
+
+  // First load: lists settle in one after another (CSS does the work while this class is on).
+  if (motionOK()) { document.documentElement.classList.add('chi-entering'); setTimeout(function () { document.documentElement.classList.remove('chi-entering'); }, 1400); }
+
+  // Press: buttons and cards give a little under the finger, then spring back.
+  var PRESS = 'button, [role="tab"], [role="button"], a, .session-card, .slot-card, .person-card, .content-recommendation-card, .recommendation-person-card';
+  var pressed = null;
+  function pressTarget(t) {
+    var el = t && t.closest && t.closest(PRESS);
+    if (!el || el.closest('.alphabet-rail, .chi-skip') || el.disabled || el.getAttribute('aria-disabled') === 'true') return null;
+    if (el.tagName === 'A') {   // plain text links stay still; only links that look like buttons or cards press in
+      var cs = getComputedStyle(el), boxed = parseFloat(cs.borderTopWidth) > 0 || (cs.backgroundColor !== 'rgba(0, 0, 0, 0)' && cs.backgroundColor !== 'transparent');
+      if (cs.display === 'inline' || !boxed) { var card = el.parentElement && el.parentElement.closest(PRESS); return card && card.tagName !== 'A' ? card : null; }
+    }
+    return el;
+  }
+  document.addEventListener('pointerdown', function (e) {
+    if (e.button > 0 || !motionOK()) return;
+    var el = pressTarget(e.target); if (!el || !el.animate) return;
+    var w = el.getBoundingClientRect().width, s = w > 280 ? 0.985 : /^(BUTTON|A)$/.test(el.tagName) && w < 200 ? 0.96 : 0.98;
+    pressed = { el: el, s: s, a: el.animate([{ scale: 1 }, { scale: s }], { duration: 110, easing: 'ease-out', fill: 'forwards' }) };
+  }, true);
+  function release() {
+    if (!pressed) return; var p = pressed; pressed = null;
+    var back = p.el.animate([{ scale: p.s }, { scale: 1 }], { duration: 220, easing: 'cubic-bezier(.2,.9,.3,1.3)' });
+    p.a.cancel(); back.onfinish = function () { back.cancel(); };
+  }
+  ['pointerup', 'pointercancel', 'dragstart'].forEach(function (t) { document.addEventListener(t, release, true); });
+  document.addEventListener('pointerleave', release, true);
+
+  // Tabs: the underline slides from the old tab to the new one.
+  function inkOf(tab) {
+    if (!tab) return null;
+    var cs = getComputedStyle(tab), r = tab.getBoundingClientRect();
+    if (parseFloat(cs.borderTopWidth) >= 2 && cs.borderTopColor !== 'rgba(0, 0, 0, 0)') return { side: 'top', prop: 'borderTopColor', color: cs.borderTopColor, h: parseFloat(cs.borderTopWidth), r: r };
+    if (parseFloat(cs.borderBottomWidth) >= 2 && cs.borderBottomColor !== 'rgba(0, 0, 0, 0)') return { side: 'bottom', prop: 'borderBottomColor', color: cs.borderBottomColor, h: parseFloat(cs.borderBottomWidth), r: r };
+    var pseudo = ['::after', '::before'].filter(function (p) { var c = getComputedStyle(tab, p); return c.content !== 'none' && c.position === 'absolute' && parseFloat(c.height) <= 4; })[0];
+    if (pseudo) { var pc = getComputedStyle(tab, pseudo); return { side: parseFloat(pc.bottom) < 4 ? 'bottom' : 'top', pseudo: pseudo, color: pc.backgroundColor, h: parseFloat(pc.height), r: r }; }
+    return null;
+  }
+  document.addEventListener('click', function (e) {
+    var tab = e.target.closest && e.target.closest('[role="tab"]');
+    if (!tab || !motionOK()) return;
+    var list = tab.closest('[role="tablist"]'); if (!list) return;
+    var label = list.getAttribute('aria-label'), old = inkOf(list.querySelector('[role="tab"][aria-selected="true"]'));
+    if (!old || tab.getAttribute('aria-selected') === 'true') return;
+    requestAnimationFrame(function () { requestAnimationFrame(function () {
+      var l2 = (label && document.querySelector('[role="tablist"][aria-label="' + label.replace(/"/g, '\\"') + '"]')) || list;
+      var cur = l2.querySelector('[role="tab"][aria-selected="true"]'), now = inkOf(cur);
+      if (!now || Math.abs(now.r.left - old.r.left) < 2) return;
+      var bar = document.createElement('div'), y = old.side === 'top' ? old.r.top : old.r.bottom - old.h;
+      bar.style.cssText = 'position:fixed;z-index:50;pointer-events:none;left:' + old.r.left + 'px;top:' + y + 'px;width:' + old.r.width + 'px;height:' + old.h + 'px;background:' + now.color + ';transform-origin:0 0';
+      document.body.appendChild(bar);
+      var ny = now.side === 'top' ? now.r.top : now.r.bottom - now.h;
+      var hide = now.pseudo ? cur.animate([{ opacity: 0 }, { opacity: 0 }], { duration: 260, pseudoElement: now.pseudo }) : null, saved = null;
+      if (!now.pseudo) { saved = cur.style[now.prop]; cur.style[now.prop] = 'transparent'; }
+      bar.animate([{ transform: 'none' }, { transform: 'translate(' + (now.r.left - old.r.left) + 'px,' + (ny - y) + 'px) scaleX(' + (now.r.width / old.r.width) + ')' }], { duration: 260, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'forwards' })
+        .onfinish = function () { if (saved !== null) cur.style[now.prop] = saved; bar.remove(); if (hide) hide.cancel(); };
+    }); });
+  }, true);
+
+  window.CHIShell = { root: ROOT, page: page, setActive: setActive, toast: toast, refreshCount: refreshCount, avatars: AVATARS, avatarSVG: avatarSVG, initials: initials, motionOK: motionOK };
 
 
   /* ---------------- tour (spotlight on the real page) ---------------- */
