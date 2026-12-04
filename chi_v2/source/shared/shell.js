@@ -430,7 +430,10 @@
 
   var top = document.createElement('div');
   top.className = 'chi-topbar';
-  top.innerHTML = brand + '<button class="chi-menu" type="button" aria-controls="chiSide" aria-expanded="false">Menu</button>';
+  // Phones: three bars open the drawer; they turn into an X while it is open. The name lives in aria-label.
+  var MENU_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>';
+  var CLOSE_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+  top.innerHTML = brand + '<button class="chi-menu" type="button" aria-controls="chiSide" aria-expanded="false" aria-label="Menu">' + MENU_ICON + '</button>';
 
   // Phones: the five main places sit in a bottom tab bar; Awards, Accessibility and settings stay in Menu.
   var TABS = [['program', 'Program', 'program/'], ['map', 'Map', 'map/'], ['people', 'People', 'people/'], ['recommendations', 'Recommended', 'people/#recommendations'], ['my', 'My', 'my/']];
@@ -462,7 +465,8 @@
   function setMenu(open) {
     body.classList.toggle('chi-nav-open', open);
     menu.setAttribute('aria-expanded', String(open));
-    menu.textContent = open ? 'Close' : 'Menu';
+    menu.innerHTML = open ? CLOSE_ICON : MENU_ICON;
+    menu.setAttribute('aria-label', open ? 'Close' : 'Menu');
     if (open && !scrim) { scrim = document.createElement('div'); scrim.className = 'chi-scrim'; scrim.onclick = function () { setMenu(false); }; body.appendChild(scrim); }
     if (!open && scrim) { scrim.remove(); scrim = null; }
   }

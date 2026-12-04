@@ -1,4 +1,4 @@
-import type { CSSProperties } from 'react'
+import { useState, type CSSProperties } from 'react'
 import { conferenceDays, sessions } from '../data/sessions'
 import { getSavedLinks, getSessionsByTopic } from '../lib/relevance'
 import type { Route } from '../lib/route'
@@ -23,13 +23,21 @@ export function SessionDetail({ session, onBack, onGo, topic, onTopic }: { sessi
   const planned = plan.includes(session.id)
   const clash = !planned && overlapsPlan(session, sessions, plan)
   const cover = sessionImage(session.id, 2400)
+  // Opened from Recommended on a phone (?from=recommendations): Back returns there instead of to Program.
+  const [fromRecommendations] = useState(() => new URLSearchParams(window.location.search).get('from') === 'recommendations')
+  const backToRecommendations = () => {
+    if (document.referrer.includes('/people/') && window.history.length > 1) window.history.back()
+    else window.location.href = '../people/#recommendations'
+  }
 
   return (
     <main className="detail-page">
       <header className={`detail-hero ${cover ? 'has-cover' : ''}`} style={cover ? ({ '--cover': `url("${cover}")` } as CSSProperties) : undefined}>
         {/* Back link and the Day/Classic switch sit on the photo itself, not in a separate strip. */}
         <div className="detail-hero-top shell">
-          <button type="button" className="back-button" onClick={onBack}><span aria-hidden="true">←</span> Program</button>
+          {fromRecommendations
+            ? <button type="button" className="back-button" onClick={backToRecommendations}><span aria-hidden="true">←</span> Recommended</button>
+            : <button type="button" className="back-button" onClick={onBack}><span aria-hidden="true">←</span> Program</button>}
         </div>
         <div className="shell">
           <p className="eyebrow">{session.category}</p>
