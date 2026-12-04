@@ -110,3 +110,8 @@ body[data-page="awards"] .aw-card:not(.aw-session):hover .aw-go::before, body[da
 body[data-page="awards"] .aw-row:hover .aw-go::before, body[data-page="awards"] .aw-row:focus-within .aw-go::before { opacity: 1; transform: none; }
 @media (hover: none) { body[data-page="awards"] .aw-session .aw-go::before, body[data-page="awards"] .aw-card:not(.aw-session) .aw-go::before, body[data-page="awards"] .aw-row .aw-go::before { opacity: 1; transform: none; } }
 body[data-page="awards"] .aw-session:hover .aw-title, body[data-page="awards"] .aw-card:not(.aw-session):hover .aw-title, body[data-page="awards"] .aw-row:hover .aw-title { text-decoration: underline; text-underline-offset: 3px; }
+
+/* Awards: session titles stay on one line; longer ones end in "…".
+   The full title is the card's tooltip (shared/xi.js) and is read out by
+   screen readers through the card link's label. */
+body[data-page="awards"] .aw-session .aw-title { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
