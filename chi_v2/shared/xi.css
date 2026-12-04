@@ -156,16 +156,12 @@ body[data-page="awards"] .aw-row:hover .aw-meta::after, body[data-page="awards"]
 body[data-page="awards"] .aw-card:not(.aw-session) .aw-title, body[data-page="awards"] .aw-row .aw-title {
   display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden; }
 
-/* Accessibility hero: same black-and-white look as the other pages.
-   - Photo in greyscale and darkened (this concrete photo is much brighter than
-     the Program and Awards photos), with the same black gradient they use.
-   - The two panels use the Program page's panel style (5% white, 18% white
-     hairline, 6px blur) instead of the heavy frosted glass (24px blur, +40%
-     saturation) that pulled the photo's warm tint into them.
-   Text over the photo now measures at least 5:1 contrast (was 3.5:1). */
-body[data-page="accessibility"] section[aria-labelledby="access-title"] > img { filter: grayscale(1) brightness(.5); }
-body[data-page="accessibility"] section[aria-labelledby="access-title"] > div[aria-hidden="true"] { background: linear-gradient(180deg, rgba(0,0,0,.15) 0%, rgba(0,0,0,.35) 45%, rgba(0,0,0,.85) 100%) !important; }
+/* Accessibility hero: the photo stays as it is; only the two panels change.
+   The heavy frosted glass (12% white, 24px blur, +40% saturation) pulled the
+   photo's warm tint into the panels. They are now black and white like the rest
+   of the site: 55% black, a thin 18% white border, light 6px blur, no saturation
+   boost. White text inside keeps at least 4.5:1 contrast over the photo. */
 body[data-page="accessibility"] section[aria-labelledby="access-title"] aside[aria-label="Request deadline"],
 body[data-page="accessibility"] section[aria-labelledby="access-title"] .glass {
-  background: rgba(255,255,255,.05) !important; border-color: rgba(255,255,255,.18) !important;
+  background: rgba(0,0,0,.55) !important; border-color: rgba(255,255,255,.18) !important;
   -webkit-backdrop-filter: blur(6px) !important; backdrop-filter: blur(6px) !important; }
