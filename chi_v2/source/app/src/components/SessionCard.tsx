@@ -1,5 +1,4 @@
 import type { CSSProperties } from 'react'
-import type { Interest } from '../data/interests'
 import { sessions } from '../data/sessions'
 import { sessionImage } from '../data/images'
 import { overlapsPlan } from '../lib/access'
@@ -12,10 +11,7 @@ import type { Session } from '../types'
 
 interface Props {
   session: Session
-  interests: Interest[]
   topicState: 'none' | 'match' | 'dim'
-  activeTopic: string | null
-  onTopic: (keyword: string) => void
   onGo: (route: Route) => void
 }
 

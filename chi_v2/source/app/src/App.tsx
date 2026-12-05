@@ -5,7 +5,6 @@ import { InterestSelector } from './components/InterestSelector'
 import { ProgramPage } from './components/ProgramPage'
 import { SessionDetail } from './components/SessionDetail'
 import { Chatbot } from './components/Chatbot'
-import { LayoutContext } from './lib/layout'
 import { externalHref, parseRoute, routeToSearch, type Route } from './lib/route'
 import { setInterests, useInterests } from './lib/store'
 
@@ -92,7 +91,7 @@ function App() {
   const sessionRoute = route.view === 'session' ? route : null
 
   return (
-    <LayoutContext.Provider value="classic">
+    <>
       <div hidden={route.view !== 'program' && !(sessionRoute && !getSessionById(sessionRoute.id))}>
         <ProgramPage
           selectedDate={selectedDate}
@@ -116,7 +115,7 @@ function App() {
         <InterestSelector selected={interests} onChange={setInterests} onClose={() => setShowInterests(false)} />
       )}
       <Chatbot interests={interests} onGo={go} />
-    </LayoutContext.Provider>
+    </>
   )
 }
 
