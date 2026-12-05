@@ -810,3 +810,10 @@ body[data-page="people"] .xi-added p svg { flex: none; }
 @media (max-width: 640px) {
   body[data-page="program"] .session-card .card-cover { min-height: 164px !important; padding-top: 48px !important; }
 }
+
+/* Program: session photos in their own colours (no grey duotone); the dark
+   fade stays only toward the bottom, where the title sits */
+body[data-page="program"] .card-cover::before,
+body[data-page="program"] .start-page .slot-card.has-cover::before,
+body[data-page="program"] .now-strip .now-live::before { filter: none !important; }
+body[data-page="program"] .card-cover::after { background: linear-gradient(180deg, rgba(0,0,0,.05) 0%, rgba(0,0,0,.45) 45%, rgba(0,0,0,.88) 100%) !important; }
