@@ -85,7 +85,7 @@ export function StartPage({ interests, selectedDate, onSelectDate, onOpenInteres
     const inSlot = day.filter((session) => session.startTime === start)
     const score = (session: Session) => getForYouFeed(session, interests, sessions, savedContentIds).filter(isReason).length
     const planned = inSlot.find((session) => plannedSessionIds.includes(session.id))
-    const others = inSlot.filter((session) => session !== planned && score(session) > 0).sort((a, b) => score(b) + needsFit(b) - score(a) - needsFit(a))
+    const others = inSlot.filter((session) => session !== planned).sort((a, b) => score(b) + needsFit(b) - score(a) - needsFit(a))
     return { start, end: inSlot[0].endTime, planned, others }
   })
   // On the demo day, "next" skips planned sessions that have already ended.
