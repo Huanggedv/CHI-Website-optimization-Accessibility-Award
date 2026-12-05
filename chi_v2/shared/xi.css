@@ -436,3 +436,8 @@ body[data-page="accessibility"] #dc-root section[aria-labelledby="answers-h"],
 body[data-page="accessibility"] #dc-root section[aria-labelledby="venue-h"],
 body[data-page="accessibility"] #dc-root section[aria-labelledby="statement-h"] { padding-bottom: 48px !important; }
 body[data-page="accessibility"] #steps-h { margin-bottom: 24px !important; }
+
+/* My: no black "Next · Nothing coming up yet." bar while nothing is planned
+   (the tabs say so already); with something planned the Next bar still shows. */
+body[data-page="my"] main.my .next.is-empty { display: none !important; }
+body[data-page="my"] main.my .next.is-empty + .box { margin-top: 0 !important; }
