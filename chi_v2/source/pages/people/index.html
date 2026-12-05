@@ -249,10 +249,10 @@ body.chi-shell-body #recommendation-catalog-title.page-hero-title {
 .person-card { cursor: pointer; }
 .person-open { all: unset; cursor: pointer; }
 .person-open:focus-visible { outline: 3px solid #000; outline-offset: 2px; }
-.interest-row { display: grid; gap: 12px; }
+.interest-row { display: grid; }
 .interest-row-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
 .interest-row-cards .person-card { margin: 0; }
-.interest-chip { display: block; color: #000; font-size: var(--fs-2); font-weight: 500; line-height: 1.3; }
+.interest-chip { display: block; }
 .content-recommendation-card { cursor: pointer; }
 @media (max-width: 900px) { .interest-row-cards { grid-template-columns: 1fr; } }
 .content-recommendation-card { position: relative; display: flex; flex-direction: column; min-height: 230px; padding: 16px 48px 16px 16px; border: 1px solid var(--line); background: #fff; transition: background-color .18s ease, border-color .18s ease, box-shadow .18s ease; }
@@ -635,6 +635,8 @@ main { padding-bottom: 96px; }
   .compare-bar { bottom: calc(76px + env(safe-area-inset-bottom)) !important; }
   /* Discover */
   .recommendation-controls { padding: 0 !important; border: 0 !important; }
+  .recommendation-controls .recommendation-filter-bar select { font-size: var(--fs-3); font-weight: 500; }
+  body[data-page="people"] .recommendation-controls + .recommendation-section.recommendation-content-section { padding-top: 20px !important; }
   /* one row: three selects, plus a small clear button only while a filter is set */
   .recommendation-filter-bar, .catalog-filter-bar { grid-template-columns: minmax(0,1.1fr) minmax(0,1fr) minmax(0,1fr) 40px !important; gap: 6px !important; padding: 0 !important; border: 0 !important; }
   .recommendation-filter-bar.is-idle { grid-template-columns: minmax(0,1.1fr) minmax(0,1fr) minmax(0,1fr) !important; }
@@ -1997,7 +1999,7 @@ function interestRowsFor(items, matches, card, perRow) {
     row.forEach(item => used.add(item.id));
     if (!row.length) return "";
     const primary = topic === state.interests.primary && state.recommendationTopic === "All topics";
-    return `<div class="interest-row"><div class="interest-row-label"><span class="interest-chip${primary ? " is-primary" : ""}">${escapeHtml(topic)}</span></div><div class="interest-row-cards">${row.map(card).join("")}</div></div>`;
+    return `<div class="interest-row"><h3 class="interest-row-label alphabet-heading"><span class="interest-chip${primary ? " is-primary" : ""}">${escapeHtml(topic)}</span></h3><div class="interest-row-cards">${row.map(card).join("")}</div></div>`;
   }).join("");
 }
 
