@@ -596,3 +596,15 @@ body[data-page="map"] .xi-find { display: none; }
   body[data-page="map"] .canvas:not(.xi-find-open) .layerbar { display: none !important; }
   body[data-page="map"] .canvas.xi-find-open .layerbar { order: -1 !important; margin: 8px 0 0 !important; }
 }
+
+/* Phones and tablets: the small tool buttons (Map search, Find, People search,
+   Filters) get the same light grey frame as the level buttons, cards and tabs
+   around them, instead of a black one. Open/on states stay black. */
+@media (max-width: 900px) {
+  body[data-page="map"] .xi-map-searchbtn,
+  body[data-page="map"] .xi-find,
+  body[data-page="people"] .xi-dir-searchbtn,
+  body[data-page="people"] .xi-filters-btn:not([hidden]) { border-color: var(--line, #e5e5e5) !important; }
+  body[data-page="map"] .xi-find[aria-expanded="true"], body[data-page="map"] .xi-find.is-on,
+  body[data-page="people"] .xi-filters-btn[aria-expanded="true"] { border-color: #000 !important; }
+}
