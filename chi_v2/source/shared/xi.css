@@ -459,3 +459,8 @@ body[data-page="my"] main.my .tabs [role="tab"]::after { height: 3px !important;
   body[data-page="my"] .my-int:hover { background: #f2f2f2; }
 }
 @media (min-width: 901px) { body[data-page="my"] main.my .my-lede a { font-size: var(--fs-2) !important; } }
+
+/* My: the text links ("Open in Program", "Browse Program →", and the same
+   links on the Papers / People tabs) use the site's link weight, 500 (was 700),
+   with the 1px underline used by the other pages' links. */
+body[data-page="my"] main.my #app a, body[data-page="my"] main.my .panel-foot a { font-weight: 500 !important; text-decoration-thickness: 1px !important; text-underline-offset: 3px; }
