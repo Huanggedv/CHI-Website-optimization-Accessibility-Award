@@ -820,3 +820,7 @@ body[data-page="program"] .card-cover::after { background: linear-gradient(180de
 
 /* Program: no green "today" dot on the date tabs (kept for screen readers) */
 body[data-page="program"] .date-slider .today-dot { width: 1px !important; height: 1px !important; overflow: hidden !important; clip-path: inset(50%) !important; background: none !important; }
+
+/* Tab bar: the My count sits in the same spot on every page (Program's own
+   styles pushed it to the right edge) */
+body.chi-shell-body .chi-tabbar .chi-badge { left: calc(50% + 8px) !important; right: auto !important; }
