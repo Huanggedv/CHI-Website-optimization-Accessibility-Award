@@ -698,3 +698,10 @@
   });
   renderSelectionSurface();
 })();
+
+/* Program: full session title as a tooltip on the one-line card titles */
+(function () {
+  if (document.body.getAttribute('data-page') !== 'program') return;
+  function tip() { document.querySelectorAll('.session-card .card-open').forEach(function (b) { if (b.title !== b.textContent) b.title = b.textContent; }); }
+  new MutationObserver(tip).observe(document.body, { childList: true, subtree: true }); tip();
+})();
