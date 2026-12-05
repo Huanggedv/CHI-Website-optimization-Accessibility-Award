@@ -197,7 +197,12 @@ body.chi-shell-body #recommendation-catalog-title.page-hero-title {
 .recommendation-filter-bar label::after { content: ""; position: absolute; right: 14px; bottom: 19px; width: 7px; height: 7px; border-right: 1.5px solid var(--ink); border-bottom: 1.5px solid var(--ink); transform: rotate(45deg); pointer-events: none; }
 .recommendation-filter-bar select { width: 100%; min-height: 44px; padding: 0 24px 0 12px; appearance: none; -webkit-appearance: none; border: 1px solid var(--line); color: var(--ink); background: #fff; text-transform: none; letter-spacing: 0; }
 .recommendation-filter-bar button { min-height: 44px; }
-.rec-filter-toolbar { display: flex; justify-content: flex-end; border-bottom: 1px solid var(--line); }
+.rec-filter-toolbar { display: flex; align-items: center; gap: 12px; border-bottom: 1px solid var(--line); }
+.rec-filter-title { flex: 1; min-width: 0; }
+.rec-filter-title .alphabet-heading { margin: 0; padding: 0; border: 0; line-height: 1.2; }
+.rec-filter-title .interest-chip { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rec-filter-toolbar .rec-filter-trigger { flex: none; }
+body[data-page="people"] .recommendation-controls + .recommendation-section.recommendation-content-section { padding-top: 12px !important; }
 .rec-filter-trigger { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 8px; border: 0; background: transparent; color: var(--ink); font: 500 var(--fs-2)/1 var(--sans); cursor: pointer; }
 .rec-filter-trigger[aria-expanded="true"] { background: var(--soft); }
 .rec-filter-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
@@ -659,7 +664,6 @@ main { padding-bottom: 96px; }
   .compare-bar { bottom: calc(76px + env(safe-area-inset-bottom)) !important; }
   /* Discover */
   .recommendation-controls { padding: 0 !important; border: 0 !important; }
-  body[data-page="people"] .recommendation-controls + .recommendation-section.recommendation-content-section { padding-top: 20px !important; }
   /* one row: three selects, plus a small clear button only while a filter is set */
   .recommendation-filter-bar, .catalog-filter-bar { grid-template-columns: minmax(0,1.1fr) minmax(0,1fr) minmax(0,1fr) 40px !important; gap: 6px !important; padding: 0 !important; border: 0 !important; }
   .recommendation-filter-bar.is-idle { grid-template-columns: minmax(0,1.1fr) minmax(0,1fr) minmax(0,1fr) !important; }
@@ -827,7 +831,7 @@ main { padding-bottom: 96px; }
           </section>
 
           <section class="recommendation-controls" aria-label="Recommendation filters">
-            <div class="rec-filter-toolbar"><button id="recFilterTrigger" class="rec-filter-trigger" type="button" aria-haspopup="dialog" aria-controls="recFilterDialog" aria-expanded="false"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg><span>Filters</span><span id="recFilterCount"></span></button></div>
+            <div class="rec-filter-toolbar"><div id="recFilterTopicTitle" class="rec-filter-title"></div><button id="recFilterTrigger" class="rec-filter-trigger" type="button" aria-haspopup="dialog" aria-controls="recFilterDialog" aria-expanded="false"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg><span>Filters</span><span id="recFilterCount"></span></button></div>
             <div id="recFilterChips" class="rec-filter-chips"></div>
             <dialog id="recFilterDialog" class="rec-filter-dialog" aria-labelledby="recFilterTitle">
               <form id="recFilterForm">
@@ -2071,7 +2075,10 @@ function renderRecommendations() {
   $("#recommendedPeopleGrid").className = "interest-rows";
   $("#recommendedContentGrid").className = "interest-rows";
   $("#recommendedPeopleGrid").innerHTML = peopleRows || `<div class="recommendation-empty">No people match the current research topic.</div>`;
-  $("#recommendedContentGrid").innerHTML = contentRows || `<div class="recommendation-empty">No content matches the current filters.</div>`;
+  const contentGrid = $("#recommendedContentGrid");
+  contentGrid.innerHTML = contentRows || `<div class="recommendation-empty">No content matches the current filters.</div>`;
+  const firstTopic = $(".interest-row-label", contentGrid);
+  $("#recFilterTopicTitle").replaceChildren(...(firstTopic ? [firstTopic] : []));
   const contentMore = $("#moreRecommendationContent");
   contentMore.hidden = contentResults.length <= 3;
   contentMore.innerHTML = `More <span aria-hidden="true">→</span>`;
