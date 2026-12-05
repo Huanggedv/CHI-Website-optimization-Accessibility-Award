@@ -381,7 +381,6 @@ body[data-page="people"] .filter-section.compact #clearFilters { min-height: 0; 
   body[data-page="people"] .directory-tabs { margin-bottom: 0 !important; }
   body[data-page="people"] .xi-dir-searchbtn { width: 40px; height: 40px; }
   body[data-page="people"] .search-panel .search-box { height: 40px; }
-  body.xi-dir-searching[data-page="people"] .directory-tabs-row .directory-tabs { display: none !important; }
   body[data-page="people"] .filter-section.compact { grid-template-columns: 1fr; }
   body[data-page="people"] .filter-section.compact #clearFilters { justify-self: start; height: 36px; font-size: var(--fs-2); }
 }
@@ -485,3 +484,81 @@ body[data-page="program"] .start-page .timeline-fold button > span { text-decora
    row has one line of content, so it doesn't need a full row's bottom space) */
 body[data-page="program"] .start-page .timeline-fold { padding-bottom: 0; }
 body[data-page="program"] .start-page .timeline-fold button { text-decoration: none; }
+
+/* ================= Phones and tablets: less crowded (UI review, Dec 2026) ================= */
+@media (max-width: 900px) {
+  /* 1. Ask CHI sits in the top bar, left of the menu button (44px square), so it
+     no longer floats over cards and their "+" buttons. */
+  body.chi-shell-body .chat-launcher:not(.is-open) { position: fixed !important; top: 7px !important; bottom: auto !important; right: 68px !important; z-index: 96 !important; min-height: 0 !important; max-height: 44px;
+    width: 44px !important; height: 44px !important; min-width: 0 !important; padding: 0 !important; display: grid !important; place-items: center; box-shadow: none !important; }
+
+  body.chi-shell-body .chat-launcher:not(.is-open) > span:last-child { position: absolute !important; width: 1px !important; height: 1px !important; overflow: hidden !important; clip: rect(0 0 0 0) !important; white-space: nowrap !important; }
+
+  /* 3. Interests only on My (and the profile); not on Program, People or Recommendations */
+  body[data-page="program"] .date-row > .interest-button,
+  body[data-page="people"] #editInterests,
+  body[data-page="people"] #editRecommendationInterests,
+  body[data-page="people"] #editCatalogInterests { display: none !important; }
+
+  /* 5. Every page shows its title (40px), like My and the photo pages */
+  body[data-page="people"]:not(.people-related-view) #page-title,
+  body[data-page="people"] #recommendations-title { position: static !important; width: auto !important; height: auto !important; margin: 0 !important; overflow: visible !important; clip: auto !important; white-space: normal !important; }
+  body[data-page="map"] .xi-map-head .xi-page-title { position: static !important; width: auto !important; height: auto !important; margin: 0 !important; overflow: visible !important; clip: auto !important; white-space: nowrap !important; font-size: var(--fs-8) !important; }
+  body[data-page="map"] .xi-map-tools { flex: none !important; }
+  body[data-page="map"] .xi-map-head { justify-content: space-between; }
+  body.xi-map-searching[data-page="map"] .xi-map-head .xi-page-title { display: none; }
+  body.xi-map-searching[data-page="map"] .xi-map-tools { flex: 1 !important; }
+  body[data-page="people"] #peopleView .hero { padding-top: 20px !important; padding-bottom: 12px !important; }
+  body[data-page="people"] .recommendation-hero { padding: 20px 0 16px !important; }
+  body[data-page="people"] .recommendation-hero-grid { justify-content: flex-start !important; }
+
+  /* 7. Touch targets of at least 44px (visible size unchanged where it is a small icon) */
+  body[data-page="awards"] .aw-add, body[data-page="people"] .select-person, body[data-page="people"] .select-content { overflow: visible; }
+  body[data-page="awards"] .aw-add::before, body[data-page="people"] .select-person::before, body[data-page="people"] .select-content::before { content: ''; position: absolute; inset: -6px; }
+  body[data-page="people"] .select-person, body[data-page="people"] .select-content { position: absolute; }
+  body[data-page="map"] .xi-map-tools .seg { height: 44px !important; padding: 0 !important; }
+  body[data-page="map"] .xi-map-tools .seg button { height: 44px !important; }
+  body[data-page="people"] .filter-chip { min-height: 44px !important; }
+  body[data-page="program"] .start-page .timeline-fold button { padding-block: 13px !important; margin-top: -5px !important; }
+  body[data-page="program"] .start-page .timeline a { padding-block: 12px; }
+
+  /* 8. Tab bar labels fit ("Recommended" was cut) */
+  .chi-tabbar a { padding: 0 !important; }
+  .chi-tabbar a span:not(.chi-badge) { letter-spacing: -0.02em; }
+}
+
+/* 4. Photo headers on phones: 180px instead of 260px (Program, Awards, Accessibility) */
+@media (max-width: 600px) {
+  :root { --xi-hero-h: 180px; }
+  body[data-page="program"] .start-page .next-up, body[data-page="program"] .start-page .next-up.has-cover, body[data-page="program"] .start-page .next-up.is-empty { min-height: var(--xi-hero-h) !important; padding-top: 56px !important; }
+  /* Awards: the numbers go under the photo, on white */
+  body[data-page="awards"] .awards-photo { height: auto !important; overflow: visible !important; background: #fff !important; }
+  body[data-page="awards"] .awards-photo > img, body[data-page="awards"] .awards-photo > div[aria-hidden="true"] { bottom: auto !important; height: var(--xi-hero-h) !important; }
+  body[data-page="awards"] .awards-photo > div:last-child { position: relative !important; }
+  body[data-page="awards"] .awards-photo > div:last-child > div { display: grid !important; grid-template-rows: calc(var(--xi-hero-h) - var(--xi-hero-pb)) auto; gap: 0 !important; padding: 0 var(--xi-hero-x) 0 !important; }
+  body[data-page="awards"] #awards-title { grid-row: 1; align-self: end; }
+  body[data-page="awards"] .awards-photo > div:last-child > div > div { grid-row: 2; margin-top: calc(var(--xi-hero-pb) + 16px); padding: 0 !important; color: #333 !important; }
+  body[data-page="awards"] .awards-photo > div:last-child > div > div b { color: #000 !important; }
+  /* 6. Accessibility "Your requests": one row per request, status on the right */
+  body[data-page="accessibility"] ol[aria-label="Your requests and their status"] { grid-template-columns: 1fr !important; gap: 14px !important; }
+  body[data-page="accessibility"] ol[aria-label="Your requests and their status"] > li { display: grid !important; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 12px !important; align-items: center; }
+  body[data-page="accessibility"] ol[aria-label="Your requests and their status"] > li > span:first-child { grid-column: 1 / -1; height: 3px !important; }
+  body[data-page="accessibility"] ol[aria-label="Your requests and their status"] > li > span:last-child { margin-top: 0 !important; justify-self: end; }
+}
+
+/* 2. People on phones and tablets: filters behind one button (shared/xi.js) */
+body[data-page="people"] .xi-filters-btn { display: none; }
+@media (max-width: 900px) {
+  body[data-page="people"] .xi-filters-btn:not([hidden]) { display: inline-flex; align-items: center; gap: 6px; flex: none; margin-left: auto; height: 44px; padding: 0 12px; border: 1px solid #000; background: transparent; color: #000; font: 500 var(--fs-2)/1 var(--sans); cursor: pointer; }
+  body[data-page="people"] .xi-filters-btn svg { width: 16px; height: 16px; }
+  body[data-page="people"] .xi-filters-btn[aria-expanded="true"] { background: #000; color: #fff; }
+  body[data-page="people"] .xi-filters-count:empty { display: none; }
+  body[data-page="people"] .xi-filters-count { min-width: 18px; padding: 1px 5px; background: #f2f2f2; color: #000; font-size: var(--fs-1); text-align: center; }
+  body[data-page="people"] .directory:not(.xi-filters-open) > .filter-section { display: none !important; }
+  body[data-page="people"] .directory.xi-filters-open > .filter-section:first-of-type { margin-top: 12px !important; }
+  body.xi-rail-off .alphabet-rail { opacity: 0 !important; pointer-events: none !important; }
+  /* the search field takes the title row while open */
+  body.xi-dir-searching[data-page="people"] #peopleView .hero-grid > div:first-child { display: none !important; }
+  body.xi-dir-searching[data-page="people"] .xi-people-tools { flex: 1; }
+  body[data-page="people"] .xi-people-tools { margin-left: auto; }
+}

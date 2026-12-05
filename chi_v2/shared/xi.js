@@ -195,8 +195,17 @@
   var ICON_SEARCH = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>';
   var ICON_CLOSE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>';
   var btn, tools, pp, ap, interests;
+  var phone = window.matchMedia('(max-width: 900px)');
   function place() {
     if (!interests || !interests.parentNode) return;
+    /* phones: Interests is hidden there (shared/xi.css), so search sits in the
+       title row on its own */
+    if (phone.matches) {
+      var grid = document.querySelector('#peopleView .hero-grid');
+      if (grid && tools.parentNode !== grid) grid.appendChild(tools);
+      if (btn.parentNode !== tools || tools.lastElementChild !== btn) { tools.appendChild(pp); tools.appendChild(ap); tools.appendChild(btn); }
+      return;
+    }
     var host = interests.parentNode;
     if (host.classList.contains('hero-grid')) { tools.appendChild(interests); host = tools; if (!tools.parentNode) document.querySelector('#peopleView .hero-grid').appendChild(tools); }
     if (interests.previousElementSibling !== ap) { host.insertBefore(pp, interests); host.insertBefore(ap, interests); }
@@ -240,6 +249,7 @@
     /* a search set by the page (e.g. clicking an affiliation) opens the field */
     function sync() { if (!isOpen() && current() && current().value) setOpen(true); }
     new MutationObserver(function () { place(); sync(); }).observe(document.getElementById('peopleView') || document.body, { childList: true, subtree: true });
+    phone.addEventListener('change', place);
     sync();
   }
   setup();
@@ -309,4 +319,68 @@
   }
   new MutationObserver(sync).observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['aria-expanded'] });
   sync();
+})();
+
+/* People on phones and tablets: the two filter rows (Explore across,
+   Relationship) and Clear filters fold behind one "Filters" button at the right
+   end of the People / Affiliations row; the button shows how many filters are
+   set. The A–Z rail appears only once the list reaches the top, so it no
+   longer sits over the filters. */
+(function () {
+  if (document.body.getAttribute('data-page') !== 'people') return;
+  var phone = window.matchMedia('(max-width: 900px)');
+  /* "Filters" in the site's languages (added to the page's dictionaries) */
+  var FILTERS = { 'zh-Hans': '筛选', 'zh-Hant': '篩選', ja: 'フィルター', ko: '필터', es: 'Filtros', fr: 'Filtres', de: 'Filter', it: 'Filtri', pt: 'Filtros', ru: 'Фильтры', ar: 'عوامل التصفية', hi: 'फ़िल्टर', id: 'Filter', tr: 'Filtreler', vi: 'Bộ lọc' };
+  var label;
+  function addWords() {
+    var all = window.CHI_I18N || {}, added = false;
+    Object.keys(FILTERS).forEach(function (k) { if (all[k] && all[k].t && !all[k].t.Filters) { all[k].t.Filters = FILTERS[k]; added = true; } });
+    if (added && label) { label.nodeValue = label.nodeValue === 'Filters' ? 'Filters ' : 'Filters'; }   /* a new value makes the translator look again */
+  }
+  var btn, count;
+  function setup() {
+    var row = document.getElementById('directoryTabsRow'), dir = document.querySelector('.directory');
+    if (!row || !dir || btn) return;
+    btn = document.createElement('button');
+    btn.type = 'button'; btn.className = 'xi-filters-btn';
+    btn.setAttribute('aria-expanded', 'false');
+    btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg>';
+    label = document.createTextNode('Filters ');
+    btn.appendChild(label);
+    count = document.createElement('span'); count.className = 'xi-filters-count';
+    btn.appendChild(count);
+    row.appendChild(btn);
+    btn.addEventListener('click', function () {
+      var open = !dir.classList.contains('xi-filters-open');
+      dir.classList.toggle('xi-filters-open', open);
+      btn.setAttribute('aria-expanded', String(open));
+    });
+    sync();
+    new MutationObserver(sync).observe(dir, { childList: true, subtree: true, attributes: true, attributeFilter: ['class', 'aria-selected'] });
+  }
+  function sync() {
+    if (!btn) return;
+    var n = 0;
+    ['topicFilters', 'relationFilters'].forEach(function (id) {
+      var r = document.getElementById(id), a = r && r.querySelector('.filter-chip.active');
+      if (a && a !== r.firstElementChild) n++;
+    });
+    var txt = n ? String(n) : '';
+    if (count.textContent !== txt) count.textContent = txt;
+    var aff = document.getElementById('affiliationsTab');
+    var onPeople = !(aff && aff.getAttribute('aria-selected') === 'true');
+    if (btn.hidden === onPeople) btn.hidden = !onPeople;
+  }
+  /* A–Z rail: shown once the list is at the top of the screen */
+  function rail() {
+    var list = document.getElementById('peopleGrid') || document.querySelector('.directory-results');
+    var off = phone.matches && list && list.getBoundingClientRect().top > 140;
+    document.body.classList.toggle('xi-rail-off', !!off);
+  }
+  setup(); addWords();
+  var tries = 0, t = setInterval(function () { addWords(); if (++tries > 40) clearInterval(t); }, 250);
+  window.addEventListener('chi-store', function () { setTimeout(addWords, 300); });
+  window.addEventListener('scroll', rail, { passive: true });
+  window.addEventListener('resize', rail);
+  setTimeout(rail, 300);
 })();
