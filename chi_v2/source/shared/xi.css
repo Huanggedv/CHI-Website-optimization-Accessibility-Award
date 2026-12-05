@@ -695,3 +695,37 @@ body[data-page="program"] .date-slider .today-dot { position: absolute !importan
   body[data-page="my"] .xi-swipe-del { position: absolute; top: 0; bottom: 0; left: 100%; width: 88px; border: 0; border-radius: 0; color: #fff; background: #000; font: 600 var(--fs-3)/1 var(--sans); cursor: pointer; }
 }
 @media (min-width: 901px) { body[data-page="my"] .xi-swipe-del { display: none; } }
+
+/* ===== Corner radius, site-wide: two steps, kept small =====
+   8px  cards and large boxes
+   4px  buttons, inputs, chips, tags
+   12px top corners of the phone bottom sheet
+   Kept square: heroes, page frame, segmented switches (date, Map/List,
+   Awards type/view), dividers, the A–Z active letter. Round things
+   (avatars, Ask CHI, timeline dots) are untouched. */
+.session-card, .detail-session-card, .person-card, .affiliation-card,
+.content-recommendation-card, .aw-card, .ui-card, .statement-box, .glass,
+.saved-empty, .empty, p.empty, .map-level-list, .layerbar, .floorbar,
+.save-dialog, .mp-panel, .search-panel, .xi-find-panel, .nextchip {
+  border-radius: 8px !important;
+}
+.session-card, .detail-session-card, .ui-card, .glass, .aw-card, .content-recommendation-card { overflow: hidden; }
+.session-card .card-cover { border-radius: 7px !important; }
+
+button.plan-toggle, .save-toggle, .pdf-link, .program-search, .program-search input,
+.select-person, .select-content, .close-button, .secondary-button, .filter-chip,
+.xi-dir-searchbtn, .xi-map-searchbtn, .xi-find, .interest-button, .interest-bar,
+.my-int, .chi-me-signup, .chi-disp, .aw-add, .allbtn, .acc-icons li, li[class^="acc-"],
+.status-badge, .card-status, .badge, .ptag, .person-card-tag, .xi-aff-count,
+.toast, .xi-swipe-del, .btn, .chip, label.opt,
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), select, textarea,
+.xi-sheet .filter-chip, .xi-sheet button:not(.xi-sheet-close),
+.need-filters button, body[data-page="awards"] label:has(input[type="search"]) {
+  border-radius: 4px !important;
+}
+@media (max-width: 900px) {
+  .xi-sheet:not([hidden]) { border-radius: 12px 12px 0 0 !important; border-top: 0 !important; }
+}
+/* stay square */
+.date-slider, .date-slider *, .aw-types, .aw-types *, .aw-view, .aw-view *,
+.alphabet-rail button, .page-hero, .detail-hero { border-radius: 0 !important; }
