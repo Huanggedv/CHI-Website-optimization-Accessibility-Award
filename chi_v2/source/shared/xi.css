@@ -861,3 +861,6 @@ body[data-page="people"] .content-recommendation-card .acc-icons { display: none
    lime bars, the same as the round launcher */
 body.chi-shell-body .assistant-mark { width: 32px !important; height: 32px !important; padding: 8px 7px !important; border-radius: 50% !important; background: #000 !important; box-sizing: border-box; }
 body.chi-shell-body .assistant-mark i { background: #D8FE5C !important; }
+
+/* My: "Edit profile" / "Create your profile" without an underline */
+body[data-page="my"] .my-me-links a, body[data-page="my"] .my-me-edit, body[data-page="my"] .my-lede a { text-decoration: none !important; border-bottom: 0 !important; }
