@@ -653,3 +653,7 @@ body[data-page="people"] .affiliation-card > p { grid-column: 1 / -1; }
 body[data-page="people"] .xi-aff-count { grid-column: 2; grid-row: 1; display: inline-flex; align-items: center; gap: 4px; height: 24px; padding: 0 8px; margin-top: 2px; background: #f2f2f2; color: #000; font: 500 var(--fs-2)/1 var(--mono, ui-monospace, monospace); white-space: nowrap; }
 body[data-page="people"] .xi-aff-count svg { width: 14px; height: 14px; }
 .xi-sr { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* My on phones: no Interests link either (interests are edited on the profile
+   page, reached by Edit profile) */
+@media (max-width: 900px) { body[data-page="my"] .my-int { display: none !important; } }
