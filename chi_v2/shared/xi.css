@@ -657,3 +657,8 @@ body[data-page="people"] .xi-aff-count svg { width: 14px; height: 14px; }
 /* My on phones: no Interests link either (interests are edited on the profile
    page, reached by Edit profile) */
 @media (max-width: 900px) { body[data-page="my"] .my-int { display: none !important; } }
+
+/* Session page: no line under the last info row (Access) above "Add to My
+   plan", and no line above the first paper; the lines between papers stay */
+body[data-page="program"] .detail-meta dl > div:last-child { border-bottom: 0 !important; }
+body[data-page="program"] .contents-list > .content-item:first-of-type { border-top: 0 !important; padding-top: 0 !important; }
