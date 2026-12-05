@@ -634,7 +634,6 @@ body { font-variant-numeric: tabular-nums; }
 /* Program: hero → (now strip) → day tabs → content */
 .now-wrap, .date-nav-wrap { margin-top: var(--space-block) !important; }
 .start-page .start-body { padding-top: var(--space-block) !important; padding-bottom: var(--space-section) !important; }
-.start-page .timeline-slot { padding-top: calc(var(--space-block) / 2) !important; padding-bottom: calc(var(--space-block) / 2) !important; }
 /* Program (classic view) and session page */
 .program-content { padding-top: var(--space-block) !important; padding-bottom: var(--space-section) !important; }
 .detail-layout { padding-top: var(--space-section) !important; padding-bottom: var(--space-section) !important; }

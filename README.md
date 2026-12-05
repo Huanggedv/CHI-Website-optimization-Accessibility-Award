@@ -12,7 +12,7 @@ No sign-in is needed. Open the link, pick a language and go through the short we
 | Page | What it does |
 | --- | --- |
 | Welcome | Four-step setup: name and language, role, interests, access needs. Everything after it is tailored to these answers. |
-| Program | Full schedule in two layouts (Day timeline / Classic list), search, filters, session and paper details, add to plan. Includes **Ask CHI**, a site-aware assistant. |
+| Program | Full schedule with a time rail and classic session cards, search, filters, session and paper details, add to plan. Includes **Ask CHI**, a site-aware assistant. |
 | Map | Floor plans for every level of the venue, room search, quiet rooms, accessible restrooms, elevators, prayer and lactation rooms, step-free routes and crowding. |
 | People | Speakers and authors A–Z (a vertical letter index on phones), with recommendations matched to your interests. Save people to meet. |
 | Recommended | Sessions and papers picked from your interests and plan. |

@@ -33,7 +33,6 @@ export function SessionDetail({ session, onBack, onGo, topic, onTopic }: { sessi
   return (
     <main className="detail-page">
       <header className={`detail-hero ${cover ? 'has-cover' : ''}`} style={cover ? ({ '--cover': `url("${cover}")` } as CSSProperties) : undefined}>
-        {/* Back link and the Day/Classic switch sit on the photo itself, not in a separate strip. */}
         <div className="detail-hero-top shell">
           {fromRecommendations
             ? <button type="button" className="back-button" onClick={backToRecommendations}><span aria-hidden="true">←</span> Recommended</button>

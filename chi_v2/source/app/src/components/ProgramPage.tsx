@@ -1,10 +1,11 @@
 import { useEffect, useMemo, useState } from 'react'
 import type { Interest } from '../data/interests'
-import { sessions } from '../data/sessions'
+import { conferenceDays, sessions } from '../data/sessions'
 import { getSessionsByTopic } from '../lib/relevance'
 import { searchProgram } from '../lib/search'
 import type { Route } from '../lib/route'
-import { ProgramTimeline } from './StartPage'
+import { DateNavigation } from './DateNavigation'
+import { ProgramSchedule } from './ProgramSchedule'
 
 interface Props {
   selectedDate: string
@@ -71,14 +72,15 @@ export function ProgramPage(props: Props) {
           )}
         </section>
       ) : (
-        <ProgramTimeline
-          selectedDate={props.selectedDate}
-          onSelectDate={props.onSelectDate}
-          interests={props.interests}
-          onOpenInterests={props.onOpenInterests}
-          onGo={props.onGo}
-          markedDates={markedDates}
-        />
+        <>
+          <div className="date-nav-wrap date-row shell">
+            <DateNavigation days={conferenceDays} selectedDate={props.selectedDate} onSelect={props.onSelectDate} markedDates={markedDates} />
+            <button type="button" className="interest-button" onClick={props.onOpenInterests}>
+              <span aria-hidden="true">◎</span> <span className="interest-label">Interests</span> <span className="interest-count">{props.interests.length}</span>
+            </button>
+          </div>
+          <ProgramSchedule key={props.selectedDate} date={props.selectedDate} topic={props.topic} onGo={props.onGo} />
+        </>
       )}
     </main>
   )

@@ -677,7 +677,7 @@
   if (motionOK()) { document.documentElement.classList.add('chi-entering'); setTimeout(function () { document.documentElement.classList.remove('chi-entering'); }, 1400); }
 
   // Press: buttons and cards give a little under the finger, then spring back.
-  var PRESS = 'button, [role="tab"], [role="button"], a, .session-card, .slot-card, .person-card, .content-recommendation-card, .recommendation-person-card';
+  var PRESS = 'button, [role="tab"], [role="button"], a, .session-card, .person-card, .content-recommendation-card, .recommendation-person-card';
   var pressed = null;
   function pressTarget(t) {
     var el = t && t.closest && t.closest(PRESS);
@@ -749,7 +749,7 @@
   function tourSteps() {
     var p = profile() || {};
     return [
-      { sel: '.slot-card||.slot-open', title: 'Open a session', body: 'See its papers, then add it to My plan. What’s on now is always at the top.' },
+      { sel: '.schedule-row .session-card.status-live||.schedule-row .session-card', title: 'Open a session', body: 'See its papers, then add it to My plan. What’s on now is always at the top.' },
       { sel: '.room-link', title: 'Find the room', body: 'Room names open the Map with that room highlighted.' },
       // Phones: People and My are in the bottom tab bar (the sidebar is closed), so the spotlight goes there.
       { sel: '.chi-side [data-nav="people"]||.chi-tabbar [data-nav="people"]||.chi-menu', title: 'Meet people', body: peopleLine(p.role) + ' Recommendations follow your interests.' },
@@ -839,7 +839,7 @@
     if (want) history.replaceState(null, '', location.pathname + location.hash);
     var tries = 0;
     (function wait() {   // Program is React: wait until the first session card exists.
-      if (document.querySelector('.slot-card, .slot-open')) setTimeout(startTour, 400);
+      if (document.querySelector('.schedule-row .session-card')) setTimeout(startTour, 400);
       else if (++tries < 40) setTimeout(wait, 100);
     })();
   }
