@@ -441,3 +441,21 @@ body[data-page="accessibility"] #steps-h { margin-bottom: 24px !important; }
    (the tabs say so already); with something planned the Next bar still shows. */
 body[data-page="my"] main.my .next.is-empty { display: none !important; }
 body[data-page="my"] main.my .next.is-empty + .box { margin-top: 0 !important; }
+
+/* My tabs (Plan / Papers / People) match People's tabs (People / Affiliations):
+   same weight (500, was 700), padding 12px 18px, normal line height, 3px
+   underline (was 2px), no gap between tabs. */
+body[data-page="my"] main.my .tabs { gap: 0 !important; }
+body[data-page="my"] main.my .tabs [role="tab"] { font-weight: 500 !important; padding: 12px 18px !important; line-height: normal !important; }
+body[data-page="my"] main.my .tabs [role="tab"]::after { height: 3px !important; bottom: -1px; }
+/* My's Interests button on desktop matches People's: black text, no
+   underline, 13px label (500), 13px icon, black count. Phones keep the small
+   grey link that every page uses there. */
+@media (min-width: 901px) {
+  body[data-page="my"] .my-int { color: #000 !important; gap: 8px; }
+  body[data-page="my"] .my-int > span:first-child { font-size: var(--fs-2) !important; color: #000 !important; }
+  body[data-page="my"] .my-int .my-int-label { text-decoration: none !important; font-size: var(--fs-2) !important; font-weight: 500 !important; color: #000 !important; }
+  body[data-page="my"] .my-int .my-int-count { color: #000 !important; font-weight: 500 !important; }
+  body[data-page="my"] .my-int:hover { background: #f2f2f2; }
+}
+@media (min-width: 901px) { body[data-page="my"] main.my .my-lede a { font-size: var(--fs-2) !important; } }
