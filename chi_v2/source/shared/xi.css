@@ -856,3 +856,8 @@ body[data-page="people"] .person-card .go-arrow { display: none !important; }
 
 /* Recommendations: no arrow and no access-match icon on the cards */
 body[data-page="people"] .content-recommendation-card .acc-icons { display: none !important; }
+
+/* Ask CHI mark everywhere (panel header, open launcher): a black circle with
+   lime bars, the same as the round launcher */
+body.chi-shell-body .assistant-mark { width: 32px !important; height: 32px !important; padding: 8px 7px !important; border-radius: 50% !important; background: #000 !important; box-sizing: border-box; }
+body.chi-shell-body .assistant-mark i { background: #D8FE5C !important; }
