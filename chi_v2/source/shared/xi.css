@@ -827,3 +827,18 @@ body.chi-shell-body .chi-tabbar .chi-badge { left: calc(50% + 8px) !important; r
 
 /* Program: no "Up next" tag on cards (Happening now stays) */
 body[data-page="program"] .status-badge.card-status.next { display: none !important; }
+
+/* Program: every session card the same — title on one line (…), one meta
+   line, same height; the Happening now tag sits in the top-left corner so it
+   adds no height. Full title stays available to screen readers and on hover. */
+body[data-page="program"] .session-card .card-cover h3 { min-width: 0; }
+body[data-page="program"] .session-card .card-cover h3 .card-open { display: block; max-width: 100%; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+body[data-page="program"] .session-card .card-cover .card-meta { flex-wrap: nowrap; min-width: 0; }
+body[data-page="program"] .session-card .card-cover .card-meta > div { min-width: 0; }
+body[data-page="program"] .session-card .card-cover .card-meta > div:last-child dd, body[data-page="program"] .session-card .card-cover .card-meta .room-link { display: block; max-width: 100%; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+body[data-page="program"] .session-card .card-cover .card-meta > div:first-child dd { white-space: nowrap; }
+body[data-page="program"] .session-card .card-cover .card-status { position: absolute !important; top: 16px; left: 22px; margin: 0 !important; }
+@media (max-width: 640px) {
+  body[data-page="program"] .session-card .card-cover { height: 164px; min-height: 164px !important; padding-top: 16px !important; }
+  body[data-page="program"] .session-card .card-cover .card-status { left: 12px; top: 12px; }
+}
