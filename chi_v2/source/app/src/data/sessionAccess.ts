@@ -18,7 +18,7 @@ export const sessionAccess: Record<string, SessionAccess> = {
   'tangible-futures': A(false, false, false, ['loud']),
   'community-moderation': A(true, true, true),
   'wellbeing-boundaries': A(true, false, true),
-  'creative-tools': A(false, false, false),
+  'creative-tools': A(false, true, true),
   'robots-in-public': A(true, false, true),
   'learning-together': A(true, true, true),
   'healthcare-handoffs': A(true, false, false),
