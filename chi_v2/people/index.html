@@ -164,8 +164,16 @@ body.chi-shell-body #recommendation-catalog-title.page-hero-title {
 
 .affiliation-card { padding: 22px; border: 1px solid var(--line); background: #fff; }
 .affiliation-card h3 { margin: 0; font-size: var(--fs-5); }
-.affiliation-card p { color: var(--muted); font-size: var(--fs-2); line-height: 1.55; }
-.affiliation-card button { padding: 0; border: 0; color: var(--purple-strong); background: transparent; font-weight: 500; cursor: pointer; }
+.affiliation-card p {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: var(--fs-2);
+  line-height: 1.55;
+}
 .empty-state { padding: 54px; margin-top: 18px; text-align: center; border: 1px dashed #cccccc; background: #fafafa; }
 .empty-state h3 { margin: 0; }
 .empty-state p { color: var(--muted); }
@@ -1850,11 +1858,8 @@ function renderAffiliations() {
   }).filter(group => fuzzyTextMatch([group.name, ...group.topics].join(" "), query)).sort((a, b) => a.name.localeCompare(b.name));
   const alphabeticalGroups = groupByAlphabet(groups, group => group.name);
   $("#affiliationSummary").innerHTML = `<strong>${groups.length} ${query ? "matches" : "affiliations"}</strong>`;
-  affiliationGrid.innerHTML = alphabeticalGroups.map(([letter, members]) => `<section class="alphabet-group" id="affiliations-letter-${letter}" data-letter="${letter}" aria-labelledby="affiliations-heading-${letter}"><h3 class="alphabet-heading" id="affiliations-heading-${letter}">${letter}</h3><div class="affiliation-grid-group">${members.map(group => `<article class="affiliation-card"><h3>${escapeHtml(group.name)}</h3><p>${group.members.length} ${group.members.length === 1 ? "person" : "people"} · ${group.topics.map(escapeHtml).join(" · ")}</p><button type="button" data-affiliation="${escapeHtml(group.name)}">View related people</button></article>`).join("")}</div></section>`).join("");
+  affiliationGrid.innerHTML = alphabeticalGroups.map(([letter, members]) => `<section class="alphabet-group" id="affiliations-letter-${letter}" data-letter="${letter}" aria-labelledby="affiliations-heading-${letter}"><h3 class="alphabet-heading" id="affiliations-heading-${letter}">${letter}</h3><div class="affiliation-grid-group">${members.map(group => `<article class="affiliation-card"><h3>${escapeHtml(group.name)}</h3><p>${group.members.length} ${group.members.length === 1 ? "person" : "people"}${group.topics.length ? " · " + group.topics.map(escapeHtml).join(" · ") : ""}</p></article>`).join("")}</div></section>`).join("");
   affiliationEmptyState.hidden = groups.length > 0 || state.tab !== "affiliations";
-  $$('[data-affiliation]', affiliationGrid).forEach(button => button.addEventListener("click", () => {
-    state.tab = "people"; state.query = button.dataset.affiliation; $("#searchInput").value = state.query; setTab("people"); renderPeople();
-  }));
   if (state.tab === "affiliations") renderAlphabetRail(alphabeticalGroups.map(([letter]) => letter));
 }
 
