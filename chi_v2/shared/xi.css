@@ -866,3 +866,4 @@ body.chi-shell-body .assistant-mark i { background: #D8FE5C !important; }
 body[data-page="my"] .my-me-links a, body[data-page="my"] .my-me-edit, body[data-page="my"] .my-lede a { text-decoration: none !important; border-bottom: 0 !important; }
 /* My: room links on the rows and "Browse Program →" without an underline */
 body[data-page="my"] .rows .row a[href^="../map/"], body[data-page="my"] .panel-foot a { text-decoration: none !important; border-bottom: 0 !important; }
+body[data-page="my"] .rows .move a { text-decoration: none !important; border-bottom: 0 !important; }
