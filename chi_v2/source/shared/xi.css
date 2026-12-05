@@ -842,3 +842,7 @@ body[data-page="program"] .session-card .card-cover .card-status { position: abs
   body[data-page="program"] .session-card .card-cover { height: 164px; min-height: 164px !important; padding-top: 16px !important; }
   body[data-page="program"] .session-card .card-cover .card-status { left: 12px; top: 12px; }
 }
+
+/* Program: search box with a light grey frame (black only while typing) */
+body[data-page="program"] .program-search { border-color: var(--line, #e5e5e5) !important; }
+body[data-page="program"] .program-search:focus-within { border-color: #000 !important; }
