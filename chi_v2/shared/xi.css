@@ -405,3 +405,13 @@ body[data-page="program"] .start-page .timeline { --time-w: calc(var(--fs-5) * 2
    "…" at the end of the second line when there is more. */
 body[data-page="people"] .content-recommendation-card .content-authors { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
 body[data-page="people"] .content-recommendation-card .content-title-button { display: -webkit-box !important; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
+
+/* Accessibility FAQ cards: the short answer under the question stops at two
+   lines with "…"; once the card is opened (Show details) it shows in full. */
+body[data-page="accessibility"] .faq-card > h3 + p { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
+body[data-page="accessibility"] .faq-card:has(.faq-toggle[aria-expanded="true"]) > h3 + p { display: block; -webkit-line-clamp: unset; line-clamp: none; overflow: visible; }
+/* cards with no details of their own get the same chevron when their answer is
+   cut, so the rest can still be read */
+body[data-page="accessibility"] .faq-card.xi-faq-open > h3 + p { display: block; -webkit-line-clamp: unset; line-clamp: none; overflow: visible; }
+body[data-page="accessibility"] .xi-faq-more { align-self: flex-start; margin: auto 0 -6px -7px; display: inline-grid; place-items: center; width: 28px; min-height: 28px; padding: 0; border: 0; background: none; color: #000; cursor: pointer; }
+body[data-page="accessibility"] .xi-faq-more[aria-expanded="true"] svg { transform: rotate(180deg); }

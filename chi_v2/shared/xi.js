@@ -245,3 +245,39 @@
   setup();
   if (!btn) document.addEventListener('DOMContentLoaded', setup);
 })();
+
+/* Accessibility FAQ: answers stop at two lines (shared/xi.css). A card that has
+   no "Show details" chevron of its own gets one when its answer is cut, which
+   shows the whole answer. Re-checked when the page redraws or is resized. */
+(function () {
+  if (document.body.getAttribute('data-page') !== 'accessibility') return;
+  var ICON = '<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6l6-6"/></svg>';
+  var busy = false;
+  function check() {
+    busy = true;
+    [].forEach.call(document.querySelectorAll('.faq-card'), function (card) {
+      if (card.querySelector('.faq-toggle')) return;
+      var p = card.querySelector(':scope > h3 + p'); if (!p) return;
+      var more = card.querySelector('.xi-faq-more');
+      var cut = card.classList.contains('xi-faq-open') || p.scrollHeight > p.clientHeight + 2;
+      if (cut && !more) {
+        more = document.createElement('button');
+        more.type = 'button'; more.className = 'xi-faq-more';
+        more.setAttribute('aria-expanded', 'false'); more.setAttribute('aria-label', 'Show details');
+        more.innerHTML = ICON;
+        more.addEventListener('click', function () {
+          var open = card.classList.toggle('xi-faq-open');
+          more.setAttribute('aria-expanded', String(open));
+          more.setAttribute('aria-label', open ? 'Hide details' : 'Show details');
+        });
+        card.appendChild(more);
+      } else if (!cut && more) { more.remove(); }
+    });
+    busy = false;
+  }
+  var t;
+  function soon() { if (busy) return; clearTimeout(t); t = setTimeout(check, 60); }
+  new MutationObserver(soon).observe(document.body, { childList: true, subtree: true });
+  window.addEventListener('resize', soon);
+  soon();
+})();
