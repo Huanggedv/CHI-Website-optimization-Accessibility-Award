@@ -575,3 +575,33 @@
     if (open) { e.preventDefault(); e.stopPropagation(); close(open); }
   }, true);
 })();
+
+/* People: selection bar copy — "× 1 selected" and "Add to My"; Ask CHI is
+   hidden on phones while the bar is up. */
+(function () {
+  if (document.body.getAttribute('data-page') !== 'people') return;
+  var bar = document.getElementById('compareBar'); if (!bar) return;
+  var p = bar.querySelector('p'), clr = document.getElementById('clearSelection'), add = document.getElementById('viewSelected');
+  var n = document.getElementById('selectedCount');
+  var sel = document.createTextNode('selected');
+  if (p && n) { p.textContent = ''; p.appendChild(n); p.appendChild(document.createTextNode(' ')); p.appendChild(sel); }
+  if (clr) {
+    clr.innerHTML = '<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+    clr.setAttribute('aria-label', 'Clear selection'); bar.insertBefore(clr, bar.firstChild);
+  }
+  var addTxt = document.createTextNode('Add to My');
+  if (add) { add.textContent = ''; add.appendChild(addTxt); }
+  /* translations: reuse the existing "people selected" / "Add to My People" wording */
+  function addWords() {
+    var all = window.CHI_I18N || {}, added = false;
+    Object.keys(all).forEach(function (k) {
+      var t = all[k] && all[k].t; if (!t) return;
+      if (!t.selected && t['people selected']) { t.selected = t['people selected']; added = true; }
+      if (!t['Add to My'] && t['Add to My People']) { t['Add to My'] = t['Add to My People']; added = true; }
+    });
+    if (added) [sel, addTxt].forEach(function (x) { x.nodeValue = x.nodeValue.slice(-1) === ' ' ? x.nodeValue.trim() : x.nodeValue + ' '; });
+  }
+  addWords(); var tries = 0, iv = setInterval(function () { addWords(); if (++tries > 20) clearInterval(iv); }, 500);
+  function sync() { document.body.classList.toggle('xi-selecting', !bar.hidden); }
+  new MutationObserver(sync).observe(bar, { attributes: true, attributeFilter: ['hidden'] }); sync();
+})();
