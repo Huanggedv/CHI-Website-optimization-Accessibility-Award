@@ -2,7 +2,7 @@ import type { CSSProperties } from 'react'
 import { sessions } from '../data/sessions'
 import { sessionImage } from '../data/images'
 import { overlapsPlan } from '../lib/access'
-import { togglePlan, usePlan } from '../lib/store'
+import { usePlan } from '../lib/store'
 import { roomLabel } from '../data/venue'
 import { AccessIcons } from './AccessIcons'
 import { sessionStatus, statusLabel } from '../data/now'
@@ -29,12 +29,6 @@ export function SessionCard({ session, topicState, onGo }: Props) {
       // Click anywhere on the card opens the session; its own buttons and links keep their job.
       onClick={(event) => { if (!(event.target as HTMLElement).closest('button, a, input, label')) onGo({ view: 'session', id: session.id }) }}
     >
-      <div className="card-head">
-        <span className="category">{session.category}</span>
-        <button type="button" className={`card-plan ${planned ? 'is-planned' : ''}`} aria-pressed={planned} onClick={() => togglePlan(session.id)}>
-          {planned ? '✓ In My plan' : '+ Add to My plan'}
-        </button>
-      </div>
       <div className="card-cover" data-vt-session={session.id} style={image ? ({ '--cover': `url("${image}")` } as CSSProperties) : undefined}>
         {(status === 'live' || status === 'next' || status === 'ended') && <span className={`status-badge card-status ${status}`}>{statusLabel[status]}</span>}
         <h3>

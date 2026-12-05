@@ -539,7 +539,7 @@ html[data-contrast="high"] .chi-tabbar .chi-badge, html[data-contrast="high"] .c
   .modal-backdrop > * { animation: chi-pop-in 220ms cubic-bezier(.2, .9, .3, 1.15) both; }
 
   /* Added to the plan: the button settles with a small pop. */
-  html:not(.chi-entering) :is(.card-plan, .plan-toggle).is-planned,
+  html:not(.chi-entering) .plan-toggle.is-planned,
   html:not(.chi-entering) .select-content[aria-pressed="true"] { animation: chi-pop-in 260ms cubic-bezier(.2, .9, .3, 1.3); }
 
   /* Live now: the lime dot breathes. */
