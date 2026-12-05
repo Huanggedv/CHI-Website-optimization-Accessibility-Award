@@ -854,3 +854,8 @@ body[data-page="map"] .map-mobile-next > span:last-child:not(:first-of-type) { f
   -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 6l6 6-6 6'/%3E%3C/svg%3E") center / 20px 20px no-repeat;
           mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 6l6 6-6 6'/%3E%3C/svg%3E") center / 20px 20px no-repeat;
   background: currentColor; }
+
+/* Recommendations: no › arrow on the cards — the whole card already opens it */
+body[data-page="people"] .content-recommendation-card .recommendation-actions,
+body[data-page="people"] .content-recommendation-card .go-arrow,
+body[data-page="people"] .person-card .go-arrow { display: none !important; }
