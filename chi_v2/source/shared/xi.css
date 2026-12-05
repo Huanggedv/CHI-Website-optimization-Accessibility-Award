@@ -481,3 +481,7 @@ body[data-page="program"] .start-page .timeline-fold .slot-node.is-gap { width: 
 body[data-page="program"] .start-page .timeline-fold button { border: 0; padding: 0; margin-top: 8px; color: var(--muted); font: 500 var(--fs-3)/1.2 var(--sans); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
 body[data-page="program"] .start-page .timeline-fold button:hover { color: var(--ink); }
 body[data-page="program"] .start-page .timeline-fold button > span { text-decoration: none; display: inline-block; }
+/* folded row: no underline on "Earlier today", and less space under it (the
+   row has one line of content, so it doesn't need a full row's bottom space) */
+body[data-page="program"] .start-page .timeline-fold { padding-bottom: 0; }
+body[data-page="program"] .start-page .timeline-fold button { text-decoration: none; }
