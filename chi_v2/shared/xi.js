@@ -606,18 +606,20 @@
   new MutationObserver(sync).observe(bar, { attributes: true, attributeFilter: ['hidden'] }); sync();
 })();
 
-/* People: "Add to My" saves straight away — no confirmation dialog. A note is
-   optional: the confirmation bar that follows offers "Add note", which opens
-   the existing notes form for just the people that were added. */
+/* People: the + on a card adds the person to My People at once (no select
+   step, no confirmation); the + turns into a ✓, and tapping ✓ removes them.
+   A bar confirms "✓ Added to My People" with "Add note" on the right, which
+   opens the notes form for everyone added while the bar was up. */
 (function () {
   if (document.body.getAttribute('data-page') !== 'people') return;
-  var addBtn = document.getElementById('viewSelected'); if (!addBtn) return;
+  if (typeof toggleSelection !== 'function' || typeof personCard !== 'function') return;
   var W = {
-    'added to My People': { 'zh-Hans': '已加入我的人脉', 'zh-Hant': '已加入我的人脈', ja: 'マイ連絡先に追加しました', ko: '내 연락처에 추가됨', es: 'Añadido a Mis contactos', fr: 'Ajouté à Mes contacts', de: 'Zu Meine Kontakte hinzugefügt', it: 'Aggiunto ai Miei contatti', pt: 'Adicionado a Meus contatos', ru: 'Добавлено в Мои контакты', ar: 'أضيف إلى جهات اتصالي', hi: 'मेरे संपर्कों में जोड़ा गया', id: 'Ditambahkan ke Kontak saya', tr: 'Kişilerime eklendi', vi: 'Đã thêm vào Liên hệ của tôi' },
+    'Added to My People': { 'zh-Hans': '已加入我的人脉', 'zh-Hant': '已加入我的人脈', ja: 'マイ連絡先に追加しました', ko: '내 연락처에 추가됨', es: 'Añadido a Mis contactos', fr: 'Ajouté à Mes contacts', de: 'Zu Meine Kontakte hinzugefügt', it: 'Aggiunto ai Miei contatti', pt: 'Adicionado a Meus contatos', ru: 'Добавлено в Мои контакты', ar: 'أضيف إلى جهات اتصالي', hi: 'मेरे संपर्कों में जोड़ा गया', id: 'Ditambahkan ke Kontak saya', tr: 'Kişilerime eklendi', vi: 'Đã thêm vào Liên hệ của tôi' },
     'Add note': { 'zh-Hans': '写备注', 'zh-Hant': '寫備註', ja: 'メモを追加', ko: '메모 추가', es: 'Añadir nota', fr: 'Ajouter une note', de: 'Notiz hinzufügen', it: 'Aggiungi nota', pt: 'Adicionar nota', ru: 'Добавить заметку', ar: 'أضف ملاحظة', hi: 'नोट जोड़ें', id: 'Tambah catatan', tr: 'Not ekle', vi: 'Thêm ghi chú' },
     'Add notes': { 'zh-Hans': '写备注', 'zh-Hant': '寫備註', ja: 'メモを追加', ko: '메모 추가', es: 'Añadir notas', fr: 'Ajouter des notes', de: 'Notizen hinzufügen', it: 'Aggiungi note', pt: 'Adicionar notas', ru: 'Добавить заметки', ar: 'أضف ملاحظات', hi: 'नोट जोड़ें', id: 'Tambah catatan', tr: 'Not ekle', vi: 'Thêm ghi chú' },
     'Save notes': { 'zh-Hans': '保存备注', 'zh-Hant': '儲存備註', ja: 'メモを保存', ko: '메모 저장', es: 'Guardar notas', fr: 'Enregistrer les notes', de: 'Notizen speichern', it: 'Salva note', pt: 'Salvar notas', ru: 'Сохранить заметки', ar: 'احفظ الملاحظات', hi: 'नोट सहेजें', id: 'Simpan catatan', tr: 'Notları kaydet', vi: 'Lưu ghi chú' },
-    'Notes saved.': { 'zh-Hans': '备注已保存。', 'zh-Hant': '備註已儲存。', ja: 'メモを保存しました。', ko: '메모를 저장했습니다.', es: 'Notas guardadas.', fr: 'Notes enregistrées.', de: 'Notizen gespeichert.', it: 'Note salvate.', pt: 'Notas salvas.', ru: 'Заметки сохранены.', ar: 'تم حفظ الملاحظات.', hi: 'नोट सहेजे गए।', id: 'Catatan disimpan.', tr: 'Notlar kaydedildi.', vi: 'Đã lưu ghi chú.' }
+    'Notes saved.': { 'zh-Hans': '备注已保存。', 'zh-Hant': '備註已儲存。', ja: 'メモを保存しました。', ko: '메모를 저장했습니다.', es: 'Notas guardadas.', fr: 'Notes enregistrées.', de: 'Notizen gespeichert.', it: 'Note salvate.', pt: 'Notas salvas.', ru: 'Заметки сохранены.', ar: 'تم حفظ الملاحظات.', hi: 'नोट सहेजे गए।', id: 'Catatan disimpan.', tr: 'Notlar kaydedildi.', vi: 'Đã lưu ghi chú.' },
+    'Removed from My People.': { 'zh-Hans': '已从我的人脉移除。', 'zh-Hant': '已從我的人脈移除。', ja: 'マイ連絡先から削除しました。', ko: '내 연락처에서 삭제됨.', es: 'Eliminado de Mis contactos.', fr: 'Retiré de Mes contacts.', de: 'Aus Meine Kontakte entfernt.', it: 'Rimosso dai Miei contatti.', pt: 'Removido de Meus contatos.', ru: 'Удалено из Моих контактов.', ar: 'أزيل من جهات اتصالي.', hi: 'मेरे संपर्कों से हटाया गया।', id: 'Dihapus dari Kontak saya.', tr: 'Kişilerimden kaldırıldı.', vi: 'Đã xóa khỏi Liên hệ của tôi.' }
   };
   var nodes = [];
   function addWords() {
@@ -628,48 +630,71 @@
   addWords(); var tries = 0, iv = setInterval(function () { addWords(); if (++tries > 20) clearInterval(iv); }, 500);
   function txt(s) { var n = document.createTextNode(s); nodes.push(n); return n; }
 
-  /* the "added" bar: same place and look as the selection bar */
+  /* cards: ✓ = in My People */
+  function asSaved(orig) {
+    return function (person) {
+      var saved = !!state.saved[person.id], had = state.selected.has(person.id);
+      if (saved) state.selected.add(person.id); else state.selected.delete(person.id);
+      var html = orig(person);
+      if (had) state.selected.add(person.id); else state.selected.delete(person.id);
+      var name = person.name.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+      return html.replace(/aria-label="(Deselect|Select) [^"]*"/, 'aria-label="' + (saved ? 'Remove ' + name + ' from My People' : 'Add ' + name + ' to My People') + '"')
+                 .replace(/data-tip="[^"]*"/, 'data-tip="' + (saved ? 'In My People · tap to remove' : 'Add to My People') + '"');
+    };
+  }
+  window.personCard = asSaved(personCard);
+  if (typeof recommendationPersonCard === 'function') window.recommendationPersonCard = asSaved(recommendationPersonCard);
+
+  /* the confirmation bar */
   var bar = document.createElement('div'); bar.className = 'xi-added'; bar.hidden = true; bar.setAttribute('role', 'status');
-  var msg = document.createElement('p'); var count = document.createElement('b'); msg.appendChild(count); msg.appendChild(document.createTextNode(' ')); msg.appendChild(txt('added to My People'));
+  var msg = document.createElement('p');
+  msg.innerHTML = '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#D8FE5C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+  msg.appendChild(txt('Added to My People'));
   var noteBtn = document.createElement('button'); noteBtn.type = 'button'; noteBtn.appendChild(txt('Add note'));
   bar.appendChild(msg); bar.appendChild(noteBtn); document.body.appendChild(bar);
-  var lastIds = [], timer = null, notesMode = false;
-  function hideBar() { bar.hidden = true; document.body.classList.remove('xi-added-on'); clearTimeout(timer); }
-  function showBar(n) {
-    count.textContent = n; bar.hidden = false; document.body.classList.add('xi-added-on');
-    clearTimeout(timer); timer = setTimeout(hideBar, 7000);
-  }
+  var recent = [], timer = null, notesMode = false;
+  function hideBar() { bar.hidden = true; document.body.classList.remove('xi-added-on'); clearTimeout(timer); recent = []; }
+  function showBar() { bar.hidden = false; document.body.classList.add('xi-added-on'); clearTimeout(timer); timer = setTimeout(hideBar, 7000); }
   bar.addEventListener('mouseenter', function () { clearTimeout(timer); });
   bar.addEventListener('focusin', function () { clearTimeout(timer); });
   bar.addEventListener('mouseleave', function () { timer = setTimeout(hideBar, 4000); });
 
-  /* Add to My: save now with no dialog (the form's own submit does the saving) */
-  addBtn.addEventListener('click', function (e) {
-    e.preventDefault(); e.stopImmediatePropagation();
-    if (typeof state === 'undefined' || !state.selected.size) return;
-    lastIds = Array.from(state.selected);
+  function refresh() { renderSelectionSurface(); updateCompareBar(); if (window.CHIShell) window.CHIShell.refreshCount(); }
+
+  /* + adds now; ✓ removes */
+  window.toggleSelection = function (id) {
+    state.selectedContent.clear(); if (typeof updateContentPlanBar === 'function') updateContentPlanBar();
+    state.selected.clear();
+    if (state.saved[id]) {
+      delete state.saved[id]; persistSaves(); refresh();
+      recent = recent.filter(function (x) { return x !== id; }); if (!recent.length) hideBar();
+      showToast('Removed from My People.');
+      return;
+    }
+    state.selected.add(id);
     document.getElementById('bulkSelectedList').innerHTML = '';
     notesMode = false;
-    document.getElementById('bulkSaveForm').dispatchEvent(new Event('submit', { cancelable: true }));
-    var t = document.getElementById('toast'); if (t) t.classList.remove('show', 'visible', 'is-visible');
-    showBar(lastIds.length);
-    noteBtn.focus({ preventScroll: true });
-  }, true);
+    document.getElementById('bulkSaveForm').dispatchEvent(new Event('submit', { cancelable: true }));   /* saves the selection with default details */
+    var t = document.getElementById('toast'); if (t) t.classList.remove('show');
+    if (recent.indexOf(id) < 0) recent.push(id);
+    refresh(); showBar();
+  };
 
-  /* Add note: the existing per-person notes form, for just those people */
+  /* Add note: the notes form for the people just added */
   noteBtn.addEventListener('click', function () {
-    hideBar();
-    lastIds.forEach(function (id) { state.selected.add(id); });
+    var ids = recent.slice(); hideBar();
+    ids.forEach(function (id) { if (state.saved[id]) state.selected.add(id); });
+    if (!state.selected.size) return;
     notesMode = true;
     openBulkSaveDialog();
     var d = document.getElementById('bulkSaveDialog');
     var h = d.querySelector('h2'); if (h) { h.textContent = ''; h.appendChild(txt('Add notes')); }
     var ok = document.getElementById('confirmBulkSave'); ok.textContent = ''; ok.appendChild(txt('Save notes'));
     var first = d.querySelector('.bp-note'); if (first) first.focus();
-    /* closing without saving leaves nobody selected */
-    d.addEventListener('close', function once() { d.removeEventListener('close', once); if (state.selected.size) { state.selected.clear(); renderSelectionSurface(); updateCompareBar(); } });
+    d.addEventListener('close', function once() { d.removeEventListener('close', once); notesMode = false; if (state.selected.size) { state.selected.clear(); refresh(); } });
   });
   document.getElementById('bulkSaveForm').addEventListener('submit', function () {
     if (notesMode) { notesMode = false; setTimeout(function () { showToast('Notes saved.'); }, 0); }
   });
+  renderSelectionSurface();
 })();
