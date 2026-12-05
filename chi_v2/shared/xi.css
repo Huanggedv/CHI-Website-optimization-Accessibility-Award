@@ -671,13 +671,3 @@ body[data-page="program"] .contents-list > .content-item:first-of-type { border-
 /* Today dot: pinned to the top-right corner of the date tab */
 body[data-page="program"] .date-slider .date-tab { position: relative; }
 body[data-page="program"] .date-slider .today-dot { position: absolute !important; top: 8px !important; right: 8px !important; inset: 8px 8px auto auto !important; margin: 0 !important; }
-
-/* Today: no dot; the today tab's text turns green instead (the dot stays for
-   screen readers). Lime on the black active tab, a darker green on grey. */
-body[data-page="program"] .date-slider .today-dot { width: 1px !important; height: 1px !important; overflow: hidden !important; clip: rect(0 0 0 0) !important; clip-path: inset(50%) !important; background: none !important; }
-body[data-page="program"] .date-slider .date-tab:has(.today-dot),
-body[data-page="program"] .date-slider .date-tab:has(.today-dot) span,
-body[data-page="program"] .date-slider .date-tab:has(.today-dot) strong { color: #3F7A00 !important; }
-body[data-page="program"] .date-slider .date-tab.is-active:has(.today-dot),
-body[data-page="program"] .date-slider .date-tab.is-active:has(.today-dot) span,
-body[data-page="program"] .date-slider .date-tab.is-active:has(.today-dot) strong { color: #D8FE5C !important; }
