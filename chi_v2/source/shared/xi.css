@@ -867,3 +867,7 @@ body[data-page="my"] .my-me-links a, body[data-page="my"] .my-me-edit, body[data
 /* My: room links on the rows and "Browse Program →" without an underline */
 body[data-page="my"] .rows .row a[href^="../map/"], body[data-page="my"] .panel-foot a { text-decoration: none !important; border-bottom: 0 !important; }
 body[data-page="my"] .rows .move a { text-decoration: none !important; border-bottom: 0 !important; }
+
+/* People: hand-drawn avatars (see xi.js) */
+.avatar.xi-avatar { background: #fff; }
+.avatar.xi-avatar img { width: 100%; height: 100%; display: block; object-fit: cover; }
