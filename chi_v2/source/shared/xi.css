@@ -667,3 +667,7 @@ body[data-page="program"] .contents-list > .content-item:first-of-type { border-
   body[data-page="program"] .detail-meta .plan-toggle { margin-top: 24px !important; }
   body[data-page="program"] .detail-meta { margin-bottom: 24px !important; }
 }
+
+/* Today dot: pinned to the top-right corner of the date tab */
+body[data-page="program"] .date-slider .date-tab { position: relative; }
+body[data-page="program"] .date-slider .today-dot { position: absolute !important; top: 8px !important; right: 8px !important; inset: 8px 8px auto auto !important; margin: 0 !important; }
