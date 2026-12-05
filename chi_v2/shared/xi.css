@@ -425,4 +425,14 @@ body[data-page="accessibility"] span[style*="background: #4D4D4D"] { background:
 /* Accessibility: no status key bar ("6 answers · Available ready on site …");
    the answer cards start 32px under the need filters. */
 body[data-page="accessibility"] .faq-key, body[data-page="accessibility"] #dc-root .faq-key { display: none !important; }
-body[data-page="accessibility"] .faq-key + div { margin-top: 32px; }
+body[data-page="accessibility"] .faq-key + div { margin-top: 24px; }
+
+/* Accessibility: one rhythm for the whole page. Every section heading sits
+   48px under the section above (it was 48 / 72 / 72 / 72) and every heading
+   is 24px above its content (Request Process was 20px, 12px on phones). */
+body[data-page="accessibility"] #dc-root section[aria-labelledby="access-title"] { padding-bottom: 48px !important; margin-bottom: 0 !important; }
+body[data-page="accessibility"] #dc-root section[aria-labelledby="access-title"] > div:not([aria-hidden]) { padding-bottom: 0 !important; grid-template-rows: calc(var(--xi-hero-h) - var(--xi-hero-pb)) auto !important; }
+body[data-page="accessibility"] #dc-root section[aria-labelledby="answers-h"],
+body[data-page="accessibility"] #dc-root section[aria-labelledby="venue-h"],
+body[data-page="accessibility"] #dc-root section[aria-labelledby="statement-h"] { padding-bottom: 48px !important; }
+body[data-page="accessibility"] #steps-h { margin-bottom: 24px !important; }
