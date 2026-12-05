@@ -683,3 +683,15 @@ body[data-page="program"] .date-slider .today-dot { position: absolute !importan
   body[data-page="people"] .alphabet-rail button.active { background: transparent !important; color: #fff !important; z-index: 0; }
   body[data-page="people"] .alphabet-rail button.active::before { content: ""; position: absolute; z-index: -1; left: 0; top: 50%; width: 16px; height: 16px; transform: translateY(-50%); background: #000; }
 }
+
+/* My (phones): no × on rows — swipe a row left to show "Remove". The ×
+   button stays for keyboard and screen-reader users and reappears on focus. */
+@media (max-width: 900px) {
+  body[data-page="my"] .rows { overflow-x: clip; }
+  body[data-page="my"] .rows .row { position: relative; grid-template-columns: 36px minmax(0, 1fr) !important; touch-action: pan-y; transition: transform .22s ease; background: #fff; }
+  body[data-page="my"] .rows .row.xi-dragging { transition: none; }
+  body[data-page="my"] .rows .row .remove:not(:focus-visible) { position: absolute !important; width: 1px !important; height: 1px !important; overflow: hidden !important; clip-path: inset(50%) !important; white-space: nowrap; }
+  body[data-page="my"] .rows .row .remove:focus-visible { position: absolute; right: 4px; top: 50%; transform: translateY(-50%); }
+  body[data-page="my"] .xi-swipe-del { position: absolute; top: 0; bottom: 0; left: 100%; width: 88px; border: 0; border-radius: 0; color: #fff; background: #000; font: 600 var(--fs-3)/1 var(--sans); cursor: pointer; }
+}
+@media (min-width: 901px) { body[data-page="my"] .xi-swipe-del { display: none; } }

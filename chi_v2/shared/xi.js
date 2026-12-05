@@ -521,3 +521,57 @@
   if (grid) new MutationObserver(sync).observe(grid, { childList: true, subtree: true, characterData: true });
   sync();
 })();
+
+/* My (phones): swipe a row left to reveal "Remove"; a long swipe removes it
+   straight away. Tapping Remove (or the swipe) presses the row's own ×
+   button, so removing works exactly as before. */
+(function () {
+  if (document.body.getAttribute('data-page') !== 'my') return;
+  var mq = window.matchMedia('(max-width: 900px)'), W = 88;
+  var row = null, x0 = 0, y0 = 0, base = 0, dx = 0, axis = '', open = null, moved = false;
+  function setX(r, x) { r.style.transform = x ? 'translateX(' + x + 'px)' : ''; }
+  function close(r) { if (r) { setX(r, 0); r.classList.remove('xi-open'); } if (open === r) open = null; }
+  function ensureBtn(r) {
+    var b = r.querySelector('.xi-swipe-del');
+    if (!b) {
+      b = document.createElement('button'); b.type = 'button'; b.className = 'xi-swipe-del';
+      b.textContent = 'Remove'; b.tabIndex = -1; b.setAttribute('aria-hidden', 'true');
+      r.appendChild(b);
+    }
+  }
+  function remove(r) { var x = r.querySelector("[data-remove]"); open = null; moved = false; if (x) x.click(); }
+  document.addEventListener('touchstart', function (e) {
+    if (!mq.matches) return;
+    var r = e.target.closest('.rows .row');
+    if (open && open !== r) close(open);
+    if (!r || !r.querySelector('[data-remove]') || e.target.closest('.xi-swipe-del')) { row = null; return; }
+    ensureBtn(r);
+    row = r; x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; base = r === open ? -W : 0; dx = 0; axis = ''; moved = false;
+  }, { passive: true });
+  document.addEventListener('touchmove', function (e) {
+    if (!row) return;
+    var mx = e.touches[0].clientX - x0, my = e.touches[0].clientY - y0;
+    if (!axis) { if (Math.abs(mx) < 8 && Math.abs(my) < 8) return; axis = Math.abs(mx) > Math.abs(my) ? 'x' : 'y'; }
+    if (axis !== 'x') { row = null; return; }
+    if (e.cancelable) e.preventDefault();
+    moved = true; row.classList.add('xi-dragging');
+    dx = Math.min(0, base + mx);
+    setX(row, dx);
+  }, { passive: false });
+  document.addEventListener('touchend', function () {
+    if (!row) return;
+    var r = row; row = null; r.classList.remove('xi-dragging');
+    if (!moved) return;
+    if (dx < -r.offsetWidth * 0.6) { setX(r, -r.offsetWidth); setTimeout(function () { remove(r); }, 180); }
+    else if (dx < -W / 2) { setX(r, -W); r.classList.add('xi-open'); open = r; }
+    else close(r);
+  });
+  // a swipe is not a tap: swallow the click that follows a drag; taps on an open row close it
+  document.addEventListener('click', function (e) {
+    var del = e.target.closest('.xi-swipe-del');
+    if (del) { e.preventDefault(); e.stopPropagation(); remove(del.closest('.row')); return; }
+    var r = e.target.closest('.rows .row');
+    if (moved && r) { e.preventDefault(); e.stopPropagation(); moved = false; return; }
+    if (open) { e.preventDefault(); e.stopPropagation(); close(open); }
+  }, true);
+})();
