@@ -452,3 +452,18 @@
   window.addEventListener('chi-store', function () { setTimeout(words, 300); });
   place();
 })();
+
+/* My, phone profile header: no role line ("Master's student") under the name;
+   the e-mail stays. */
+(function () {
+  if (document.body.getAttribute('data-page') !== 'my') return;
+  function sync() {
+    [].forEach.call(document.querySelectorAll('#myMe .my-me-info'), function (p) {
+      var role = p.textContent.indexOf('@') === -1;
+      if (p.hidden !== role) p.hidden = role;
+    });
+  }
+  var box = document.getElementById('myMe');
+  if (box) new MutationObserver(sync).observe(box, { childList: true, subtree: true });
+  sync();
+})();
