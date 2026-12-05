@@ -385,3 +385,13 @@ body[data-page="people"] .filter-section.compact #clearFilters { min-height: 0; 
   body[data-page="people"] .filter-section.compact { grid-template-columns: 1fr; }
   body[data-page="people"] .filter-section.compact #clearFilters { justify-self: start; height: 36px; font-size: var(--fs-2); }
 }
+
+/* Map: no light box around the plan. The "Next" chip, the level buttons and
+   the legend move out to the content edges (left edge of "All levels", right
+   edge of the Map / List and search buttons). */
+body[data-page="map"] .canvas { border: 0 !important; background: transparent !important; padding-left: 0 !important; padding-right: 66px !important; }
+body[data-page="map"] .canvas .nextchip { top: 0 !important; left: 0 !important; }
+body[data-page="map"] .canvas .floorbar { top: 0 !important; right: 0 !important; }
+body[data-page="map"] .canvas .layerbar { left: 0 !important; bottom: 0 !important; }
+@media (max-width: 900px) { body[data-page="map"] .canvas { padding-top: 42px !important; padding-bottom: 0 !important; } }
+@media (max-width: 600px) { body[data-page="map"] .canvas { padding: 0 !important; } }
