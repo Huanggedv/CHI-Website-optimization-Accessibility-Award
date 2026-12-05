@@ -642,7 +642,7 @@ body[data-page="map"] .xi-find { display: none; }
 @media (max-width: 900px) {
   body[data-page="people"] .directory > .results-toolbar { position: absolute !important; width: 1px !important; height: 1px !important; margin: 0 !important; padding: 0 !important; overflow: hidden !important; clip: rect(0 0 0 0) !important; white-space: nowrap !important; border: 0 !important; }
   body[data-page="people"] .directory > .directory-results { margin-top: 0 !important; }
-  body[data-page="people"] .directory-results .people-grid { margin-top: 8px !important; }
+  body[data-page="people"] .directory-results .people-grid, body[data-page="people"] .directory-results .affiliation-grid { margin-top: 8px !important; }
 }
 
 /* People filters on phones: a bottom sheet (shared/xi.js). Options wrap onto
