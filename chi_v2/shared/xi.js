@@ -410,3 +410,45 @@
   phone.addEventListener('change', crop);
   crop();
 })();
+
+/* Map on phones: the seven layers (Quiet, Elevator, Restroom …) are folded
+   behind one "Find" button at the right end of the level buttons. Pressed, the
+   layer row opens right under the levels; the button stays black while a layer
+   is on. Re-added whenever the map redraws. */
+(function () {
+  if (document.body.getAttribute('data-page') !== 'map') return;
+  var phone = window.matchMedia('(max-width: 900px)');
+  var WORD = { 'zh-Hans': '查找', 'zh-Hant': '查找', ja: '探す', ko: '찾기', es: 'Buscar', fr: 'Trouver', de: 'Finden', it: 'Trova', pt: 'Encontrar', ru: 'Найти', ar: 'بحث', hi: 'खोजें', id: 'Cari', tr: 'Bul', vi: 'Tìm' };
+  var open = false, label = null;
+  function words() {
+    var all = window.CHI_I18N || {}, added = false;
+    Object.keys(WORD).forEach(function (k) { if (all[k] && all[k].t && !all[k].t.Find) { all[k].t.Find = WORD[k]; added = true; } });
+    if (added && label) label.nodeValue = label.nodeValue === 'Find' ? 'Find ' : 'Find';
+  }
+  function place() {
+    var canvas = document.querySelector('.canvas'), floors = canvas && canvas.querySelector('.floorbar'), layers = canvas && canvas.querySelector('.layerbar');
+    if (!canvas || !floors || !layers) return;
+    var btn = canvas.querySelector('.xi-find');
+    if (!btn) {
+      btn = document.createElement('button');
+      btn.type = 'button'; btn.className = 'xi-find';
+      btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-6-5.3-6-10a6 6 0 0 1 12 0c0 4.7-6 10-6 10z"/><circle cx="12" cy="11" r="2"/></svg>';
+      var s = document.createElement('span'); label = document.createTextNode('Find'); s.appendChild(label); btn.appendChild(s);
+      btn.addEventListener('click', function () { open = !open; place(); });
+      canvas.appendChild(btn);
+      words();
+    }
+    var on = !!layers.querySelector('.lyr[aria-pressed="true"]');
+    var show = open || on;
+    canvas.classList.toggle('xi-find-open', show);
+    btn.classList.toggle('is-on', on);
+    btn.setAttribute('aria-expanded', String(show));
+    if (phone.matches) { btn.style.top = floors.offsetTop + 'px'; btn.style.height = floors.offsetHeight + 'px'; }
+  }
+  var main = document.getElementById('main');
+  if (main) new MutationObserver(function () { requestAnimationFrame(place); }).observe(main, { childList: true, subtree: true, attributes: true, attributeFilter: ['aria-pressed'] });
+  window.addEventListener('resize', place);
+  var n = 0, t = setInterval(function () { words(); if (++n > 40) clearInterval(t); }, 250);
+  window.addEventListener('chi-store', function () { setTimeout(words, 300); });
+  place();
+})();
