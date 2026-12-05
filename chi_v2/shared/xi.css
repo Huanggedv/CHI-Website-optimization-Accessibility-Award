@@ -421,3 +421,8 @@ body[data-page="accessibility"] .xi-faq-more[aria-expanded="true"] svg { transfo
    read as four different shapes: solid black (Available), light grey
    (Request), outlined (Not offered), dashed underline (Pending). */
 body[data-page="accessibility"] span[style*="background: #4D4D4D"] { background: #E6E6E6 !important; color: #000 !important; }
+
+/* Accessibility: no status key bar ("6 answers · Available ready on site …");
+   the answer cards start 32px under the need filters. */
+body[data-page="accessibility"] .faq-key, body[data-page="accessibility"] #dc-root .faq-key { display: none !important; }
+body[data-page="accessibility"] .faq-key + div { margin-top: 32px; }
