@@ -31,9 +31,10 @@ button{font:inherit;color:inherit}
 .search:focus-within{border-color:var(--accent);background:var(--surface)}
 .search svg{width:16px;height:16px;color:var(--muted);flex:none}
 .search input{border:0;outline:0;flex:1;background:transparent;font:inherit;color:inherit;min-width:0}
-.seg{display:inline-flex;background:var(--surface-2);border-radius: 0;padding:3px}
-.seg button{border:0;background:transparent;padding:6px 14px;border-radius: 0;cursor:pointer;font-weight:500;font-size: var(--fs-3);color:var(--ink-2)}
-.seg button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:var(--shadow)}
+.seg{display:inline-flex;background:var(--surface);border-radius:0;padding:0}
+.seg button{border:1px solid var(--line);background:var(--surface);padding:6px 14px;border-radius:0;cursor:pointer;font-weight:500;font-size:var(--fs-3);color:var(--ink-2)}
+.seg button+button{border-inline-start:0}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--surface)}
 /* search and view switch share one height so their edges line up */
 .topbar .search,.topbar .seg{box-sizing:border-box;height:44px;align-self:center}
 .topbar .search{padding-top:0;padding-bottom:0}
