@@ -128,6 +128,7 @@ body.chi-shell-body #recommendation-catalog-title.page-hero-title {
 .alphabet-group { scroll-margin-top: 90px; }
 .alphabet-group + .alphabet-group { margin-top: 28px; }
 .alphabet-heading { margin: 0 0 12px; padding-bottom: 8px; border-bottom: 1px solid var(--line); color: var(--purple-strong); font-size: var(--fs-4); line-height: 1; }
+#peopleGrid .alphabet-heading { padding-bottom: 0; border-bottom: 0; }
 .people-grid-group, .affiliation-grid-group { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 @media (max-width: 1180px) { .people-grid-group, .affiliation-grid-group { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .alphabet-rail { position: sticky; top: 82px; display: grid; gap: 1px; padding: 5px 0; overflow: hidden; border: 1px solid var(--line); border-radius: 0; background: #fff; }
@@ -197,7 +198,7 @@ body.chi-shell-body #recommendation-catalog-title.page-hero-title {
 .recommendation-filter-bar label::after { content: ""; position: absolute; right: 14px; bottom: 19px; width: 7px; height: 7px; border-right: 1.5px solid var(--ink); border-bottom: 1.5px solid var(--ink); transform: rotate(45deg); pointer-events: none; }
 .recommendation-filter-bar select { width: 100%; min-height: 44px; padding: 0 24px 0 12px; appearance: none; -webkit-appearance: none; border: 1px solid var(--line); color: var(--ink); background: #fff; text-transform: none; letter-spacing: 0; }
 .recommendation-filter-bar button { min-height: 44px; }
-.rec-filter-toolbar { display: flex; align-items: center; gap: 12px; border-bottom: 1px solid var(--line); }
+.rec-filter-toolbar { display: flex; align-items: center; gap: 12px; }
 .rec-filter-title { flex: 1; min-width: 0; }
 .rec-filter-title .alphabet-heading { margin: 0; padding: 0; border: 0; line-height: 1.2; }
 .rec-filter-title .interest-chip { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -1731,7 +1732,7 @@ function personCardTags(person) {
 function renderPeople() {
   const results = filteredPeople();
   const groups = groupByAlphabet(results, personDirectoryKey);
-  peopleGrid.innerHTML = groups.map(([letter, members]) => `<section class="alphabet-group" id="people-letter-${letter}" data-letter="${letter}" aria-labelledby="people-heading-${letter}"><h3 class="alphabet-heading" id="people-heading-${letter}">${letter} · ${members.length} ${members.length === 1 ? "person" : "people"}</h3><div class="people-grid-group">${members.map(personCard).join("")}</div></section>`).join("");
+  peopleGrid.innerHTML = groups.map(([letter, members]) => `<section class="alphabet-group" id="people-letter-${letter}" data-letter="${letter}" aria-labelledby="people-heading-${letter}"><h3 class="alphabet-heading" id="people-heading-${letter}">${letter}</h3><div class="people-grid-group">${members.map(personCard).join("")}</div></section>`).join("");
   $("#resultSummary").innerHTML = `<strong>${results.length} ${state.query.trim() ? "matches" : "people"}</strong>`;
   emptyState.hidden = results.length > 0 || state.tab !== "people";
   peopleGrid.hidden = state.tab !== "people";
