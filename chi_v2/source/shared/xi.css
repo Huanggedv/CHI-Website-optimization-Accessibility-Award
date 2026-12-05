@@ -495,7 +495,8 @@ body[data-page="program"] .start-page .timeline-fold button { text-decoration: n
   body.chi-shell-body .chat-launcher:not(.is-open) > span:last-child { position: absolute !important; width: 1px !important; height: 1px !important; overflow: hidden !important; clip: rect(0 0 0 0) !important; white-space: nowrap !important; }
 
   /* 3. Interests only on My (and the profile); not on Program, People or Recommendations */
-  body[data-page="program"] .date-row > .interest-button,
+  body[data-page="program"] .interest-button,
+  body[data-page="program"] .experiment-tools:not(:has(> :not(.interest-button))),
   body[data-page="people"] #editInterests,
   body[data-page="people"] #editRecommendationInterests,
   body[data-page="people"] #editCatalogInterests { display: none !important; }
