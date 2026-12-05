@@ -579,3 +579,45 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   .chat-composer { padding-bottom: calc(12px + env(safe-area-inset-bottom)); }
   .chi-disp-panel { max-height: calc(100dvh - 160px); }
 }
+
+/* =====================================================================
+   Type system — the only text styles the site uses.
+   Scale (desktop / phone ≤900px): --fs-1 11 · --fs-2 13 · --fs-3 15 · --fs-4 17 · --fs-5 22/20 · --fs-6 30/24 · --fs-7 44/30 · --fs-8 56/40
+   1. Display   Geist 400, --fs-6…8, tracking −0.03…−0.05em        page and section titles
+   2. Title     Geist 500, --fs-4/5                                card and session titles
+   3. Body      Geist 400, --fs-3, line-height 1.5                 descriptions, lists
+   4. Meta      Geist 400, --fs-2, grey #6b6b6b                     dates, rooms, authors
+   5. Label     Geist Mono 400, --fs-1, UPPERCASE, +0.06em, grey    kinds, kickers, field names, statuses
+   Only one label is a filled chip: "Happening now" (black, lime dot). Everything else stays text.
+   ===================================================================== */
+:root { --label: 400 var(--fs-1)/1.2 var(--mono); --label-track: .06em; --label-ink: #6b6b6b; --label-ink-on-photo: rgba(255, 255, 255, .82); }
+
+/* Balanced headings, no single-word last lines in paragraphs, figures that line up. */
+h1, h2, h3, h4, .detail-hero h1, .slot-card h3, .session-card h3 { text-wrap: balance; }
+p, li, dd, blockquote { text-wrap: pretty; }
+body { font-variant-numeric: tabular-nums; }
+
+/* 5 · Label — every kind/status/kicker uses this one style */
+.category, .eyebrow, .next-kicker, .now-strip em, dt, .filter-label, .content-type, .today-tag,
+.status-badge, .badge, .ptag, .lbl {
+  font: var(--label) !important; letter-spacing: var(--label-track) !important; text-transform: uppercase;
+}
+/* Statuses read as text, not blocks … */
+.status-badge:not(.live), .badge:not(.now), .ptag, .content-type, .today-tag {
+  padding: 0 !important; border: 0 !important; box-shadow: none !important; background: transparent !important; color: var(--label-ink) !important;
+  width: auto !important; height: auto !important;
+}
+:is(.slot-card.has-cover, .card-cover, .next-up, .detail-hero.has-cover) :is(.status-badge:not(.live), .badge:not(.now), .eyebrow) { color: var(--label-ink-on-photo) !important; }
+/* … "Today" and "Up next" keep a small marker so they still stand out without a block. */
+.today-tag { margin-left: 12px; vertical-align: middle; color: #000 !important; }
+.today-tag::before { content: ""; display: inline-block; width: 6px; height: 6px; margin-right: 6px; border-radius: 50%; background: var(--dot); box-shadow: 0 0 0 1px #000; vertical-align: 1px; }
+.status-badge.next, .badge.next { color: #000 !important; }
+:is(.slot-card.has-cover, .card-cover, .next-up) .status-badge.next { color: #fff !important; }
+.status-badge.next::before, .badge.next::before { content: "→ "; }
+/* The one filled chip: happening now. */
+.status-badge.live, .badge.now { display: inline-flex; align-items: center; padding: 4px 8px !important; color: #fff !important; background: #000 !important; }
+.badge.now::before { box-shadow: none; }
+/* Paper / session kind on recommendation cards: a plain label, like "PAPER SESSION" on Program. */
+.content-type.session, .content-type.talk { background: transparent !important; color: var(--label-ink) !important; box-shadow: none !important; }
+[dir="rtl"] .status-badge.next::before, [dir="rtl"] .badge.next::before { content: "← "; }
+.interest-count, .my-int-count { font: var(--label) !important; }
