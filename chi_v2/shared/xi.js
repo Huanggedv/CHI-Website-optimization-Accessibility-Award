@@ -322,41 +322,97 @@
 })();
 
 /* People on phones and tablets: the two filter rows (Explore across,
-   Relationship) and Clear filters fold behind one "Filters" button at the right
-   end of the People / Affiliations row; the button shows how many filters are
-   set. The A–Z rail appears only once the list reaches the top, so it no
-   longer sits over the filters. */
+   Relationship) and Clear filters move into a bottom sheet, opened by one
+   "Filters" button at the right end of the People / Affiliations row (the
+   button shows how many filters are set). In the sheet the options wrap onto
+   several lines instead of scrolling sideways; Clear filters and Done sit at
+   the bottom, as in shopping and travel apps. Close with ×, Done, the
+   backdrop or Escape. The A–Z rail appears only once the list reaches the top. */
 (function () {
   if (document.body.getAttribute('data-page') !== 'people') return;
   var phone = window.matchMedia('(max-width: 900px)');
-  /* "Filters" in the site's languages (added to the page's dictionaries) */
   var FILTERS = { 'zh-Hans': '筛选', 'zh-Hant': '篩選', ja: 'フィルター', ko: '필터', es: 'Filtros', fr: 'Filtres', de: 'Filter', it: 'Filtri', pt: 'Filtros', ru: 'Фильтры', ar: 'عوامل التصفية', hi: 'फ़िल्टर', id: 'Filter', tr: 'Filtreler', vi: 'Bộ lọc' };
-  var label;
+  var labels = [];
   function addWords() {
     var all = window.CHI_I18N || {}, added = false;
     Object.keys(FILTERS).forEach(function (k) { if (all[k] && all[k].t && !all[k].t.Filters) { all[k].t.Filters = FILTERS[k]; added = true; } });
-    if (added && label) { label.nodeValue = label.nodeValue === 'Filters' ? 'Filters ' : 'Filters'; }   /* a new value makes the translator look again */
+    if (added) labels.forEach(function (n) { n.nodeValue = n.nodeValue === 'Filters' ? 'Filters ' : 'Filters'; });   /* a new value makes the translator look again */
   }
-  var btn, count;
+  var btn, count, sheet, backdrop, body, home, dir, lastFocus;
+  function word(tag, cls) { var n = document.createTextNode('Filters'); labels.push(n); var e = document.createElement(tag); if (cls) e.className = cls; e.appendChild(n); return e; }
   function setup() {
-    var row = document.getElementById('directoryTabsRow'), dir = document.querySelector('.directory');
+    var row = document.getElementById('directoryTabsRow');
+    dir = document.querySelector('.directory');
     if (!row || !dir || btn) return;
     btn = document.createElement('button');
     btn.type = 'button'; btn.className = 'xi-filters-btn';
-    btn.setAttribute('aria-expanded', 'false');
+    btn.setAttribute('aria-expanded', 'false'); btn.setAttribute('aria-controls', 'xi-filter-sheet');
     btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg>';
-    label = document.createTextNode('Filters ');
-    btn.appendChild(label);
-    count = document.createElement('span'); count.className = 'xi-filters-count';
-    btn.appendChild(count);
+    var l = document.createTextNode('Filters '); labels.push(l); btn.appendChild(l);
+    count = document.createElement('span'); count.className = 'xi-filters-count'; btn.appendChild(count);
     row.appendChild(btn);
-    btn.addEventListener('click', function () {
-      var open = !dir.classList.contains('xi-filters-open');
-      dir.classList.toggle('xi-filters-open', open);
-      btn.setAttribute('aria-expanded', String(open));
+    /* the sheet */
+    backdrop = document.createElement('div'); backdrop.className = 'xi-sheet-backdrop'; backdrop.hidden = true;
+    sheet = document.createElement('div'); sheet.className = 'xi-sheet'; sheet.id = 'xi-filter-sheet'; sheet.hidden = true;
+    sheet.setAttribute('role', 'dialog'); sheet.setAttribute('aria-modal', 'true'); sheet.setAttribute('aria-labelledby', 'xi-sheet-title');
+    var head = document.createElement('div'); head.className = 'xi-sheet-head';
+    var h = word('h2'); h.id = 'xi-sheet-title'; head.appendChild(h);
+    var x = document.createElement('button'); x.type = 'button'; x.className = 'xi-sheet-x'; x.setAttribute('aria-label', 'Close');
+    x.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>';
+    head.appendChild(x);
+    body = document.createElement('div'); body.className = 'xi-sheet-body';
+    var foot = document.createElement('div'); foot.className = 'xi-sheet-foot';
+    var done = document.createElement('button'); done.type = 'button'; done.className = 'xi-sheet-done'; done.textContent = 'Done';
+    foot.appendChild(done);
+    sheet.appendChild(head); sheet.appendChild(body); sheet.appendChild(foot);
+    document.body.appendChild(backdrop); document.body.appendChild(sheet);
+    home = document.querySelector('.directory > .results-toolbar');
+    btn.addEventListener('click', function () { open(true); });
+    x.addEventListener('click', function () { open(false); });
+    done.addEventListener('click', function () { open(false); });
+    backdrop.addEventListener('click', function () { open(false); });
+    /* Escape anywhere while the sheet is open (picking an option redraws the
+       options, which can drop focus out of the sheet) */
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !sheet.hidden) { e.preventDefault(); open(false); } });
+    /* after an option redraws, focus goes back to the chosen option */
+    sheet.addEventListener('click', function (e) {
+      var chip = e.target.closest && e.target.closest('.filter-chip'); if (!chip) return;
+      var rowId = chip.parentNode && chip.parentNode.id;
+      setTimeout(function () { var a = rowId && document.querySelector('#' + rowId + ' .filter-chip.active'); if (a && !sheet.hidden) a.focus(); }, 0);
     });
-    sync();
-    new MutationObserver(sync).observe(dir, { childList: true, subtree: true, attributes: true, attributeFilter: ['class', 'aria-selected'] });
+    sheet.addEventListener('keydown', function (e) {
+      if (e.key !== 'Tab') return;   /* keep focus inside the sheet */
+      var f = [].filter.call(sheet.querySelectorAll('button, [href], input'), function (n) { return n.offsetParent; });
+      if (!f.length) return;
+      if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }
+      else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
+    });
+    place(); sync();
+    new MutationObserver(sync).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['class', 'aria-selected'] });
+    phone.addEventListener('change', function () { open(false); place(); });
+  }
+  /* phones: filters live in the sheet; wider: back in the page, as before */
+  function place() {
+    var parts = [].slice.call(document.querySelectorAll('.filter-section'));
+    var clear = document.getElementById('clearFilters');
+    if (phone.matches) {
+      parts.forEach(function (p) { if (p.parentNode !== body) body.appendChild(p); });
+      var foot = sheet.querySelector('.xi-sheet-foot');
+      if (clear && clear.parentNode !== foot) foot.insertBefore(clear, foot.firstChild);
+    } else {
+      parts.forEach(function (p) { if (p.parentNode === body && home) home.parentNode.insertBefore(p, home); });
+      var rel = document.querySelector('.filter-section.compact');
+      if (clear && rel && clear.parentNode !== rel) rel.appendChild(clear);
+    }
+  }
+  function open(on) {
+    if (!sheet) return;
+    if (on) { lastFocus = document.activeElement; place(); }
+    sheet.hidden = !on; backdrop.hidden = !on;
+    document.documentElement.classList.toggle('xi-sheet-on', on);
+    btn.setAttribute('aria-expanded', String(on));
+    if (on) { var first = sheet.querySelector('.filter-chip.active') || sheet.querySelector('button'); if (first) first.focus(); }
+    else if (lastFocus && lastFocus.focus) lastFocus.focus();
   }
   function sync() {
     if (!btn) return;
