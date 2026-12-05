@@ -671,3 +671,15 @@ body[data-page="program"] .contents-list > .content-item:first-of-type { border-
 /* Today dot: pinned to the top-right corner of the date tab */
 body[data-page="program"] .date-slider .date-tab { position: relative; }
 body[data-page="program"] .date-slider .today-dot { position: absolute !important; top: 8px !important; right: 8px !important; inset: 8px 8px auto auto !important; margin: 0 !important; }
+
+/* People A–Z rail (phones): a narrow 16px index inside the right gutter, so
+   the cards sit 16px from both edges. Each letter keeps a 24px-wide tap area
+   via ::after reaching 8px over the card edge. */
+@media (max-width: 900px) {
+  body[data-page="people"] .directory-results { padding-right: 0 !important; }
+  body[data-page="people"] .alphabet-rail { width: 16px !important; right: 0 !important; }
+  body[data-page="people"] .alphabet-rail button { position: relative; width: 16px !important; padding: 0 !important; background-clip: border-box !important; font-size: 11px !important; }
+  body[data-page="people"] .alphabet-rail button::after { content: ""; position: absolute; inset: 0 0 0 -8px; }
+  body[data-page="people"] .alphabet-rail button.active { background: transparent !important; color: #fff !important; z-index: 0; }
+  body[data-page="people"] .alphabet-rail button.active::before { content: ""; position: absolute; z-index: -1; left: 0; top: 50%; width: 16px; height: 16px; transform: translateY(-50%); background: #000; }
+}
