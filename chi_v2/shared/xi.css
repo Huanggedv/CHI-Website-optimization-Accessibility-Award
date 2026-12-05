@@ -638,3 +638,11 @@ body[data-page="map"] .xi-find { display: none; }
   body.chi-shell-body .chat-launcher:not(.is-open) .assistant-mark { width: 26px !important; height: 26px !important; padding: 4px 3px !important; background: transparent !important; gap: 3px !important; }
   body.chi-shell-body .chat-launcher:not(.is-open) .assistant-mark i { background: #D8FE5C !important; width: 4px !important; }
 }
+/* People on phones: no "200 people" line; it stays for screen readers (it
+   announces the count when filters change). The first letter heading sits
+   20px under the tabs. */
+@media (max-width: 900px) {
+  body[data-page="people"] .directory > .results-toolbar { position: absolute !important; width: 1px !important; height: 1px !important; margin: 0 !important; padding: 0 !important; overflow: hidden !important; clip: rect(0 0 0 0) !important; white-space: nowrap !important; border: 0 !important; }
+  body[data-page="people"] .directory > .directory-results { margin-top: 0 !important; }
+  body[data-page="people"] .directory-results .people-grid { margin-top: 8px !important; }
+}
