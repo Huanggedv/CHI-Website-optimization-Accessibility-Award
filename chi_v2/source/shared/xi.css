@@ -415,3 +415,9 @@ body[data-page="accessibility"] .faq-card:has(.faq-toggle[aria-expanded="true"])
 body[data-page="accessibility"] .faq-card.xi-faq-open > h3 + p { display: block; -webkit-line-clamp: unset; line-clamp: none; overflow: visible; }
 body[data-page="accessibility"] .xi-faq-more { align-self: flex-start; margin: auto 0 -6px -7px; display: inline-grid; place-items: center; width: 28px; min-height: 28px; padding: 0; border: 0; background: none; color: #000; cursor: pointer; }
 body[data-page="accessibility"] .xi-faq-more[aria-expanded="true"] svg { transform: rotate(180deg); }
+
+/* Accessibility status tags: "Request" was dark grey, too close to the black
+   "Available". It becomes a light grey tag with black text, so the four tags
+   read as four different shapes: solid black (Available), light grey
+   (Request), outlined (Not offered), dashed underline (Pending). */
+body[data-page="accessibility"] span[style*="background: #4D4D4D"] { background: #E6E6E6 !important; color: #000 !important; }
