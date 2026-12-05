@@ -563,3 +563,17 @@ body[data-page="people"] .xi-filters-btn { display: none; }
   body.xi-dir-searching[data-page="people"] .xi-people-tools { flex: 1; }
   body[data-page="people"] .xi-people-tools { margin-left: auto; }
 }
+
+/* Map on phones: one quiet layer row and no empty space under it.
+   - the level descriptions in the all-levels drawing are hidden (shared/xi.js
+     crops the drawing to the level names and floors)
+   - Quiet / Elevator / Restroom … become one row that scrolls sideways, without
+     the box around them */
+@media (max-width: 900px) {
+  body[data-page="map"] svg.ov text.ld, body[data-page="map"] svg.ov text.lv { display: none; }
+  body[data-page="map"] .canvas .layerbar { display: flex !important; flex-wrap: nowrap !important; overflow-x: auto; gap: 6px !important; width: auto !important; margin: 12px -16px 0 !important; padding: 0 16px 4px !important; border: 0 !important; background: transparent !important; scrollbar-width: none; }
+  body[data-page="map"] .canvas .layerbar::-webkit-scrollbar { display: none; }
+  body[data-page="map"] .canvas .layerbar .lyr { flex: none !important; min-height: 44px; padding: 0 12px !important; border: 1px solid var(--line) !important; }
+  body[data-page="map"] .mapview, body[data-page="map"] .mapview .center { height: auto !important; min-height: 0 !important; }
+  body[data-page="map"] .canvas { min-height: 0 !important; }
+}

@@ -384,3 +384,29 @@
   window.addEventListener('resize', rail);
   setTimeout(rail, 300);
 })();
+
+/* Map on phones: the all-levels drawing drops its small level names and
+   descriptions ("P2 · Banquet hall · Large rooms" …): they were too small to
+   read and repeat the level buttons right above it (same order, top to
+   bottom). The drawing is cropped to the floors, so they get larger. Redone
+   whenever the map redraws. */
+(function () {
+  if (document.body.getAttribute('data-page') !== 'map') return;
+  var phone = window.matchMedia('(max-width: 900px)');
+  function crop() {
+    var svg = document.querySelector('svg.ov');
+    if (!svg) return;
+    if (!svg.dataset.xiVb) svg.dataset.xiVb = svg.getAttribute('viewBox') || '';
+    var vb = svg.dataset.xiVb.split(/\s+/).map(Number);
+    if (!phone.matches || vb.length !== 4) { if (svg.dataset.xiVb && svg.getAttribute('viewBox') !== svg.dataset.xiVb) svg.setAttribute('viewBox', svg.dataset.xiVb); return; }
+    var slabs = svg.querySelectorAll('g.slab'), minX = Infinity, maxX = -Infinity;
+    for (var i = 0; i < slabs.length; i++) { try { var b = slabs[i].getBBox(); minX = Math.min(minX, b.x); maxX = Math.max(maxX, b.x + b.width); } catch (e) {} }
+    if (!isFinite(minX)) return;
+    var x = Math.max(vb[0], minX - 6), w = Math.min(vb[0] + vb[2], maxX + 6) - x, next = x + ' ' + vb[1] + ' ' + w + ' ' + vb[3];
+    if (svg.getAttribute('viewBox') !== next) svg.setAttribute('viewBox', next);
+  }
+  var main = document.getElementById('main');
+  if (main) new MutationObserver(function () { requestAnimationFrame(crop); }).observe(main, { childList: true, subtree: true });
+  phone.addEventListener('change', crop);
+  crop();
+})();
