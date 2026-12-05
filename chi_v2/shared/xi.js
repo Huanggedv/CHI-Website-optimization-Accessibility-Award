@@ -432,7 +432,7 @@
     if (!btn) {
       btn = document.createElement('button');
       btn.type = 'button'; btn.className = 'xi-find';
-      btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-6-5.3-6-10a6 6 0 0 1 12 0c0 4.7-6 10-6 10z"/><circle cx="12" cy="11" r="2"/></svg>';
+      btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="4.5" r="1.6"/><path d="M5 8l7 1.5L19 8M12 9.5V14l-3 6M12 14l3 6"/></svg>';   /* the site's Accessibility icon */
       var s = document.createElement('span'); label = document.createTextNode('Find'); s.appendChild(label); btn.appendChild(s);
       btn.addEventListener('click', function () { open = !open; place(); });
       canvas.appendChild(btn);
