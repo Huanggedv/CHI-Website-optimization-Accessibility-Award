@@ -281,3 +281,32 @@
   window.addEventListener('resize', soon);
   soon();
 })();
+
+/* Program timeline, the folded "Earlier today · 9:00–10:20" row: laid out like
+   the other rows. Its times move to the time column (shown by shared/xi.css
+   from data-xi-from / data-xi-to), the button keeps only "Earlier today". When
+   the row is opened ("Hide earlier") the times go away, since the earlier
+   sessions then show their own. Works on the translated text too: only the
+   times at the end are read. */
+(function () {
+  if (document.body.getAttribute('data-page') !== 'program') return;
+  var RANGE = /\s*·\s*(\d{1,2}:\d{2})\s*[–-]\s*(\d{1,2}:\d{2})\s*$/;
+  function sync() {
+    [].forEach.call(document.querySelectorAll('.start-page .timeline-fold'), function (row) {
+      var btn = row.querySelector('button'), time = row.querySelector('.slot-time');
+      if (!btn || !time) return;
+      var open = btn.getAttribute('aria-expanded') === 'true';
+      row.classList.toggle('xi-fold-open', open);
+      if (open) { time.removeAttribute('data-xi-from'); time.removeAttribute('data-xi-to'); return; }
+      var node = btn.firstChild;
+      if (!node || node.nodeType !== 3) return;
+      var m = node.nodeValue.match(RANGE);
+      if (!m) return;
+      time.setAttribute('data-xi-from', m[1]);
+      time.setAttribute('data-xi-to', m[2]);
+      node.nodeValue = node.nodeValue.replace(RANGE, '');
+    });
+  }
+  new MutationObserver(sync).observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['aria-expanded'] });
+  sync();
+})();

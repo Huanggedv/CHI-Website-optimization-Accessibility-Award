@@ -468,3 +468,16 @@ body[data-page="my"] main.my #app a, body[data-page="my"] main.my .panel-foot a 
 /* My empty states: no "Open in Program" link in the box (the link under the
    box already goes there), on the Plan and Papers tabs. */
 body[data-page="my"] main.my .empty a[href="../program/"] { display: none !important; }
+
+/* Program timeline, folded earlier sessions: same layout as the other rows.
+   Time column shows the folded range in grey (past); the node is the same 22px
+   circle with a grey dashed edge (folded); "Earlier today ↓" is a grey text
+   link, top-aligned with the time like the other rows' cards. */
+body[data-page="program"] .start-page .timeline-fold { align-items: start; padding: 18px 0; }
+body[data-page="program"] .start-page .timeline-fold .slot-time { padding-top: 6px; color: var(--muted); }
+body[data-page="program"] .start-page .timeline-fold .slot-time[data-xi-from]::before { content: attr(data-xi-from); display: block; }
+body[data-page="program"] .start-page .timeline-fold .slot-time[data-xi-from]::after { content: attr(data-xi-to); display: block; }
+body[data-page="program"] .start-page .timeline-fold .slot-node.is-gap { width: var(--node-w); height: var(--node-w); margin: 6px 0 0; border-style: dashed; }
+body[data-page="program"] .start-page .timeline-fold button { border: 0; padding: 0; margin-top: 8px; color: var(--muted); font: 500 var(--fs-3)/1.2 var(--sans); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+body[data-page="program"] .start-page .timeline-fold button:hover { color: var(--ink); }
+body[data-page="program"] .start-page .timeline-fold button > span { text-decoration: none; display: inline-block; }
