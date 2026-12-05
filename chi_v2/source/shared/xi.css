@@ -743,3 +743,15 @@ body[data-page="map"] button[data-floor],
 html:root { --r: 4px; --r-panel: 8px; }
 /* keep the today dot round (the square-segment rule above must not reach it) */
 .date-slider .today-dot, .date-slider .date-dot { border-radius: 50% !important; }
+
+/* People: selection bar — "× 1 selected" + one action. Phones: a floating
+   black bar 16px from the edges above the tab bar (Ask CHI steps aside while
+   it is up); desktop keeps its centred position. */
+body[data-page="people"] #compareBar { align-items: center; gap: 4px !important; border-radius: 8px !important; box-shadow: 0 6px 24px rgba(0,0,0,.18) !important; padding: 6px 6px 6px 4px !important; }
+body[data-page="people"] #compareBar p { margin: 0 auto 0 4px !important; color: #fff; font-size: var(--fs-3) !important; }
+body[data-page="people"] #clearSelection { width: 44px; height: 44px; display: grid; place-items: center; padding: 0; color: #fff !important; }
+body[data-page="people"] #viewSelected { min-height: 44px; padding: 0 16px !important; border: 0 !important; border-radius: 4px !important; background: #D8FE5C !important; color: #000 !important; font-weight: 600; }
+@media (max-width: 900px) {
+  body[data-page="people"] #compareBar { left: 16px !important; right: 16px !important; width: auto !important; min-width: 0 !important; transform: none !important; bottom: calc(84px + env(safe-area-inset-bottom)) !important; min-height: 56px; }
+  body.chi-shell-body.xi-selecting .chat-launcher:not(.is-open) { display: none !important; }
+}
