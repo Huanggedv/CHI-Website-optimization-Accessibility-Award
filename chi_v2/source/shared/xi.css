@@ -824,3 +824,6 @@ body[data-page="program"] .date-slider .today-dot { width: 1px !important; heigh
 /* Tab bar: the My count sits in the same spot on every page (Program's own
    styles pushed it to the right edge) */
 body.chi-shell-body .chi-tabbar .chi-badge { left: calc(50% + 8px) !important; right: auto !important; }
+
+/* Program: no "Up next" tag on cards (Happening now stays) */
+body[data-page="program"] .status-badge.card-status.next { display: none !important; }
