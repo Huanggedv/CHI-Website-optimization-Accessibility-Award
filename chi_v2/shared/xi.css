@@ -665,3 +665,12 @@ body[data-page="map"] .xi-find { display: none; }
   .xi-sheet-foot #clearFilters { flex: 1; height: 48px !important; min-height: 48px; margin: 0; border: 1px solid var(--line, #e5e5e5); background: #fff; color: #000; font: 500 var(--fs-3)/1 Geist, system-ui, sans-serif; justify-self: auto; }
   .xi-sheet-done { flex: 1; height: 48px; border: 1px solid #000; background: #000; color: #fff; font: 500 var(--fs-3)/1 Geist, system-ui, sans-serif; cursor: pointer; }
 }
+
+/* People > Affiliations cards: name on the left, head count on the right
+   (shared/xi.js), topics under them in up to two lines */
+body[data-page="people"] .affiliation-card { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 12px; align-items: start; }
+body[data-page="people"] .affiliation-card > h3 { grid-column: 1; }
+body[data-page="people"] .affiliation-card > p { grid-column: 1 / -1; }
+body[data-page="people"] .xi-aff-count { grid-column: 2; grid-row: 1; display: inline-flex; align-items: center; gap: 4px; height: 24px; padding: 0 8px; margin-top: 2px; background: #f2f2f2; color: #000; font: 500 var(--fs-2)/1 var(--mono, ui-monospace, monospace); white-space: nowrap; }
+body[data-page="people"] .xi-aff-count svg { width: 14px; height: 14px; }
+.xi-sr { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
