@@ -519,7 +519,7 @@ footer a { color: var(--purple-strong); font-weight: 500; }
   .directory-header, .results-toolbar, footer { align-items: start; flex-direction: column; }
   .search-panel { flex-direction: column; }
   .filter-section { grid-template-columns: 1fr; gap: 8px; }
-  .directory-results { grid-template-columns: 1fr; }
+  .directory-results { grid-template-columns: minmax(0, 1fr); padding-right: 16px; }
   /* Phones: a thin vertical index at the right edge (like a contacts list), shown while the list is on screen */
   .alphabet-rail { position: fixed; top: 64px; bottom: calc(140px + env(safe-area-inset-bottom)); right: 0; z-index: 30; width: 24px; display: flex; flex-direction: column; justify-content: center; gap: 0; padding: 0; overflow: visible; border: 0; background: transparent; touch-action: none; opacity: 0; pointer-events: none; transition: opacity .15s; }
   body.az-on .alphabet-rail { opacity: 1; pointer-events: auto; }
