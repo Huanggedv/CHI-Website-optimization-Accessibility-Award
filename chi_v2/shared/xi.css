@@ -464,3 +464,7 @@ body[data-page="my"] main.my .tabs [role="tab"]::after { height: 3px !important;
    links on the Papers / People tabs) use the site's link weight, 500 (was 700),
    with the 1px underline used by the other pages' links. */
 body[data-page="my"] main.my #app a, body[data-page="my"] main.my .panel-foot a { font-weight: 500 !important; text-decoration-thickness: 1px !important; text-underline-offset: 3px; }
+
+/* My empty states: no "Open in Program" link in the box (the link under the
+   box already goes there), on the Plan and Papers tabs. */
+body[data-page="my"] main.my .empty a[href="../program/"] { display: none !important; }
