@@ -182,3 +182,57 @@
   window.addEventListener('chi-store', sync);
   sync();
 })();
+
+/* People: search works like Map's. A search button sits at the right end of
+   the People / Affiliations tab row; pressing it turns the rest of that row
+   into the search field for the open tab, and the button becomes Close. Close
+   or Escape clears the search and folds it away. "Clear filters" moves to the
+   end of the Relationship row; Affiliations' "Clear search" is replaced by Close. */
+(function () {
+  if (document.body.getAttribute('data-page') !== 'people') return;
+  var ICON_SEARCH = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>';
+  var ICON_CLOSE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>';
+  function setup() {
+    var row = document.getElementById('directoryTabsRow');
+    var pp = document.getElementById('peopleSearchPanel'), ap = document.getElementById('affiliationSearchPanel');
+    if (!row || !pp || !ap || row.querySelector('.xi-dir-searchbtn')) return;
+    var tabs = row.querySelector('.directory-tabs');
+    tabs.insertAdjacentElement('afterend', ap);
+    tabs.insertAdjacentElement('afterend', pp);
+    var clear = document.getElementById('clearFilters'), rel = document.querySelector('.filter-section.compact');
+    if (clear && rel) rel.appendChild(clear);
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'xi-dir-searchbtn';
+    row.appendChild(btn);
+    var inputs = [document.getElementById('searchInput'), document.getElementById('affiliationSearchInput')];
+    function current() { return pp.hidden ? inputs[1] : inputs[0]; }
+    function isOpen() { return document.body.classList.contains('xi-dir-searching'); }
+    function setOpen(open, focus) {
+      document.body.classList.toggle('xi-dir-searching', open);
+      btn.setAttribute('aria-expanded', String(open));
+      btn.setAttribute('aria-label', open ? 'Close' : 'Search');
+      btn.innerHTML = open ? ICON_CLOSE : ICON_SEARCH;
+      if (open && focus) current().focus();
+    }
+    function shut() {
+      inputs.forEach(function (i) { if (i && i.value) { i.value = ''; i.dispatchEvent(new Event('input', { bubbles: true })); } });
+      ['peopleSuggestions', 'affiliationSuggestions'].forEach(function (id) { var l = document.getElementById(id); if (l) l.hidden = true; });
+      inputs.forEach(function (i) { if (i) i.setAttribute('aria-expanded', 'false'); });
+      setOpen(false); btn.focus();
+    }
+    btn.addEventListener('click', function () { if (isOpen()) shut(); else setOpen(true, true); });
+    row.addEventListener('keydown', function (e) {
+      if (e.key !== 'Escape' || !isOpen()) return;
+      var open = ['peopleSuggestions', 'affiliationSuggestions'].some(function (id) { var l = document.getElementById(id); return l && !l.hidden; });
+      if (!open) { e.preventDefault(); shut(); }
+    });
+    setOpen(false);
+    /* a search set by the page (e.g. clicking an affiliation) opens the field */
+    function sync() { if (!isOpen() && current() && current().value) setOpen(true); }
+    new MutationObserver(sync).observe(document.querySelector('.directory') || document.body, { childList: true, subtree: true });
+    sync();
+  }
+  setup();
+  new MutationObserver(setup).observe(document.body, { childList: true, subtree: true });
+})();
