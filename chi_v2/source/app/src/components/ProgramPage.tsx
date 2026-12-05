@@ -30,25 +30,28 @@ export function ProgramPage(props: Props) {
 
   return (
     <main className="program-page">
-      <section className="program-intro program-hero" style={{ '--cover': `url("${PROGRAM_HERO}")` } as CSSProperties}>
+      <header className="program-hero" style={{ '--cover': `url("${PROGRAM_HERO}")` } as CSSProperties}>
         <div className="shell">
           <h1>Program</h1>
-          <form className="program-search" role="search" onSubmit={(event) => event.preventDefault()}>
-            <label htmlFor="program-search-input" className="sr-only">Search the program</label>
-            <span aria-hidden="true">⌕</span>
-            <input
-              id="program-search-input"
-              type="search"
-              value={query}
-              placeholder="Search sessions, papers, authors, rooms or topics"
-              autoComplete="off"
-              onChange={(event) => setQuery(event.target.value)}
-              onKeyDown={(event) => event.key === 'Escape' && setQuery('')}
-            />
-            {query && <button type="button" className="search-clear" onClick={() => setQuery('')}>Clear</button>}
-          </form>
         </div>
-      </section>
+      </header>
+
+      <div className="program-search-wrap shell">
+        <form className="program-search" role="search" onSubmit={(event) => event.preventDefault()}>
+          <label htmlFor="program-search-input" className="sr-only">Search the program</label>
+          <span aria-hidden="true">⌕</span>
+          <input
+            id="program-search-input"
+            type="search"
+            value={query}
+            placeholder="Search sessions, papers, authors, rooms or topics"
+            autoComplete="off"
+            onChange={(event) => setQuery(event.target.value)}
+            onKeyDown={(event) => event.key === 'Escape' && setQuery('')}
+          />
+          {query && <button type="button" className="search-clear" onClick={() => setQuery('')}>Clear</button>}
+        </form>
+      </div>
 
       {hits ? (
         <section className="program-content shell search-results" aria-live="polite">
