@@ -729,3 +729,5 @@ input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), select, te
 /* stay square */
 .date-slider, .date-slider *, .aw-types, .aw-types *, .aw-view, .aw-view *,
 .alphabet-rail button, .page-hero, .detail-hero { border-radius: 0 !important; }
+/* keep the today dot round (the square-segment rule above must not reach it) */
+.date-slider .today-dot, .date-slider .date-dot { border-radius: 50% !important; }
