@@ -817,3 +817,6 @@ body[data-page="program"] .card-cover::before,
 body[data-page="program"] .start-page .slot-card.has-cover::before,
 body[data-page="program"] .now-strip .now-live::before { filter: none !important; }
 body[data-page="program"] .card-cover::after { background: linear-gradient(180deg, rgba(0,0,0,.05) 0%, rgba(0,0,0,.45) 45%, rgba(0,0,0,.88) 100%) !important; }
+
+/* Program: no green "today" dot on the date tabs (kept for screen readers) */
+body[data-page="program"] .date-slider .today-dot { width: 1px !important; height: 1px !important; overflow: hidden !important; clip-path: inset(50%) !important; background: none !important; }
