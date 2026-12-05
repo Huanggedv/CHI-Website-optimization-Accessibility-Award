@@ -621,3 +621,20 @@ body[data-page="map"] .xi-find { display: none; }
   body[data-page="people"] .xi-filters-btn:not([hidden]) { border: 0 !important; padding: 0 8px !important; color: #000; }
   body[data-page="people"] .xi-filters-btn[aria-expanded="true"] { background: #f2f2f2 !important; color: #000 !important; border: 0 !important; }
 }
+
+/* People on phones: no second line above "200 people" (the tab row's own line
+   already separates it); the count sits 20px under the tabs */
+@media (max-width: 900px) {
+  body[data-page="people"] .directory > .results-toolbar { border-top: 0 !important; margin-top: 20px !important; padding-top: 0 !important; }
+}
+
+/* Ask CHI on every page and width: the same black circle at the bottom right
+   with green bars (phones: above the tab bar, see above). While the panel is
+   open the page's own close/launcher styles apply. */
+@media (min-width: 901px) {
+  body.chi-shell-body .chat-launcher:not(.is-open) { position: fixed !important; top: auto !important; left: auto !important; bottom: 24px !important; right: 24px !important; z-index: 90 !important;
+    width: 56px !important; height: 56px !important; min-width: 0 !important; min-height: 0 !important; padding: 0 !important; display: grid !important; place-items: center; border-radius: 50% !important; background: #000 !important; box-shadow: 0 4px 14px rgba(0,0,0,.18) !important; }
+  body.chi-shell-body .chat-launcher:not(.is-open) > span:last-child { position: absolute !important; width: 1px !important; height: 1px !important; overflow: hidden !important; clip: rect(0 0 0 0) !important; white-space: nowrap !important; }
+  body.chi-shell-body .chat-launcher:not(.is-open) .assistant-mark { width: 26px !important; height: 26px !important; padding: 4px 3px !important; background: transparent !important; gap: 3px !important; }
+  body.chi-shell-body .chat-launcher:not(.is-open) .assistant-mark i { background: #D8FE5C !important; width: 4px !important; }
+}
