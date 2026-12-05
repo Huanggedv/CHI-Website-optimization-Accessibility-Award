@@ -2,14 +2,19 @@ import { flushSync } from 'react-dom'
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { conferenceDays, getSessionById } from './data/sessions'
 import { InterestSelector } from './components/InterestSelector'
-import { LayoutSwitch } from './components/LayoutSwitch'
 import { ProgramPage } from './components/ProgramPage'
 import { SessionDetail } from './components/SessionDetail'
-import { StartPage } from './components/StartPage'
 import { Chatbot } from './components/Chatbot'
-import { LayoutContext, loadLayout, saveLayout, type Layout } from './lib/layout'
+import { LayoutContext } from './lib/layout'
 import { externalHref, parseRoute, routeToSearch, type Route } from './lib/route'
 import { setInterests, useInterests } from './lib/store'
+
+const home: Route = { view: 'program' }
+
+function readProgramRoute(): Route {
+  const route = parseRoute(window.location.search, home)
+  return route.view === 'start' ? home : route
+}
 
 function App() {
   const [selectedDate, setSelectedDateState] = useState<string>(() => {
@@ -26,14 +31,10 @@ function App() {
   const interests = useInterests()
   const [topic, setTopic] = useState<string | null>(null)
   const [showInterests, setShowInterests] = useState(false)
-  const [layout, setLayout] = useState<Layout>(loadLayout)
-  const home: Route = layout === 'day' ? { view: 'start' } : { view: 'program' }
-  const [route, setRoute] = useState<Route>(() => parseRoute(window.location.search, loadLayout() === 'day' ? { view: 'start' } : { view: 'program' }))
+  const [route, setRoute] = useState<Route>(readProgramRoute)
   // Session pages stay mounted once opened (just hidden), so coming back finds them exactly as left.
   const [visited, setVisited] = useState<string[]>(() => (route.view === 'session' ? [route.id] : []))
   const pendingScroll = useRef<number>(window.history.state?.scroll ?? 0)
-  const homeRef = useRef<Route>(home)
-  homeRef.current = home
 
   useLayoutEffect(() => {
     window.scrollTo({ top: pendingScroll.current, behavior: 'instant' })
@@ -41,7 +42,7 @@ function App() {
 
   useEffect(() => {
     const handlePopState = (event: PopStateEvent) => {
-      const next = parseRoute(window.location.search, homeRef.current)
+      const next = readProgramRoute()
       pendingScroll.current = event.state?.scroll ?? 0
       if (next.view === 'session') setVisited((list) => (list.includes(next.id) ? list : [...list, next.id]))
       setRoute(next)
@@ -88,25 +89,18 @@ function App() {
   }
 
   const toggleTopic = (keyword: string) => setTopic((current) => (current === keyword.toLowerCase() ? null : keyword.toLowerCase()))
-  const changeLayout = (next: Layout) => {
-    if (next === layout) return
-    saveLayout(next)
-    setLayout(next)
-    go(next === 'day' ? { view: 'start' } : { view: 'program' })
-  }
   const sessionRoute = route.view === 'session' ? route : null
 
   return (
-    <LayoutContext.Provider value={layout}>
-      <div hidden={route.view !== 'program' && !(sessionRoute && !getSessionById(sessionRoute.id) && layout === 'classic')}>
+    <LayoutContext.Provider value="classic">
+      <div hidden={route.view !== 'program' && !(sessionRoute && !getSessionById(sessionRoute.id))}>
         <ProgramPage
           selectedDate={selectedDate}
-          onSelectDate={(date) => { setSelectedDate(date); window.scrollTo({ top: 0, behavior: 'smooth' }) }}
+          onSelectDate={setSelectedDate}
           interests={interests}
           onOpenInterests={() => setShowInterests(true)}
           onGo={go}
           topic={topic}
-          onTopic={toggleTopic}
         />
       </div>
       {visited.map((id) => {
@@ -118,20 +112,10 @@ function App() {
           </div>
         )
       })}
-      {route.view === 'start' && (
-        <StartPage
-          interests={interests}
-          selectedDate={selectedDate}
-          onSelectDate={setSelectedDate}
-          onOpenInterests={() => setShowInterests(true)}
-          onGo={go}
-        />
-      )}
       {showInterests && (
         <InterestSelector selected={interests} onChange={setInterests} onClose={() => setShowInterests(false)} />
       )}
       <Chatbot interests={interests} onGo={go} />
-      <LayoutSwitch layout={layout} onChange={changeLayout} />
     </LayoutContext.Provider>
   )
 }
