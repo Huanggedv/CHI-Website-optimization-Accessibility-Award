@@ -804,3 +804,9 @@ body[data-page="people"] #bulkSaveDialog .bp-detail .choice-option input:focus-v
 body[data-page="people"] #bulkSaveDialog .bp-detail select, body[data-page="people"] #bulkSaveDialog .bp-detail textarea { min-height: 44px; border: 1px solid transparent !important; border-radius: 4px !important; background-color: #F5F5F5 !important; }
 body[data-page="people"] .xi-added p { display: flex; align-items: center; gap: 10px; }
 body[data-page="people"] .xi-added p svg { flex: none; }
+
+/* Program (phones): session photo cards no taller than they need — a strip
+   of photo above the title instead of a tall empty band */
+@media (max-width: 640px) {
+  body[data-page="program"] .session-card .card-cover { min-height: 164px !important; padding-top: 48px !important; }
+}
