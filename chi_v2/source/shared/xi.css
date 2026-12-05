@@ -534,8 +534,11 @@ body[data-page="program"] .start-page .timeline-fold button { text-decoration: n
 
 /* 4. Photo headers on phones: 180px instead of 260px (Program, Awards, Accessibility) */
 @media (max-width: 600px) {
-  :root { --xi-hero-h: 180px; }
-  body[data-page="program"] .start-page .next-up, body[data-page="program"] .start-page .next-up.has-cover, body[data-page="program"] .start-page .next-up.is-empty { min-height: var(--xi-hero-h) !important; padding-top: 56px !important; }
+  /* 200px: room for a two-line title ("No plans on Wednesday") under the
+     Day / Classic switch. Program's photo is a fixed height, so switching days
+     never moves the day tabs below it. */
+  :root { --xi-hero-h: 200px; }
+  body[data-page="program"] .start-page .next-up, body[data-page="program"] .start-page .next-up.has-cover, body[data-page="program"] .start-page .next-up.is-empty { min-height: 0 !important; height: var(--xi-hero-h) !important; padding-top: 0 !important; overflow: hidden; align-content: end !important; }
   /* Awards: the numbers go under the photo, on white */
   body[data-page="awards"] .awards-photo { height: auto !important; overflow: visible !important; background: #fff !important; }
   body[data-page="awards"] .awards-photo > img, body[data-page="awards"] .awards-photo > div[aria-hidden="true"] { bottom: auto !important; height: var(--xi-hero-h) !important; }
