@@ -205,18 +205,21 @@ body.chi-shell-body #recommendation-catalog-title.page-hero-title {
 .rec-filter-chips button { min-height: 44px; overflow-wrap: anywhere; }
 .rec-filter-dialog { width: min(448px, calc(100% - 32px)); max-height: 85dvh; padding: 0; border: 1px solid var(--line); background: var(--card); color: var(--ink); }
 .rec-filter-dialog::backdrop { background: rgba(0,0,0,.4); }
+html:has(.rec-filter-dialog[open]), html:has(.rec-filter-dialog[open]) body { overflow: hidden !important; }
 .rec-filter-dialog form { display: flex; flex-direction: column; max-height: 85dvh; }
 .rec-filter-dialog .xi-sheet-head, .rec-filter-dialog .xi-sheet-foot { display: flex; align-items: center; gap: 12px; padding: 12px 16px; }
 .rec-filter-dialog .xi-sheet-head { justify-content: space-between; border-bottom: 1px solid var(--line); }
 .rec-filter-dialog .xi-sheet-head h2 { margin: 0; font-size: var(--fs-5); }
 .rec-filter-dialog .xi-sheet-x { display: grid; place-items: center; width: 44px; height: 44px; border: 0; padding: 0; background: transparent; color: inherit; cursor: pointer; }
-.rec-filter-dialog .xi-sheet-body { display: grid; gap: 12px; padding: 16px; overflow-y: auto; }
-.rec-filter-dialog label { display: grid; gap: 6px; font-size: var(--fs-2); font-weight: 500; }
-.rec-filter-dialog select { width: 100%; min-height: 44px; padding: 0 10px; border: 1px solid var(--line); color: var(--ink); background: var(--card); font: inherit; }
+.rec-filter-dialog .xi-sheet-body { display: grid; gap: 16px; padding: 20px 16px 16px; overflow-y: auto; }
+.rec-filter-dialog fieldset { min-inline-size: 0; margin: 0; padding: 0; border: 0; }
+.rec-filter-dialog legend { margin-bottom: 8px; padding: 0; }
+.rec-filter-options { display: flex; flex-wrap: wrap; gap: 8px; }
+.rec-filter-options .filter-chip { min-height: 44px; max-width: 100%; padding: 0 12px; font-size: var(--fs-2); overflow-wrap: anywhere; }
 .rec-filter-dialog .xi-sheet-foot { border-top: 1px solid var(--line); }
 .rec-filter-dialog .xi-sheet-foot button { flex: 1; min-height: 48px; }
 @media (max-width: 900px) {
-  .rec-filter-dialog { position: fixed; inset: auto 0 0; width: 100%; max-width: none; margin: 0; border-inline: 0; border-bottom: 0; padding-bottom: env(safe-area-inset-bottom); }
+  .rec-filter-dialog { position: fixed; inset: auto 0 0; width: 100%; max-width: none; margin: 0; border-inline: 0; border-bottom: 0; border-top-color: var(--ink); padding-bottom: env(safe-area-inset-bottom); }
 }
 
 .recommendation-section { padding: 62px 0 0; }
@@ -828,13 +831,39 @@ main { padding-bottom: 96px; }
             <div id="recFilterChips" class="rec-filter-chips"></div>
             <dialog id="recFilterDialog" class="rec-filter-dialog" aria-labelledby="recFilterTitle">
               <form id="recFilterForm">
-                <div class="xi-sheet-head"><h2 id="recFilterTitle">Filters</h2><button id="recFilterClose" class="xi-sheet-x" type="button" aria-label="Close"><span aria-hidden="true">×</span></button></div>
+                <div class="xi-sheet-head"><h2 id="recFilterTitle">Filters</h2><button id="recFilterClose" class="xi-sheet-x" type="button" aria-label="Close"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
                 <div class="xi-sheet-body">
-              <label><span>Research topic</span><select id="recommendationTopic"><option value="All topics">All topics</option><option value="Human-AI Interaction">Human-AI Interaction</option><option value="Accessibility">Accessibility</option><option value="Critical Design">Critical Design</option><option value="Learning Technologies">Learning Technologies</option><option value="Social Computing">Social Computing</option></select></label>
-              <label><span>Content type</span><select id="recommendationType"><option value="All types">All types</option><option value="Paper">Paper</option><option value="Session">Session</option><option value="Talk">Talk</option></select></label>
-              <label><span>Date</span><select id="recommendationDate"><option value="All dates">All dates</option><option value="Mon 10 May">Mon 10 May</option><option value="Tue 11 May">Tue 11 May</option><option value="Wed 12 May">Wed 12 May</option></select></label>
+                  <fieldset id="recommendationTopic">
+                    <legend class="filter-label">Explore across</legend>
+                    <div class="rec-filter-options">
+                      <button class="filter-chip active" type="button" data-value="All topics" aria-pressed="true">All topics</button>
+                      <button class="filter-chip" type="button" data-value="Human-AI Interaction" aria-pressed="false">Human-AI Interaction</button>
+                      <button class="filter-chip" type="button" data-value="Accessibility" aria-pressed="false">Accessibility</button>
+                      <button class="filter-chip" type="button" data-value="Critical Design" aria-pressed="false">Critical Design</button>
+                      <button class="filter-chip" type="button" data-value="Learning Technologies" aria-pressed="false">Learning Technologies</button>
+                      <button class="filter-chip" type="button" data-value="Social Computing" aria-pressed="false">Social Computing</button>
+                    </div>
+                  </fieldset>
+                  <fieldset id="recommendationType">
+                    <legend class="filter-label">Content type</legend>
+                    <div class="rec-filter-options">
+                      <button class="filter-chip active" type="button" data-value="All types" aria-pressed="true">All types</button>
+                      <button class="filter-chip" type="button" data-value="Paper" aria-pressed="false">Paper</button>
+                      <button class="filter-chip" type="button" data-value="Session" aria-pressed="false">Session</button>
+                      <button class="filter-chip" type="button" data-value="Talk" aria-pressed="false">Talk</button>
+                    </div>
+                  </fieldset>
+                  <fieldset id="recommendationDate">
+                    <legend class="filter-label">Date</legend>
+                    <div class="rec-filter-options">
+                      <button class="filter-chip active" type="button" data-value="All dates" aria-pressed="true">All dates</button>
+                      <button class="filter-chip" type="button" data-value="Mon 10 May" aria-pressed="false">Mon 10 May</button>
+                      <button class="filter-chip" type="button" data-value="Tue 11 May" aria-pressed="false">Tue 11 May</button>
+                      <button class="filter-chip" type="button" data-value="Wed 12 May" aria-pressed="false">Wed 12 May</button>
+                    </div>
+                  </fieldset>
                 </div>
-                <div class="xi-sheet-foot"><button id="clearRecommendationFilters" class="secondary-button" type="button">Clear filters</button><button class="primary-button" type="submit">Apply</button></div>
+                <div class="xi-sheet-foot"><button id="clearRecommendationFilters" class="secondary-button" type="button">Clear filters</button><button class="primary-button xi-sheet-done" type="submit">Done</button></div>
               </form>
             </dialog>
           </section>
@@ -2056,18 +2085,30 @@ const recommendationFilterKeys = ["recommendationTopic", "recommendationType", "
 const recFilterDialog = $("#recFilterDialog");
 const recFilterTrigger = $("#recFilterTrigger");
 
+function recommendationFilterOptions(key) {
+  return $$(".filter-chip", document.getElementById(key));
+}
+
+function selectRecommendationFilter(key, value) {
+  recommendationFilterOptions(key).forEach(option => {
+    const selected = option.dataset.value === value;
+    option.classList.toggle("active", selected);
+    option.setAttribute("aria-pressed", String(selected));
+  });
+}
+
 function syncRecommendationFilterSummary() {
   const chips = $("#recFilterChips");
   const active = recommendationFilterKeys.flatMap(key => {
-    const select = document.getElementById(key);
-    const option = [...select.options].find(item => item.value === state[key]);
-    if (!option || option === select.options[0]) return [];
+    const options = recommendationFilterOptions(key);
+    const option = options.find(item => item.dataset.value === state[key]);
+    if (!option || option === options[0]) return [];
     const chip = document.createElement("button");
     chip.type = "button";
     chip.className = "secondary-button";
     chip.textContent = option.textContent + " ×";
     chip.addEventListener("click", () => {
-      state[key] = select.options[0].value;
+      state[key] = options[0].dataset.value;
       renderRecommendations();
       recFilterTrigger.focus();
     });
@@ -2078,9 +2119,8 @@ function syncRecommendationFilterSummary() {
 }
 
 function syncRecommendationFilterControls() {
-  [["recommendationTopic", "catalogTopic", state.recommendationTopic], ["recommendationType", "catalogType", state.recommendationType], ["recommendationDate", "catalogDate", state.recommendationDate]].forEach(([primaryId, catalogId, value]) => {
-    const primary = document.getElementById(primaryId); const catalog = document.getElementById(catalogId);
-    if (primary) primary.value = value;
+  [["catalogTopic", state.recommendationTopic], ["catalogType", state.recommendationType], ["catalogDate", state.recommendationDate]].forEach(([catalogId, value]) => {
+    const catalog = document.getElementById(catalogId);
     if (catalog) catalog.value = value;
   });
 }
@@ -2209,8 +2249,13 @@ $$('.recommendation-lens').forEach(button => button.addEventListener("click", ()
   $$('.recommendation-lens').forEach(item => item.classList.toggle("active", item === button));
   renderRecommendations(); showToast(`Recommendation category changed to ${state.recommendationCategory}.`);
 }));
+recommendationFilterKeys.forEach(key => {
+  recommendationFilterOptions(key).forEach(option => {
+    option.addEventListener("click", () => selectRecommendationFilter(key, option.dataset.value));
+  });
+});
 recFilterTrigger.addEventListener("click", () => {
-  syncRecommendationFilterControls();
+  recommendationFilterKeys.forEach(key => selectRecommendationFilter(key, state[key]));
   recFilterDialog.showModal();
   recFilterTrigger.setAttribute("aria-expanded", "true");
 });
@@ -2221,7 +2266,10 @@ recFilterDialog.addEventListener("close", () => {
 });
 $("#recFilterForm").addEventListener("submit", event => {
   event.preventDefault();
-  recommendationFilterKeys.forEach(key => { state[key] = document.getElementById(key).value; });
+  recommendationFilterKeys.forEach(key => {
+    const options = recommendationFilterOptions(key);
+    state[key] = (options.find(option => option.classList.contains("active")) || options[0]).dataset.value;
+  });
   recFilterDialog.close();
   renderRecommendations();
 });
@@ -2236,7 +2284,7 @@ function syncFilterIdle() {
 addEventListener("hashchange", () => setTimeout(syncFilterIdle));
 setTimeout(syncFilterIdle);
 $("#clearRecommendationFilters").addEventListener("click", () => {
-  recommendationFilterKeys.forEach(key => { document.getElementById(key).selectedIndex = 0; });
+  recommendationFilterKeys.forEach(key => selectRecommendationFilter(key, recommendationFilterOptions(key)[0].dataset.value));
 });
 $("#moreRecommendationContent").addEventListener("click", () => {
   history.pushState({recCatalog: true}, "", "#recommendations-content");
