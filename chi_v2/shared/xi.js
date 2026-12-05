@@ -706,13 +706,13 @@
   new MutationObserver(tip).observe(document.body, { childList: true, subtree: true }); tip();
 })();
 
-/* People: hand-drawn avatars (shared/avatars/avatar-1…6.webp) in place of the
+/* People: hand-drawn avatars (shared/avatars/avatar-1…11.webp) in place of the
    generated SVG faces. Each person keeps the same drawing everywhere (cards,
    drawer, related people), picked from the page's own avatarHash of their id. */
 (function () {
   if (document.body.getAttribute('data-page') !== 'people') return;
   if (typeof window.personAvatar !== 'function' || typeof window.avatarHash !== 'function') return;
-  var COUNT = 6;
+  var COUNT = 11;
   window.personAvatar = function (person) {
     var n = window.avatarHash(person.id || person.name) % COUNT + 1;
     return '<span class="avatar xi-avatar" aria-hidden="true"><img src="../shared/avatars/avatar-' + n + '.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></span>';
