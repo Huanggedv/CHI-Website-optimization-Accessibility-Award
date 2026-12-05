@@ -621,3 +621,26 @@ body { font-variant-numeric: tabular-nums; }
 .content-type.session, .content-type.talk { background: transparent !important; color: var(--label-ink) !important; box-shadow: none !important; }
 [dir="rtl"] .status-badge.next::before, [dir="rtl"] .badge.next::before { content: "← "; }
 .interest-count, .my-int-count { font: var(--label) !important; }
+
+/* =====================================================================
+   Spacing system — three steps, used everywhere between blocks:
+   --space-section  64px (phone 48): between page sections
+   --space-group    48px (phone 32): between groups inside a section (topic rows, A–Z letters, days)
+   --space-block    32px (phone 24): between a heading/control row and what it introduces
+   ===================================================================== */
+:root { --space-section: 64px; --space-group: 48px; --space-block: 32px; }
+@media (max-width: 620px) { :root { --space-section: 48px; --space-group: 32px; --space-block: 24px; } }
+
+/* Program: hero → (now strip) → day tabs → content */
+.now-wrap, .date-nav-wrap { margin-top: var(--space-block) !important; }
+.start-page .start-body { padding-top: var(--space-block) !important; padding-bottom: var(--space-section) !important; }
+.start-page .timeline-slot { padding-top: calc(var(--space-block) / 2) !important; padding-bottom: calc(var(--space-block) / 2) !important; }
+/* Program (classic view) and session page */
+.program-content { padding-top: var(--space-block) !important; padding-bottom: var(--space-section) !important; }
+.detail-layout { padding-top: var(--space-section) !important; padding-bottom: var(--space-section) !important; }
+/* People: letters, and Recommended: sections and topic rows */
+.alphabet-group + .alphabet-group { margin-top: var(--space-group) !important; }
+.recommendation-section { padding-top: var(--space-section) !important; }
+.interest-row + .interest-row { margin-top: calc(var(--space-group) - 28px); }
+/* My: next-up card → lists; day to day */
+.my .box { margin-top: var(--space-group) !important; }
