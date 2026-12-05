@@ -1,4 +1,5 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useState, type CSSProperties } from 'react'
+import { photoUrl } from '../data/images'
 import type { Interest } from '../data/interests'
 import { conferenceDays, sessions } from '../data/sessions'
 import { getSessionsByTopic } from '../lib/relevance'
@@ -16,6 +17,7 @@ interface Props {
   topic: string | null
 }
 
+const PROGRAM_HERO = photoUrl('photo-1540575467063-178a50c2df87')
 const QUERY_KEY = 'chi-program-query'
 const readQuery = () => { try { return window.sessionStorage.getItem(QUERY_KEY) ?? '' } catch { return '' } }
 
@@ -28,23 +30,23 @@ export function ProgramPage(props: Props) {
 
   return (
     <main className="program-page">
-      <section className="program-header">
+      <section className="program-intro program-hero" style={{ '--cover': `url("${PROGRAM_HERO}")` } as CSSProperties}>
         <div className="shell">
-        <h1>Program</h1>
-        <form className="program-search" role="search" onSubmit={(event) => event.preventDefault()}>
-          <label htmlFor="program-search-input" className="sr-only">Search the program</label>
-          <span aria-hidden="true">⌕</span>
-          <input
-            id="program-search-input"
-            type="search"
-            value={query}
-            placeholder="Search sessions, papers, authors, rooms or topics"
-            autoComplete="off"
-            onChange={(event) => setQuery(event.target.value)}
-            onKeyDown={(event) => event.key === 'Escape' && setQuery('')}
-          />
-          {query && <button type="button" className="search-clear" onClick={() => setQuery('')}>Clear</button>}
-        </form>
+          <h1>Program</h1>
+          <form className="program-search" role="search" onSubmit={(event) => event.preventDefault()}>
+            <label htmlFor="program-search-input" className="sr-only">Search the program</label>
+            <span aria-hidden="true">⌕</span>
+            <input
+              id="program-search-input"
+              type="search"
+              value={query}
+              placeholder="Search sessions, papers, authors, rooms or topics"
+              autoComplete="off"
+              onChange={(event) => setQuery(event.target.value)}
+              onKeyDown={(event) => event.key === 'Escape' && setQuery('')}
+            />
+            {query && <button type="button" className="search-clear" onClick={() => setQuery('')}>Clear</button>}
+          </form>
         </div>
       </section>
 

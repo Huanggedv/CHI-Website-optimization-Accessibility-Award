@@ -794,10 +794,17 @@
     }
     function place() {
       var el = target(i); if (!el) return;
-      var r = el.getBoundingClientRect(), pad = 6;
+      // The display setting zooms the body. Convert viewport rectangles to the tour's CSS coordinates.
+      var bounds = wrap.getBoundingClientRect(), rect = el.getBoundingClientRect();
+      var vw = wrap.offsetWidth, vh = wrap.offsetHeight, pad = 6;
+      var scale = bounds.width / vw || 1;
+      var r = { left: (rect.left - bounds.left) / scale, top: (rect.top - bounds.top) / scale,
+        right: (rect.right - bounds.left) / scale, bottom: (rect.bottom - bounds.top) / scale,
+        width: rect.width / scale, height: rect.height / scale };
+      card.style.maxWidth = Math.max(0, vw - 24) + 'px';
       spot.style.left = (r.left - pad) + 'px'; spot.style.top = (r.top - pad) + 'px';
       spot.style.width = (r.width + pad * 2) + 'px'; spot.style.height = (r.height + pad * 2) + 'px';
-      var cw = card.offsetWidth, ch = card.offsetHeight, vw = innerWidth, vh = innerHeight, gap = 16, x, y, side;
+      var cw = card.offsetWidth, ch = card.offsetHeight, gap = 16, x, y, side;
       if (r.right + gap + cw < vw - 12) { side = 'right'; x = r.right + gap; y = r.top + r.height / 2 - ch / 2; }
       else if (r.bottom + gap + ch < vh - 12) { side = 'bottom'; x = r.left + r.width / 2 - cw / 2; y = r.bottom + gap; }
       else if (r.top - gap - ch > 12) { side = 'top'; x = r.left + r.width / 2 - cw / 2; y = r.top - gap - ch; }
