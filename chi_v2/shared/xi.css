@@ -662,3 +662,8 @@ body[data-page="people"] .xi-aff-count svg { width: 14px; height: 14px; }
    plan", and no line above the first paper; the lines between papers stay */
 body[data-page="program"] .detail-meta dl > div:last-child { border-bottom: 0 !important; }
 body[data-page="program"] .contents-list > .content-item:first-of-type { border-top: 0 !important; padding-top: 0 !important; }
+@media (max-width: 900px) {
+  body[data-page="program"] .detail-meta dl > div:last-child { padding-bottom: 0 !important; }
+  body[data-page="program"] .detail-meta .plan-toggle { margin-top: 24px !important; }
+  body[data-page="program"] .detail-meta { margin-bottom: 24px !important; }
+}
