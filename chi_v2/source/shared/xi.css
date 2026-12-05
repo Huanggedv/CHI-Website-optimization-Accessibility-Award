@@ -846,3 +846,11 @@ body[data-page="program"] .session-card .card-cover .card-status { position: abs
 /* Program: search box with a light grey frame (black only while typing) */
 body[data-page="program"] .program-search { border-color: var(--line, #e5e5e5) !important; }
 body[data-page="program"] .program-search:focus-within { border-color: #000 !important; }
+
+/* Map (phones): the "Next" row's arrow — a 20px chevron, its right edge in
+   line with the Find label above (both 8px in from the page edge) */
+body[data-page="map"] .map-mobile-next { padding-right: 8px !important; }
+body[data-page="map"] .map-mobile-next > span:last-child:not(:first-of-type) { flex: none; width: 20px; height: 20px; margin-right: -6px; font-size: 0 !important; color: #000;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 6l6 6-6 6'/%3E%3C/svg%3E") center / 20px 20px no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 6l6 6-6 6'/%3E%3C/svg%3E") center / 20px 20px no-repeat;
+  background: currentColor; }
