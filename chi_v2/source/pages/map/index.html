@@ -386,6 +386,31 @@ svg.ov{width:100%;height:auto;max-height:100%;display:block}
     position: absolute !important; width: 1px !important; height: 1px !important; margin: -1px !important; padding: 0 !important; overflow: hidden !important; clip: rect(0 0 0 0) !important; white-space: nowrap !important; border: 0 !important;
   }
 }
+.map-mobile-tools, .map-mobile-next, .mobile-floor-label { display: none; }
+@media (max-width: 900px) {
+  body[data-page="map"] .mapview .canvas { padding: 0 !important; }
+  body[data-page="map"] .mapview .canvas :is(.floorbar,.layerbar,.xi-find,.nextchip) { display: none !important; }
+  .mapview .center > h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .map-mobile-tools { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .map-mobile-tools select, .map-find-trigger { min-width: 0; min-height: 44px; padding: 0 10px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); font: 500 var(--fs-2)/1.2 var(--sans); }
+  .map-mobile-tools select { flex: 1 1 auto; max-width: 55%; }
+  .map-find-trigger { display: inline-flex; align-items: center; gap: 6px; justify-content: center; cursor: pointer; }
+  .map-find-trigger.is-on { border-color: var(--ink); background: var(--ink); color: var(--surface); }
+  .map-mobile-next { display: flex; align-items: center; gap: 7px; text-align: start; width: 100%; min-height: 44px; padding: 0; border: 0; background: transparent; color: var(--ink); font: 500 var(--fs-2)/1.3 var(--sans); cursor: pointer; }
+  .map-mobile-next svg { flex: none; width: 14px; height: 14px; }
+  .map-mobile-next .next-title { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--muted); font-weight: 400; }
+  .mobile-floor-label { display: block; fill: var(--ink); font-size: 13px; font-weight: 600; pointer-events: none; }
+}
+.map-find-sheet { position: fixed; inset: auto 0 0; box-sizing: border-box; width: 100%; max-width: none; max-height: 85dvh; margin: 0; padding: 0 0 env(safe-area-inset-bottom); border: 0; border-top: 1px solid var(--ink); background: var(--surface); color: var(--ink); }
+.map-find-sheet::backdrop { background: rgba(0,0,0,.4); }
+html:has(.map-find-sheet[open]), html:has(.map-find-sheet[open]) body { overflow: hidden !important; }
+.map-find-sheet header { display: flex; align-items: center; justify-content: space-between; padding: 12px 16px; border-bottom: 1px solid var(--line); }
+.map-find-sheet h2 { margin: 0; font-size: var(--fs-5); font-weight: 500; }
+.map-find-sheet .map-find-close { display: grid; place-items: center; width: 44px; height: 44px; border: 0; background: transparent; color: inherit; cursor: pointer; }
+.map-find-close svg { width: 20px; height: 20px; }
+.map-find-options { display: flex; flex-wrap: wrap; gap: 8px; padding: 16px; }
+.map-find-options .lyr { min-height: 44px; border: 1px solid var(--line); padding: 0 12px; background: var(--surface); color: var(--ink); }
+.map-find-options .lyr[aria-pressed="true"] { border-color: var(--ink); background: var(--ink); color: var(--surface); box-shadow: none; }
 </style>
 <!-- Xi's edits, loaded last: see shared/xi.css -->
 <link rel="stylesheet" href="../shared/xi.css">
@@ -683,6 +708,7 @@ function overviewSVG(compact=false){
     lifts.forEach(x=>{ const q=pt(i,x,150); s+=`<circle cx="${q[0]}" cy="${q[1]}" r="${S.find==="lift"?3.5:2.5}" class="ldot"/>`; });
     if (isF && S.from && !fromD.unknown){ const q = S.from===ENTRANCE ? pt(i,180,250) : pt(i,doorOf(S.from).x,doorOf(S.from).y); s+=`<circle cx="${q[0]}" cy="${q[1]}" r="5" class="you"/>`; }
     if (isT){ const c=pt(i,tgt.x+tgt.w/2,tgt.y); s+=`<path d="M${c[0]} ${c[1]} l-5 -8 a6 6 0 1 1 10 0 z" class="pinm"/>`; }
+    if (!compact) s+=`<text class="mobile-floor-label" x="${X0+SK+7}" y="${yy+17}">${id}</text>`;
     s+=compact ? `<text x="10" y="${yy+D/2+8}" class="lv" style="font-size:22px">${id}</text></g>` : `<text x="10" y="${yy+D/2-4}" class="lv">${id}</text>${wrapDesc(f.desc).map((l,k)=>`<text x="10" y="${yy+D/2+9+k*11}" class="ld">${esc(l)}</text>`).join("")}</g>`;
   });
   // auditorium
@@ -701,6 +727,7 @@ function overviewSVG(compact=false){
      <polygon class="side" points="${ax},${yt+dA} ${ax+wA},${yt+dA} ${ax+wA},${yt+dA+5} ${ax},${yt+dA+5}"/>
      <polygon class="top" points="${audTop}"/>
      ${isT?`<polygon class="z-tgt" points="${audTop}"/>`:""}
+     <text class="mobile-floor-label" x="${ax+sA+3}" y="${yt+15}">Aud.</text>
      <text x="${(ax+wA/2+sA/2).toFixed(1)}" y="${yt+dA+20}" text-anchor="middle" class="ld">Auditorium</text></g>`;
   return s+`</svg>`;
 }
@@ -722,8 +749,17 @@ function renderMap(){
     `<button data-floor="${x.id}" class="${x.separate?"aud":""}" aria-pressed="${x.id===S.floor}" aria-label="${esc(x.label==="Auditorium"?"Auditorium":"Level "+x.label)}" title="${esc(x.desc)}">${esc(x.separate?"Aud.":x.label)}</button>`).join("");
   const layers = Object.entries(FIND).map(([k,v])=>`<button class="lyr" data-find="${k}" aria-pressed="${S.find===k}" title="${esc(v.title)}">${LAYER_ICON[k]}<span>${esc(v.short)}</span></button>`).join("");
   const open = !!(S.sel || S.find || S.route);
+  const floorOptions = ["ALL", ...FLOORS.map(floor => floor.id)].map(id =>
+    `<option value="${id}"${id===S.floor?" selected":""}>${id==="ALL"?"All levels":esc(lvl(id))}</option>`).join("");
+  const nextLocation = NEXT ? [ROOMS[NEXT.room].floor === "AUD" ? "" : ROOMS[NEXT.room].floor, title(NEXT.room)].filter(Boolean).join(" · ") : "";
   screen.innerHTML = `<div class="mapview${open?" open":""}">
     <section class="center">${S.ret?`<button class="retback" id="retBack">← Back to results</button>`:(BACK&&ARRIVED&&S.sel===ARRIVED?`<button class="retback" id="pageBack">← Back to ${esc(BACK)}</button>`:"")}<h1>${ALL?"All levels":esc(f.label==="Auditorium"?"Auditorium":"Level "+f.label)}</h1>
+      <div class="map-mobile-tools">
+        <select id="mapMobileFloor" aria-label="Floors">${floorOptions}</select>
+        <button class="map-find-trigger${S.find?" is-on":""}" type="button" aria-haspopup="dialog" aria-controls="mapFindSheet"><span>Find</span>${S.find?`<span aria-hidden="true">·</span> <span>${esc(FIND[S.find].short)}</span>`:""}</button>
+      </div>
+      ${!open&&NEXT?`<button class="map-mobile-next" data-open="${esc(NEXT.room)}">${ICON.pin}<span>${NEXT.mine?"My next":"Next"} · ${esc(nextLocation)}</span><span class="next-title">${esc(NEXT.title)}</span><span aria-hidden="true">›</span></button>`:""}
+      <dialog id="mapFindSheet" class="map-find-sheet" aria-labelledby="mapFindTitle"><header><h2 id="mapFindTitle">Find on map</h2><button type="button" class="map-find-close" aria-label="Close">${ICON.x}</button></header><div class="map-find-options">${layers}</div></dialog>
       <div class="canvas${S.picking?" picking":""}">${ALL?overviewSVG():planSVG(f, S.sel, S.route)}
         ${!open&&NEXT?`<button class="nextchip" data-open="${esc(NEXT.room)}">${ICON.pin}<span><em>${NEXT.mine?"My next":"Next"}</em> ${esc(nextLabel(NEXT))}</span></button>`:""}
         <nav class="floorbar" aria-label="Floors">${floors}</nav>
@@ -735,8 +771,24 @@ function renderMap(){
   const rbk=document.getElementById("retBack"); if(rbk) rbk.onclick=()=>{ const r=S.ret; S.ret=null; S.route=false; S.from=null; S.sel=null;
     S.q=r.slice(2); document.getElementById("q").value=S.q; render(); };
   const pbk=document.getElementById("pageBack"); if(pbk) pbk.onclick=()=>history.back();
-  screen.querySelectorAll("[data-find]").forEach(b=>b.onclick=()=>setFind(b.dataset.find));
-  screen.querySelectorAll(".nextchip").forEach(b=>b.onclick=()=>openRoom(b.dataset.open));
+  const mobileFloor = screen.querySelector("#mapMobileFloor");
+  mobileFloor.onchange = () => {
+    S.floor = mobileFloor.value;
+    if (!S.route) S.sel = null;
+    render();
+    screen.querySelector("#mapMobileFloor")?.focus();
+  };
+  const findSheet = screen.querySelector("#mapFindSheet");
+  screen.querySelector(".map-find-trigger").onclick = () => findSheet.showModal();
+  findSheet.querySelector(".map-find-close").onclick = () => findSheet.close();
+  findSheet.addEventListener("click", event => { if (event.target === findSheet) findSheet.close(); });
+  screen.querySelectorAll("[data-find]").forEach(b=>b.onclick=()=>{
+    const inSheet = findSheet.contains(b);
+    if (inSheet) findSheet.close();
+    setFind(b.dataset.find);
+    if (inSheet) screen.querySelector(".map-find-trigger")?.focus();
+  });
+  screen.querySelectorAll(".nextchip, .map-mobile-next").forEach(b=>b.onclick=()=>openRoom(b.dataset.open));
   screen.querySelectorAll(".room").forEach(el=>{ const go=()=>{ if(S.picking){ setFrom(el.dataset.room); return; } S.sel=el.dataset.room; S.find=null; S.route=false; S.from=null; render();};
     el.addEventListener("click",go); el.addEventListener("keydown",e=>{ if(e.key==="Enter"||e.key===" "){e.preventDefault();go();} }); });
   renderPanel();
