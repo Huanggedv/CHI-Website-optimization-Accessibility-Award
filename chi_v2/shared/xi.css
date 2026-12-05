@@ -582,3 +582,17 @@ body[data-page="people"] .xi-filters-btn { display: none; }
   body[data-page="map"] .mapview, body[data-page="map"] .mapview .center { height: auto !important; min-height: 0 !important; }
   body[data-page="map"] .canvas { min-height: 0 !important; }
 }
+
+/* Map on phones: layers behind the "Find" button (shared/xi.js), which sits at
+   the right end of the level buttons. Open, the layer row sits right under the
+   levels, so all controls are above the map. */
+body[data-page="map"] .xi-find { display: none; }
+@media (max-width: 900px) {
+  body[data-page="map"] .canvas { position: relative; }
+  body[data-page="map"] .canvas .floorbar { width: calc(100% - 52px) !important; }
+  body[data-page="map"] .xi-find { display: grid; place-items: center; align-content: center; gap: 2px; position: absolute; right: 0; width: 44px; padding: 0; border: 1px solid #000; background: #fff; color: #000; font: 500 10px/1 var(--sans); cursor: pointer; z-index: 2; }
+  body[data-page="map"] .xi-find svg { width: 18px; height: 18px; }
+  body[data-page="map"] .xi-find[aria-expanded="true"], body[data-page="map"] .xi-find.is-on { background: #000; color: #fff; }
+  body[data-page="map"] .canvas:not(.xi-find-open) .layerbar { display: none !important; }
+  body[data-page="map"] .canvas.xi-find-open .layerbar { order: -1 !important; margin: 8px 0 0 !important; }
+}
