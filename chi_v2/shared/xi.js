@@ -429,7 +429,7 @@
   }
   /* A–Z rail: shown once the list is at the top of the screen */
   function rail() {
-    var list = document.getElementById('peopleGrid') || document.querySelector('.directory-results');
+    var list = [document.getElementById('peopleGrid'), document.getElementById('affiliationGrid')].filter(function (g) { return g && !g.hidden && g.offsetParent; })[0] || document.querySelector('.directory-results');
     var off = phone.matches && list && list.getBoundingClientRect().top > 140;
     document.body.classList.toggle('xi-rail-off', !!off);
   }
@@ -521,5 +521,32 @@
   }
   var box = document.getElementById('myMe');
   if (box) new MutationObserver(sync).observe(box, { childList: true, subtree: true });
+  sync();
+})();
+
+/* People > Affiliations: the head count ("173 people") moves out of the
+   topic line to the right of the name, as a small count (person icon +
+   number, like the counts on My's tabs); the topic line keeps only topics. */
+(function () {
+  if (document.body.getAttribute('data-page') !== 'people') return;
+  var ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5"/></svg>';
+  function sync() {
+    [].forEach.call(document.querySelectorAll('#affiliationGrid .affiliation-card'), function (card) {
+      var p = card.querySelector(':scope > p'), h = card.querySelector(':scope > h3');
+      if (!p || !h) return;
+      var t = p.textContent, i = t.indexOf(' · ');
+      var head = (i === -1 ? t : t.slice(0, i)).trim(), rest = i === -1 ? '' : t.slice(i + 3).trim();
+      var m = head.match(/\d+/);
+      if (!m) return;   /* already split, or no count */
+      var c = card.querySelector('.xi-aff-count');
+      if (!c) { c = document.createElement('span'); c.className = 'xi-aff-count'; h.insertAdjacentElement('afterend', c); }
+      c.innerHTML = ICON + '<span aria-hidden="true">' + m[0] + '</span><span class="xi-sr"></span>';
+      c.lastChild.textContent = head;
+      p.textContent = rest;
+      p.hidden = !rest;
+    });
+  }
+  var grid = document.getElementById('affiliationGrid');
+  if (grid) new MutationObserver(sync).observe(grid, { childList: true, subtree: true, characterData: true });
   sync();
 })();
