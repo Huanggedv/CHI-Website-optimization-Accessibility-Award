@@ -871,3 +871,7 @@ body[data-page="my"] .rows .move a { text-decoration: none !important; border-bo
 /* People: hand-drawn avatars (see xi.js) */
 .avatar.xi-avatar { background: #fff; }
 .avatar.xi-avatar img { width: 100%; height: 100%; display: block; object-fit: cover; }
+
+/* People: no "Clear filters" in the Relationship row (desktop). "All topics" and
+   "All relationships" already reset each row. The phone filter sheet keeps its own. */
+body[data-page="people"] .filter-section.compact #clearFilters { display: none; }
