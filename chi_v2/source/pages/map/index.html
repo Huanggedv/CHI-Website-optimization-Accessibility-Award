@@ -395,17 +395,16 @@ svg.ov{width:100%;height:auto;max-height:100%;display:block}
   .map-mobile-level { min-width: 0; color: var(--ink); font: 500 var(--fs-4)/1.2 var(--sans); }
   .map-find-trigger { min-width: 0; min-height: 44px; padding: 0 8px; border: 0; background: transparent; color: var(--ink); font: 500 var(--fs-2)/1.2 var(--sans); }
   .map-find-trigger svg { width: 16px; height: 16px; flex: none; }
-  .map-level-picker { position: absolute; inset-block-start: 0; inset-inline-end: 0; z-index: 3; display: block; }
-  .map-level-picker summary, .map-level-list button { min-height: 44px; box-sizing: border-box; border: 1px solid var(--line); background: var(--surface); color: var(--ink); font: 500 var(--fs-2)/1.2 var(--sans); cursor: pointer; }
-  .map-level-picker summary { display: flex; align-items: center; justify-content: center; gap: 8px; width: max-content; margin-inline-start: auto; padding: 0 10px; list-style: none; }
+  .map-level-picker { position: relative; min-width: 0; z-index: 3; display: block; }
+  .map-level-list button { min-height: 44px; box-sizing: border-box; border: 1px solid var(--line); background: var(--surface); color: var(--ink); font: 500 var(--fs-2)/1.2 var(--sans); cursor: pointer; }
+  .map-level-picker summary { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0; list-style: none; cursor: pointer; }
   .map-level-picker summary::-webkit-details-marker { display: none; }
   .map-level-picker summary svg { width: 12px; height: 12px; }
-  .map-level-list { position: absolute; inset-block-start: 100%; inset-inline-end: 0; display: grid; min-width: 112px; width: max-content; max-width: 55vw; border: 1px solid var(--line); background: var(--surface); }
+  .map-level-list { position: absolute; inset-block-start: 100%; inset-inline-start: 0; display: grid; min-width: 112px; width: max-content; max-width: 55vw; border: 1px solid var(--line); background: var(--surface); }
   .map-level-list button { padding: 0 12px; border: 0; text-align: start; }
   .map-level-list button + button { border-top: 1px solid var(--line); }
   .map-level-list button[aria-pressed="true"] { background: var(--ink); color: var(--surface); }
   .map-level-list button:last-child { border-top: 2px solid var(--line); }
-  body[data-page="map"] .mapview .canvas:has(> .map-level-picker) { padding-top: 50px !important; }
   .map-find-trigger { display: inline-flex; align-items: center; gap: 6px; justify-content: center; cursor: pointer; }
   .map-find-trigger.is-on { border-color: var(--ink); background: var(--ink); color: var(--surface); }
   .map-mobile-next { display: flex; align-items: center; gap: 7px; text-align: start; width: 100%; min-height: 44px; padding: 0; border: 0; background: transparent; color: var(--ink); font: 500 var(--fs-2)/1.3 var(--sans); cursor: pointer; }
@@ -767,13 +766,12 @@ function renderMap(){
   screen.innerHTML = `<div class="mapview${open?" open":""}">
     <section class="center">${S.ret?`<button class="retback" id="retBack">← Back to results</button>`:(BACK&&ARRIVED&&S.sel===ARRIVED?`<button class="retback" id="pageBack">← Back to ${esc(BACK)}</button>`:"")}<h1>${ALL?"All levels":esc(f.label==="Auditorium"?"Auditorium":"Level "+f.label)}</h1>
       <div class="map-mobile-tools">
-        <span class="map-mobile-level">${ALL?"All levels":esc(lvl(S.floor))}</span>
+        <details class="map-level-picker"><summary class="map-mobile-level"><span>${ALL?"All levels":esc(lvl(S.floor))}</span><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m2 4 4 4 4-4"/></svg></summary><div class="map-level-list" role="group" aria-label="Floors">${levelChoices}</div></details>
         <button class="map-find-trigger${S.find?" is-on":""}" type="button" aria-haspopup="dialog" aria-controls="mapFindSheet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg><span>Find</span>${S.find?`<span aria-hidden="true">·</span> <span>${esc(FIND[S.find].short)}</span>`:""}</button>
       </div>
       ${!open&&NEXT?`<button class="map-mobile-next" data-open="${esc(NEXT.room)}">${ICON.pin}<span>${NEXT.mine?"My next":"Next"} · ${esc(nextLocation)}</span><span class="next-title">${esc(NEXT.title)}</span><span aria-hidden="true">›</span></button>`:""}
       <dialog id="mapFindSheet" class="map-find-sheet" aria-labelledby="mapFindTitle"><header><h2 id="mapFindTitle">Find on map</h2><button type="button" class="map-find-close" aria-label="Close">${ICON.x}</button></header><div class="map-find-options">${layers}</div></dialog>
       <div class="canvas${S.picking?" picking":""}">${ALL?overviewSVG():planSVG(f, S.sel, S.route)}
-        ${!ALL?`<details class="map-level-picker"><summary><span>${S.floor==="AUD"?"Aud.":esc(S.floor)}</span><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m2 4 4 4 4-4"/></svg></summary><div class="map-level-list" role="group" aria-label="Floors">${levelChoices}</div></details>`:""}
         ${!open&&NEXT?`<button class="nextchip" data-open="${esc(NEXT.room)}">${ICON.pin}<span><em>${NEXT.mine?"My next":"Next"}</em> ${esc(nextLabel(NEXT))}</span></button>`:""}
         <nav class="floorbar" aria-label="Floors">${floors}</nav>
         <div class="layerbar" role="group" aria-label="Find on map">${layers}</div></div></section>
