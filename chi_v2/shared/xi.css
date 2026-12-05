@@ -615,3 +615,9 @@ body[data-page="map"] .xi-find { display: none; }
 /* Awards on phones: the photo starts right under the top bar (the page's
    phone rule left a 32px white strip above it, as Accessibility had) */
 @media (max-width: 600px) { body[data-page="awards"] #dc-root section.page-hero { padding-top: 0 !important; } }
+/* People "Filters": no frame, just icon and word (like the tabs beside it);
+   open, a light grey background instead of black */
+@media (max-width: 900px) {
+  body[data-page="people"] .xi-filters-btn:not([hidden]) { border: 0 !important; padding: 0 8px !important; color: #000; }
+  body[data-page="people"] .xi-filters-btn[aria-expanded="true"] { background: #f2f2f2 !important; color: #000 !important; border: 0 !important; }
+}
