@@ -351,3 +351,37 @@ body[data-page="map"] .xi-map-tools .search input::-webkit-search-cancel-button 
   body[data-page="map"] .xi-map-head { padding: 16px var(--g, 32px); align-items: center; }
   body[data-page="map"] .xi-map-tools { flex: 1; }
 }
+
+/* People: search like Map's (shared/xi.js). The tab row is a real row at every
+   width: tabs on the left, the search button (44px, black outline) at the
+   right; when open, the field fills the space between them and the button
+   becomes Close. "Clear filters" ends the Relationship row. */
+body[data-page="people"] .directory-tabs-row { display: flex !important; align-items: center; gap: 12px; margin: 0 0 28px !important; border-bottom: 1px solid var(--line); }
+body[data-page="people"] .directory-tabs-row .directory-tabs { flex: none; margin: 0 !important; border-bottom: 0; }
+body[data-page="people"] .directory-tabs-row .search-panel { display: none !important; flex: 1; min-width: 0; margin: 0 !important; }
+body.xi-dir-searching[data-page="people"] .directory-tabs-row .search-panel:not([hidden]) { display: flex !important; }
+body[data-page="people"] .directory-tabs-row .search-panel .search-autocomplete { flex: 1; min-width: 0; }
+body[data-page="people"] .directory-tabs-row .search-box { box-sizing: border-box; min-height: 44px; height: 44px; padding: 0 12px; border: 1px solid var(--line); }
+body[data-page="people"] .directory-tabs-row .search-box:focus-within { border-color: #000; box-shadow: inset 0 0 0 1px #000; }
+body[data-page="people"] .directory-tabs-row .search-box input:focus, body[data-page="people"] .directory-tabs-row .search-box input:focus-visible { outline: none !important; box-shadow: none !important; }
+body[data-page="people"] .directory-tabs-row .search-box input::-webkit-search-cancel-button { -webkit-appearance: none; display: none; }
+body[data-page="people"] #clearAffiliationSearch { display: none !important; }
+body[data-page="people"] .xi-dir-searchbtn { flex: none; margin-left: auto; display: grid; place-items: center; box-sizing: border-box; width: 44px; height: 44px; padding: 0; border: 1px solid #000; background: transparent; color: #000; cursor: pointer; }
+body.xi-dir-searching[data-page="people"] .xi-dir-searchbtn { margin-left: 0; }
+body[data-page="people"] .xi-dir-searchbtn:hover { background: #f2f2f2; }
+body[data-page="people"] .xi-dir-searchbtn svg { width: 18px; height: 18px; }
+body[data-page="people"] .directory > .filter-section:not(.compact) { margin-top: 0 !important; }
+body[data-page="people"] .filter-section.compact { grid-template-columns: 126px 1fr auto; }
+body[data-page="people"] .filter-section.compact #clearFilters { min-height: 0; height: 100%; padding: 0 14px; }
+/* phones and tablets: the row also holds the Interests link (the page's own
+   rule) — it stays at the right, the search button goes before it; the field
+   takes the row while open */
+@media (max-width: 900px) {
+  body[data-page="people"] .directory-tabs-row { margin-bottom: 12px !important; }
+  body[data-page="people"] .directory-tabs-row .interest-bar { order: 5; }
+  body.xi-dir-searching[data-page="people"] .directory-tabs-row .directory-tabs,
+  body.xi-dir-searching[data-page="people"] .directory-tabs-row .interest-bar { display: none !important; }
+  body.xi-dir-searching[data-page="people"] .directory-tabs-row { border-bottom: 0; }
+  body[data-page="people"] .filter-section.compact { grid-template-columns: 1fr; }
+  body[data-page="people"] .filter-section.compact #clearFilters { justify-self: start; height: 36px; font-size: var(--fs-2); }
+}
